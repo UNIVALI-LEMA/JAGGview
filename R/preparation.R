@@ -58,7 +58,7 @@ fits_data <- function(list_fit_models, indices_factor = NULL) {
   # Accepts a single fit by wrapping it into a list
   if (.is_fit_jabba(list_fit_models)) list_fit_models <- list(list_fit_models)
 
-  # Observed indices (mean) and standart errors (variance) per scenario
+  # Observed indices (mean) and standard errors (variance) per scenario
   tmp01 <- .process_scenarios(list_fit_models, vars = "I")
   tmp02 <- .process_scenarios(list_fit_models, vars = "SE2")
 
@@ -87,7 +87,9 @@ fits_data <- function(list_fit_models, indices_factor = NULL) {
   # Extract index names from model inputs
   index_inputseries <- .process_index(list_fit_models)
 
-  if (any(is.na(tmp00$Index))) .fill_na_indices(tmp00, index_inputseries)
+  if (any(is.na(tmp00$Index))) {
+    tmp00 <- .fill_na_indices(tmp00, index_inputseries)
+  }
 
   tmp00 <- tmp00[complete.cases(tmp00),] %>% 
     mutate(
@@ -103,7 +105,9 @@ fits_data <- function(list_fit_models, indices_factor = NULL) {
     .validate_indices(unique(tmp03$Index), indices_factor)
   }
 
-  if (any(is.na(tmp03$Index))) .fill_na_indices(tmp03, index_inputseries)
+  if (any(is.na(tmp03$Index))){
+    tmp03 <- .fill_na_indices(tmp03, index_inputseries)
+  }
 
   tmp03 <- tmp03 %>% 
     mutate(
@@ -142,7 +146,7 @@ fits_data <- function(list_fit_models, indices_factor = NULL) {
   }
   
   return(results)
-}
+  }
 
 #' Prepare hindcast analysis data
 #' 
@@ -459,8 +463,8 @@ kobe_data <- function(
   class(results) <- c("JAGGdata", class(results))
 
   # Fail if every element is entirely NA
-  if (all(is.na(results))) {
-    stop("Data frame only have NA data.")
+  if (all(sapply(results, function(df) all(is.na(df))))) {
+    stop("All the data frames have NA data.")
   }
   return(results)
 }
@@ -479,7 +483,7 @@ kobe_data <- function(
 #' \code{stats::density()} (\code{adjust = 2}).
 #' 
 #' In \code{prior} and \code{posterior}, columns ending in \code{01} hold the 
-#' parameter values amd columns ending in \code{02} hold the density. For sigma 
+#' parameter values and columns ending in \code{02} hold the density. For sigma 
 #' in \code{prior}, \code{sigma02} is the log-density.
 #' 
 #' Since priors are simulated randomly, \code{PPVR} and \code{PPMR} can vary
@@ -603,7 +607,7 @@ priors_posteriors_data <- function(list_fit_models) {
     )
   }
 
-  # Mean and standart deviation of priors and posteriors
+  # Mean and standard deviation of priors and posteriors
   temp00 <- priors %>%
     summarise(
       mu.K = mean(K01),
@@ -797,11 +801,11 @@ retrospective_analysis_data <- function(list_hc_models) {
 #' runs test p-value. In \code{SE3}, \code{class} is \code{"red"} when 
 #' \code{pvalue < 0.05} (residuals are not random) and \code{"green"} 
 #' otherwise. In \code{cpue_residuals}, \code{class} is \code{"red"} when the 
-#' residual falls outisde the 3-sigma limits and \code{"white"} otherwise.
+#' residual falls outside the 3-sigma limits and \code{"white"} otherwise.
 #' 
 #' A single LOESS curve is fitted to the residuals of all indices and scenarios 
 #' together (\code{Res - Year}). The bands (\code{lower} and \code{upper}) are 
-#' 95% confidence bands, computed as the fit plus or minus 1.96 standart 
+#' 95% confidence bands, computed as the fit plus or minus 1.96 standard 
 #' errors.
 #' 
 #' Rows with missing values are removed. If \code{indices_factor} is supplied, 

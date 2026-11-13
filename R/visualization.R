@@ -802,7 +802,7 @@ priors_posteriors_ggplot <- function(
     stop("Parameter 'indicator_name' was expecting 'K', 'r' or 'psi'.")
   }
 
-  # Colors for prior and poseterior
+  # Colors for prior and posterior
   palette <- .resolve_palette(palette, 2)
 
   # Validate the axis index
@@ -1070,7 +1070,6 @@ retrospective_analysis_ggplot <- function(
       y_lim <- c(min_y_val, max_y_val)
     }
     if (is.null(x_lim)) x_lim <- range(data_ref$SB_i)
-    max_x_val <- .round_to_nearest(max(data_ref$SB_i, na.rm = TRUE), TRUE, 1.1)
   }
   
   x_labels <- function(x) {
@@ -1163,11 +1162,11 @@ retrospective_analysis_ggplot <- function(
 #'
 #' Creates a ggplot2-based visualization of the runs test diagnostics of the 
 #' CPUE residuals, showing the residuals, the 3-sigma limits of the test and 
-#' it's p-value, by scenario and index. The input is the output of 
+#' its p-value, by scenario and index. The input is the output of 
 #' \code{\link{runs_tests_data}()}. 
 #' 
 #' @details
-#' Each panel show one scenario (rows) and one index (columns). The shaded 
+#' Each panel shows one scenario (rows) and one index (columns). The shaded 
 #' rectangle marks the 3-sigma limits of the runs test (\code{lcl} and
 #' \code{ucl}) over the years of the series. It is green when the runs test
 #' does not reject randomness (p-value >= 0.05) and red otherwise 
@@ -1356,7 +1355,7 @@ runs_tests_ggplot <- function(
 #'   }
 #'   Defaults to \code{NULL}.
 #' @param dir Optional. Character string for the output directory name, creates 
-#'   it if don't exists. Defaults to \code{NULL}.
+#'   it if don't exist. Defaults to \code{NULL}.
 #' @param filename A character string for the output file name, without the 
 #'   extension. Defaults to \code{"summary_table"}.
 #' @param digits An integer indicating the number of decimals places to display. 

@@ -397,13 +397,10 @@ get_mase <- function(df_lists) {
 #'   \code{JABBA::fit_jabba()}, or a list of such fits (one per scenario). A
 #'   single fit is automatically wrapped into a list.
 #' 
-#' @return A data frame containing parameter estimates for each model, 
-#'   including the parameter name and associated scenario.
-#' 
-#' @return A data frame with one row per scenario and indicator. The firts two 
+#' @return A data frame with one row per scenario and indicator. The first two 
 #'   columns are \code{Scenario} and \code{Indicator}, followed by the columns 
 #'   of the \code{pars} component. Returns \code{NULL} if 
-#'   \code{lits_fit_models} is \code{NULL} or an empty list.
+#'   \code{list_fit_models} is \code{NULL} or an empty list.
 #' 
 #' @details
 #' If a single fitted model is provided, it is automatically wrapped into a 
@@ -678,7 +675,7 @@ get_refpts <- function(list_fit_models) {
 #' get_rho(data)
 #'
 #' # Display as a table
-#' summary_table(get_rho(df))
+#' summary_table(get_rho(data))
 #' }
 #' 
 #' @seealso \code{\link{summary_table}}
