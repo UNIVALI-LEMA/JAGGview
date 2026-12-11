@@ -79,8 +79,11 @@
 #'   to be loaded. If supplied, it has priority over the other data
 #'   arguments. If \code{NULL}, the data are taken from the pre-computed data
 #'   structures and/or the model objects. Defaults to \code{NULL}.
-#' @param dir A character string with the directory where \code{filename} is
-#'   located. Defaults to the current working directory (\code{getwd()}).
+#' @param dir A character string with the path to the directory where
+#'   \code{filename} will be saved. Only used when \code{filename} is not
+#'   \code{NULL}, and then it must be provided and the directory must already
+#'   exist. If \code{filename = NULL}, no file is written and \code{dir} is 
+#'   ignored.
 #' @param fits_data A named list as returned by \code{\link{fits_data}()},
 #'   with the elements \code{Li_Ui}, \code{CI_80} and \code{CI_95}. If empty,
 #'   it is computed from \code{list_fit_models} only if 
@@ -227,31 +230,82 @@
 #' }
 #' 
 #' @export
-#' @importFrom dplyr %>% case_when filter full_join mutate rename select
-#' @importFrom purrr map reduce
-#' @importFrom bs4Dash actionButton controlbarItem controlbarMenu dashboardBody 
-#' dashboardBrand dashboardControlbar dashboardHeader dashboardPage 
-#' dashboardSidebar navbarMenu navbarTab tabItem tabItems tabsetPanel 
-#' updateControlbar
-#' @importFrom shiny addResourcePath checkboxInput conditionalPanel icon 
-#' numericInput observeEvent reactive reactiveVal reactiveValues 
-#' reactiveValuesToList renderUI req selectInput shinyApp showNotification 
-#' tabPanel textInput uiOutput updateSelectInput
-#' @importFrom plotly add_lines add_markers add_ribbons add_segments add_text 
-#' add_trace animation_button animation_slider ggplotly layout plot_ly 
-#' plotlyOutput renderPlotly subplot
+#' @importFrom dplyr %>%
+#' @importFrom dplyr case_when
+#' @importFrom dplyr filter
+#' @importFrom dplyr full_join
+#' @importFrom dplyr mutate
+#' @importFrom dplyr rename
+#' @importFrom dplyr select
+#' @importFrom purrr map
+#' @importFrom purrr reduce
+#' @importFrom bs4Dash actionButton
+#' @importFrom bs4Dash controlbarItem
+#' @importFrom bs4Dash controlbarMenu
+#' @importFrom bs4Dash dashboardBody
+#' @importFrom bs4Dash dashboardBrand
+#' @importFrom bs4Dash dashboardControlbar
+#' @importFrom bs4Dash dashboardHeader
+#' @importFrom bs4Dash dashboardPage
+#' @importFrom bs4Dash dashboardSidebar
+#' @importFrom bs4Dash navbarMenu
+#' @importFrom bs4Dash navbarTab
+#' @importFrom bs4Dash tabItem
+#' @importFrom bs4Dash tabItems
+#' @importFrom bs4Dash tabsetPanel
+#' @importFrom bs4Dash updateControlbar
+#' @importFrom shiny addResourcePath
+#' @importFrom shiny checkboxInput
+#' @importFrom shiny conditionalPanel
+#' @importFrom shiny icon
+#' @importFrom shiny numericInput
+#' @importFrom shiny observeEvent
+#' @importFrom shiny reactive
+#' @importFrom shiny reactiveVal
+#' @importFrom shiny reactiveValues
+#' @importFrom shiny reactiveValuesToList
+#' @importFrom shiny renderUI
+#' @importFrom shiny req
+#' @importFrom shiny selectInput
+#' @importFrom shiny shinyApp
+#' @importFrom shiny showNotification
+#' @importFrom shiny tabPanel
+#' @importFrom shiny textInput
+#' @importFrom shiny uiOutput
+#' @importFrom shiny updateSelectInput
+#' @importFrom plotly add_lines
+#' @importFrom plotly add_markers
+#' @importFrom plotly add_ribbons
+#' @importFrom plotly add_segments
+#' @importFrom plotly add_text
+#' @importFrom plotly add_trace
+#' @importFrom plotly animation_button
+#' @importFrom plotly animation_slider
+#' @importFrom plotly ggplotly
+#' @importFrom plotly layout
+#' @importFrom plotly plot_ly
+#' @importFrom plotly plotlyOutput
+#' @importFrom plotly renderPlotly
+#' @importFrom plotly subplot
 #' @importFrom colourpicker colourInput
-#' @importFrom htmltools div strong tagList tags
+#' @importFrom htmltools div
+#' @importFrom htmltools strong
+#' @importFrom htmltools tagList
+#' @importFrom htmltools tags
 #' @importFrom htmlwidgets onRender
 #' @importFrom rlang flatten
 #' @importFrom scales alpha
-#' @importFrom shinyjs disable enable useShinyjs
+#' @importFrom shinyjs disable
+#' @importFrom shinyjs enable
+#' @importFrom shinyjs useShinyjs
 #' @importFrom stringr str_split_i
 #' @importFrom grDevices colorRampPalette
-#' @importFrom tools file_ext file_path_sans_ext
-#' @importFrom gt render_gt gt_output
+#' @importFrom tools file_ext
+#' @importFrom tools file_path_sans_ext
+#' @importFrom gt render_gt
+#' @importFrom gt gt_output
 create_report <- function(
-  filename = NULL, dir = getwd(), fits_data = list(), hind_data = list(), 
+  filename = NULL, dir = NULL, fits_data = list(), hind_data = list(), 
   kobe_data = list(), pp_data = list(), ra_data = list(), res_data = list(), 
   traj_data = data.frame(), list_fit_models = list(), list_hc_models = list(), 
   use_models_for_data = FALSE, animation = TRUE, verbose = FALSE, 
@@ -267,6 +321,10 @@ create_report <- function(
 
   # Filename provided path
   if (!is.null(filename)) {
+    if (is.null(dir)) {
+      stop("Parameter 'dir' must be provided when 'filename' is given.")
+    }
+
     n_files <- length(filename)
 
     if (n_files == 0 ) {

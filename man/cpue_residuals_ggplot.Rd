@@ -100,19 +100,19 @@ cpue_residuals_ggplot(data, n_col = 2, position = "bottom-right")
 
 }
 \seealso{
-Other visualization functions: 
-\code{\link{fits_ggplot}()},
-\code{\link{hindcast_ggplot}()},
-\code{\link{kobe_ggplot}()},
-\code{\link{priors_posteriors_ggplot}()},
-\code{\link{retrospective_analysis_ggplot}()},
-\code{\link{runs_tests_ggplot}()},
-\code{\link{summary_table}()},
-\code{\link{trajectories_ggplot}()}
+Other visualization functions:
+\code{\link[=fits_ggplot]{fits_ggplot()}},
+\code{\link[=hindcast_ggplot]{hindcast_ggplot()}},
+\code{\link[=kobe_ggplot]{kobe_ggplot()}},
+\code{\link[=priors_posteriors_ggplot]{priors_posteriors_ggplot()}},
+\code{\link[=retrospective_analysis_ggplot]{retrospective_analysis_ggplot()}},
+\code{\link[=runs_tests_ggplot]{runs_tests_ggplot()}},
+\code{\link[=summary_table]{summary_table()}},
+\code{\link[=trajectories_ggplot]{trajectories_ggplot()}}
 
-Other cpue residuals runs tests functions: 
-\code{\link{runs_tests_data}()},
-\code{\link{runs_tests_ggplot}()}
+Other cpue residuals runs tests functions:
+\code{\link[=runs_tests_data]{runs_tests_data()}},
+\code{\link[=runs_tests_ggplot]{runs_tests_ggplot()}}
 }
 \concept{cpue residuals runs tests functions}
 \concept{visualization functions}

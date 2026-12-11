@@ -76,16 +76,16 @@ res2 <- kobe_data(list(fit.S01, fit.S02), ci_levels = c(0.5, 0.95))
 
 }
 \seealso{
-Other preparation functions: 
-\code{\link{fits_data}()},
-\code{\link{hindcast_data}()},
-\code{\link{priors_posteriors_data}()},
-\code{\link{retrospective_analysis_data}()},
-\code{\link{runs_tests_data}()},
-\code{\link{trajectories_data}()}
+Other preparation functions:
+\code{\link[=fits_data]{fits_data()}},
+\code{\link[=hindcast_data]{hindcast_data()}},
+\code{\link[=priors_posteriors_data]{priors_posteriors_data()}},
+\code{\link[=retrospective_analysis_data]{retrospective_analysis_data()}},
+\code{\link[=runs_tests_data]{runs_tests_data()}},
+\code{\link[=trajectories_data]{trajectories_data()}}
 
-Other kobe functions: 
-\code{\link{kobe_ggplot}()}
+Other kobe functions:
+\code{\link[=kobe_ggplot]{kobe_ggplot()}}
 }
 \concept{kobe functions}
 \concept{preparation functions}

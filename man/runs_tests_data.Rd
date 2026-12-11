@@ -39,11 +39,11 @@ internal function, \code{.jbruns_sig3()} for each index and scenario.
 runs test p-value. In \code{SE3}, \code{class} is \code{"red"} when
 \code{pvalue < 0.05} (residuals are not random) and \code{"green"}
 otherwise. In \code{cpue_residuals}, \code{class} is \code{"red"} when the
-residual falls outisde the 3-sigma limits and \code{"white"} otherwise.
+residual falls outside the 3-sigma limits and \code{"white"} otherwise.
 
 A single LOESS curve is fitted to the residuals of all indices and scenarios
 together (\code{Res - Year}). The bands (\code{lower} and \code{upper}) are
-95\% confidence bands, computed as the fit plus or minus 1.96 standart
+95\% confidence bands, computed as the fit plus or minus 1.96 standard
 errors.
 
 Rows with missing values are removed. If \code{indices_factor} is supplied,
@@ -67,17 +67,17 @@ res2 <- runs_tests_data(list(fit.S01, fit.S02))
 
 }
 \seealso{
-Other preparation functions: 
-\code{\link{fits_data}()},
-\code{\link{hindcast_data}()},
-\code{\link{kobe_data}()},
-\code{\link{priors_posteriors_data}()},
-\code{\link{retrospective_analysis_data}()},
-\code{\link{trajectories_data}()}
+Other preparation functions:
+\code{\link[=fits_data]{fits_data()}},
+\code{\link[=hindcast_data]{hindcast_data()}},
+\code{\link[=kobe_data]{kobe_data()}},
+\code{\link[=priors_posteriors_data]{priors_posteriors_data()}},
+\code{\link[=retrospective_analysis_data]{retrospective_analysis_data()}},
+\code{\link[=trajectories_data]{trajectories_data()}}
 
-Other cpue residuals runs tests functions: 
-\code{\link{cpue_residuals_ggplot}()},
-\code{\link{runs_tests_ggplot}()}
+Other cpue residuals runs tests functions:
+\code{\link[=cpue_residuals_ggplot]{cpue_residuals_ggplot()}},
+\code{\link[=runs_tests_ggplot]{runs_tests_ggplot()}}
 }
 \concept{cpue residuals runs tests functions}
 \concept{preparation functions}

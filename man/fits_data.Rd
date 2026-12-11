@@ -58,16 +58,16 @@ res2 <- fits_data(list(fit.S01, fit.S02))
 
 }
 \seealso{
-Other preparation functions: 
-\code{\link{hindcast_data}()},
-\code{\link{kobe_data}()},
-\code{\link{priors_posteriors_data}()},
-\code{\link{retrospective_analysis_data}()},
-\code{\link{runs_tests_data}()},
-\code{\link{trajectories_data}()}
+Other preparation functions:
+\code{\link[=hindcast_data]{hindcast_data()}},
+\code{\link[=kobe_data]{kobe_data()}},
+\code{\link[=priors_posteriors_data]{priors_posteriors_data()}},
+\code{\link[=retrospective_analysis_data]{retrospective_analysis_data()}},
+\code{\link[=runs_tests_data]{runs_tests_data()}},
+\code{\link[=trajectories_data]{trajectories_data()}}
 
-Other fits functions: 
-\code{\link{fits_ggplot}()}
+Other fits functions:
+\code{\link[=fits_ggplot]{fits_ggplot()}}
 }
 \concept{fits functions}
 \concept{preparation functions}

@@ -1,14 +1,17 @@
 # Imported function from JABBA used as internal function (addBfrac())
 #' .addBfrac()
 #'
-#' add biomass reference to kb ouput as fraction Bmsy or B0, e.g. for Blim or MSST
+#' add biomass reference to kb ouput as fraction Bmsy or B0, e.g. for Blim or 
+#' MSST
 #' @param kb bfrac fraction of Bmsy or B0
 #' @param base defines biomass base "bmsy" or "b0"
 #' @param quantiles default is 95CIs as c(0.025,0.975)
 #' @return ratios in kobe object 
 #' @noRd
 #' @keywords internal
-.addBfrac <- function(kb, bfrac=0.5, bref = c("bmsy","b0"),quantiles = c(0.025,0.975)){
+.addBfrac <- function(
+  kb, bfrac=0.5, bref = c("bmsy","b0"),quantiles = c(0.025,0.975)
+){
   if(!is.null(kb$settings)){ 
     if(is.null(kb$kbtrj)) stop("rerun with fit_jabba(...,save.trj = TRUE)")
     kb = kb$kbtrj
@@ -148,11 +151,18 @@
 #'
 #' @keywords internal
 #' @noRd
-#' @importFrom dplyr %>% arrange bind_rows filter mutate rename summarise 
-#' ungroup
-#' @importFrom stats median quantile
-#' @importFrom gplots ci2d
+#' @importFrom dplyr %>%
+#' @importFrom dplyr arrange
+#' @importFrom dplyr bind_rows
+#' @importFrom dplyr filter
+#' @importFrom dplyr mutate
+#' @importFrom dplyr rename
+#' @importFrom dplyr summarise
+#' @importFrom dplyr ungroup
 #' @importFrom forcats fct_relevel
+#' @importFrom gplots ci2d
+#' @importFrom stats median
+#' @importFrom stats quantile
 .ensemble_data <- function(
   list_fit_models, ci_levels = c(0.5, 0.8, 0.95), poll_interval = 0.5, 
   reserve_mb = 2048
@@ -365,7 +375,12 @@
 #'
 #' @keywords internal
 #' @noRd
-#' @importFrom dplyr across all_of filter group_by group_modify ungroup
+#' @importFrom dplyr across
+#' @importFrom dplyr all_of
+#' @importFrom dplyr filter
+#' @importFrom dplyr group_by
+#' @importFrom dplyr group_modify
+#' @importFrom dplyr ungroup
 .filter_by_condition <- function(df, group_col, condition_col, year_col) {
   df %>%
     group_by(across(all_of(group_col))) %>%
@@ -696,8 +711,19 @@
 #'   .jbplot_ensemble2(bet)
 #' }
 #' }
-#' @importFrom grDevices adjustcolor dev.off graphics.off png
-#' @importFrom graphics abline arrows axis box legend lines par points polygon
+#' @importFrom grDevices adjustcolor
+#' @importFrom grDevices dev.off
+#' @importFrom grDevices graphics.off
+#' @importFrom grDevices png
+#' @importFrom graphics abline
+#' @importFrom graphics arrows
+#' @importFrom graphics axis
+#' @importFrom graphics box
+#' @importFrom graphics legend
+#' @importFrom graphics lines
+#' @importFrom graphics par
+#' @importFrom graphics points
+#' @importFrom graphics polygon
 #' @importFrom stats aggregate
 .jbplot_ensemble2 <- function(
   kb,subplots=1:6,joint=FALSE,plotCIs=TRUE,quantiles = c(0.025,0.975),
@@ -1477,7 +1503,9 @@
 #'
 #' @keywords internal
 #' @noRd
-#' @importFrom dplyr bind_rows everything select
+#' @importFrom dplyr bind_rows
+#' @importFrom dplyr everything
+#' @importFrom dplyr select
 .process_mase <- function(fit_list) {
   temp00 <- lapply(
     fit_list,
@@ -1710,6 +1738,8 @@
 #' @return vector of color codes
 #' @keywords internal
 #' @noRd
+#' @importFrom grDevices rgb
+#' @importFrom stats dnorm
 rc4 <- function(n,alpha=1){
   # a subset of rich.colors by Arni Magnusson from the gregmisc package
   # a.k.a. rich.colors.short, but put directly in this function

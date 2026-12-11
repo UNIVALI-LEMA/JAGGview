@@ -50,8 +50,11 @@
 #' @family fits functions
 #' 
 #' @export
-#' @importFrom tidyr pivot_longer 
-#' @importFrom dplyr %>% full_join mutate select 
+#' @importFrom tidyr pivot_longer
+#' @importFrom dplyr %>%
+#' @importFrom dplyr full_join
+#' @importFrom dplyr mutate
+#' @importFrom dplyr select
 #' @importFrom stats complete.cases
 #' @importFrom forcats fct_relevel
 fits_data <- function(list_fit_models, indices_factor = NULL) {
@@ -146,7 +149,7 @@ fits_data <- function(list_fit_models, indices_factor = NULL) {
   }
   
   return(results)
-  }
+}
 
 #' Prepare hindcast analysis data
 #' 
@@ -201,7 +204,13 @@ fits_data <- function(list_fit_models, indices_factor = NULL) {
 #' @family hindcasts functions
 #'
 #' @export
-#' @importFrom dplyr %>% filter group_by mutate pull rename ungroup
+#' @importFrom dplyr %>%
+#' @importFrom dplyr filter
+#' @importFrom dplyr group_by
+#' @importFrom dplyr mutate
+#' @importFrom dplyr pull
+#' @importFrom dplyr rename
+#' @importFrom dplyr ungroup
 #' @importFrom forcats fct_relevel
 hindcast_data <- function(list_hc_models, indices_factor = NULL) {
   # Accepts a single fit by wrapping it into a list
@@ -334,7 +343,12 @@ hindcast_data <- function(list_hc_models, indices_factor = NULL) {
 #' @family kobe functions
 #'
 #' @export
-#' @importFrom dplyr %>% summarise arrange filter rename mutate
+#' @importFrom dplyr %>%
+#' @importFrom dplyr summarise
+#' @importFrom dplyr arrange
+#' @importFrom dplyr filter
+#' @importFrom dplyr rename
+#' @importFrom dplyr mutate
 #' @importFrom stats median
 #' @importFrom gplots ci2d
 #' @importFrom forcats fct_relevel
@@ -523,8 +537,14 @@ kobe_data <- function(
 #' @family priors vs posteriors functions
 #'
 #' @export
-#' @importFrom dplyr %>% filter summarise
-#' @importFrom stats dlnorm dgamma density rlnorm sd
+#' @importFrom dplyr %>%
+#' @importFrom dplyr filter
+#' @importFrom dplyr summarise
+#' @importFrom stats dlnorm
+#' @importFrom stats dgamma
+#' @importFrom stats density
+#' @importFrom stats rlnorm
+#' @importFrom stats sd
 priors_posteriors_data <- function(list_fit_models) {
   # Accepts a single fit by wrapping it into a list
   if (.is_fit_jabba(list_fit_models)) list_fit_models <- list(list_fit_models)
@@ -718,7 +738,10 @@ priors_posteriors_data <- function(list_fit_models) {
 #' @family retrospective analysis functions
 #'
 #' @export
-#' @importFrom dplyr %>% filter mutate select
+#' @importFrom dplyr %>%
+#' @importFrom dplyr filter
+#' @importFrom dplyr mutate
+#' @importFrom dplyr select
 #' @importFrom forcats fct_relevel
 retrospective_analysis_data <- function(list_hc_models) {
   # Accepts a single fit by wrapping it into a list
@@ -849,10 +872,16 @@ retrospective_analysis_data <- function(list_hc_models) {
 #' @family cpue residuals runs tests functions
 #'
 #' @export
-#' @importFrom tidyr drop_na pivot_longer
-#' @importFrom dplyr %>% mutate filter left_join select
-#' @importFrom stats loess predict
+#' @importFrom dplyr %>%
+#' @importFrom dplyr mutate
+#' @importFrom dplyr filter
+#' @importFrom dplyr left_join
+#' @importFrom dplyr select
 #' @importFrom forcats fct_relevel
+#' @importFrom stats loess
+#' @importFrom stats predict
+#' @importFrom tidyr drop_na
+#' @importFrom tidyr pivot_longer
 runs_tests_data <- function(list_fit_models, indices_factor = NULL) {
   # Accepts a single fit by wrapping it into a list
   if (.is_fit_jabba(list_fit_models)) list_fit_models <- list(list_fit_models)
@@ -1013,9 +1042,15 @@ runs_tests_data <- function(list_fit_models, indices_factor = NULL) {
 #' @family trajectories functions
 #' 
 #' @export
-#' @importFrom dplyr %>% bind_rows mutate rename summarise ungroup
+#' @importFrom dplyr %>%
+#' @importFrom dplyr bind_rows
+#' @importFrom dplyr mutate
+#' @importFrom dplyr rename
+#' @importFrom dplyr summarise
+#' @importFrom dplyr ungroup
 #' @importFrom rlang .data
-#' @importFrom stats median quantile
+#' @importFrom stats median
+#' @importFrom stats quantile
 trajectories_data <- function(
   list_fit_models, poll_interval = 0.5, reserve_mb = 2048
 ) {

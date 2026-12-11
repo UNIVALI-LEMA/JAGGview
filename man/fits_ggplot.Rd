@@ -84,18 +84,18 @@ fits_ggplot(data, palette = "#1B4F8A", y_lim = c(0, 5))
 
 }
 \seealso{
-Other visualization functions: 
-\code{\link{cpue_residuals_ggplot}()},
-\code{\link{hindcast_ggplot}()},
-\code{\link{kobe_ggplot}()},
-\code{\link{priors_posteriors_ggplot}()},
-\code{\link{retrospective_analysis_ggplot}()},
-\code{\link{runs_tests_ggplot}()},
-\code{\link{summary_table}()},
-\code{\link{trajectories_ggplot}()}
+Other visualization functions:
+\code{\link[=cpue_residuals_ggplot]{cpue_residuals_ggplot()}},
+\code{\link[=hindcast_ggplot]{hindcast_ggplot()}},
+\code{\link[=kobe_ggplot]{kobe_ggplot()}},
+\code{\link[=priors_posteriors_ggplot]{priors_posteriors_ggplot()}},
+\code{\link[=retrospective_analysis_ggplot]{retrospective_analysis_ggplot()}},
+\code{\link[=runs_tests_ggplot]{runs_tests_ggplot()}},
+\code{\link[=summary_table]{summary_table()}},
+\code{\link[=trajectories_ggplot]{trajectories_ggplot()}}
 
-Other fits functions: 
-\code{\link{fits_data}()}
+Other fits functions:
+\code{\link[=fits_data]{fits_data()}}
 }
 \concept{fits functions}
 \concept{visualization functions}

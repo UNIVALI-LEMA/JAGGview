@@ -57,16 +57,16 @@ summary_table(get_hc_pars(list(hc_S01, hc_S02)))
 \seealso{
 \code{\link{summary_table}}
 
-Other extraction functions: 
-\code{\link{get_estimates}()},
-\code{\link{get_hc_estimates}()},
-\code{\link{get_hc_stats}()},
-\code{\link{get_mase}()},
-\code{\link{get_pars}()},
-\code{\link{get_ppmr}()},
-\code{\link{get_ppvr}()},
-\code{\link{get_refpts}()},
-\code{\link{get_rho}()},
-\code{\link{get_stats}()}
+Other extraction functions:
+\code{\link[=get_estimates]{get_estimates()}},
+\code{\link[=get_hc_estimates]{get_hc_estimates()}},
+\code{\link[=get_hc_stats]{get_hc_stats()}},
+\code{\link[=get_mase]{get_mase()}},
+\code{\link[=get_pars]{get_pars()}},
+\code{\link[=get_ppmr]{get_ppmr()}},
+\code{\link[=get_ppvr]{get_ppvr()}},
+\code{\link[=get_refpts]{get_refpts()}},
+\code{\link[=get_rho]{get_rho()}},
+\code{\link[=get_stats]{get_stats()}}
 }
 \concept{extraction functions}

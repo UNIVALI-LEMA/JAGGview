@@ -7,8 +7,8 @@
 kobe_ggplot(
   df_lists,
   n_col = 3,
-  title_x = expression(B/B[MSY]),
-  title_y = expression(F/F[MSY]),
+  title_x = expression("B"/"B"["MSY"]),
+  title_y = expression("F"/"F"["MSY"]),
   x_lim = NULL,
   y_lim = NULL
 )
@@ -23,10 +23,10 @@ kobe_ggplot(
 per line. Defaults to 3.}
 
 \item{title_x}{A character string or an expression for the x-axis label.
-Defaults to \code{expression(B/B[MSY])}.}
+Defaults to \code{expression("B"/"B"["MSY"])}.}
 
 \item{title_y}{A character string or an expression for the y-axis label.
-Defaults to \code{expression(F/F[MSY])}.}
+Defaults to \code{expression("F"/"F"["MSY"])}.}
 
 \item{x_lim}{Optional. A numeric vector of length 2 specifying the lower
 and upper limits of the x-axis, \code{c(min, max)}. If \code{NULL}, the
@@ -87,18 +87,18 @@ kobe_ggplot(data, n_col = 2, x_lim = c(0, 3), y_lim = c(0, 2))
 
 }
 \seealso{
-Other visualization functions: 
-\code{\link{cpue_residuals_ggplot}()},
-\code{\link{fits_ggplot}()},
-\code{\link{hindcast_ggplot}()},
-\code{\link{priors_posteriors_ggplot}()},
-\code{\link{retrospective_analysis_ggplot}()},
-\code{\link{runs_tests_ggplot}()},
-\code{\link{summary_table}()},
-\code{\link{trajectories_ggplot}()}
+Other visualization functions:
+\code{\link[=cpue_residuals_ggplot]{cpue_residuals_ggplot()}},
+\code{\link[=fits_ggplot]{fits_ggplot()}},
+\code{\link[=hindcast_ggplot]{hindcast_ggplot()}},
+\code{\link[=priors_posteriors_ggplot]{priors_posteriors_ggplot()}},
+\code{\link[=retrospective_analysis_ggplot]{retrospective_analysis_ggplot()}},
+\code{\link[=runs_tests_ggplot]{runs_tests_ggplot()}},
+\code{\link[=summary_table]{summary_table()}},
+\code{\link[=trajectories_ggplot]{trajectories_ggplot()}}
 
-Other kobe functions: 
-\code{\link{kobe_data}()}
+Other kobe functions:
+\code{\link[=kobe_data]{kobe_data()}}
 }
 \concept{kobe functions}
 \concept{visualization functions}

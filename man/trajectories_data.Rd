@@ -75,16 +75,16 @@ res2 <- trajectories_data(list(fit.S01, fit.S02))
 
 }
 \seealso{
-Other preparation functions: 
-\code{\link{fits_data}()},
-\code{\link{hindcast_data}()},
-\code{\link{kobe_data}()},
-\code{\link{priors_posteriors_data}()},
-\code{\link{retrospective_analysis_data}()},
-\code{\link{runs_tests_data}()}
+Other preparation functions:
+\code{\link[=fits_data]{fits_data()}},
+\code{\link[=hindcast_data]{hindcast_data()}},
+\code{\link[=kobe_data]{kobe_data()}},
+\code{\link[=priors_posteriors_data]{priors_posteriors_data()}},
+\code{\link[=retrospective_analysis_data]{retrospective_analysis_data()}},
+\code{\link[=runs_tests_data]{runs_tests_data()}}
 
-Other trajectories functions: 
-\code{\link{trajectories_ggplot}()}
+Other trajectories functions:
+\code{\link[=trajectories_ggplot]{trajectories_ggplot()}}
 }
 \concept{preparation functions}
 \concept{trajectories functions}

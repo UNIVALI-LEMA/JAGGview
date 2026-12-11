@@ -35,7 +35,7 @@ settings stored in each fit. Posterior densities are estimated with
 \code{stats::density()} (\code{adjust = 2}).
 
 In \code{prior} and \code{posterior}, columns ending in \code{01} hold the
-parameter values amd columns ending in \code{02} hold the density. For sigma
+parameter values and columns ending in \code{02} hold the density. For sigma
 in \code{prior}, \code{sigma02} is the log-density.
 
 Since priors are simulated randomly, \code{PPVR} and \code{PPMR} can vary
@@ -59,18 +59,18 @@ res2 <- priors_posteriors_data(list(fit.S01, fit.S02))
 
 }
 \seealso{
-Other preparation functions: 
-\code{\link{fits_data}()},
-\code{\link{hindcast_data}()},
-\code{\link{kobe_data}()},
-\code{\link{retrospective_analysis_data}()},
-\code{\link{runs_tests_data}()},
-\code{\link{trajectories_data}()}
+Other preparation functions:
+\code{\link[=fits_data]{fits_data()}},
+\code{\link[=hindcast_data]{hindcast_data()}},
+\code{\link[=kobe_data]{kobe_data()}},
+\code{\link[=retrospective_analysis_data]{retrospective_analysis_data()}},
+\code{\link[=runs_tests_data]{runs_tests_data()}},
+\code{\link[=trajectories_data]{trajectories_data()}}
 
-Other priors vs posteriors functions: 
-\code{\link{get_ppmr}()},
-\code{\link{get_ppvr}()},
-\code{\link{priors_posteriors_ggplot}()}
+Other priors vs posteriors functions:
+\code{\link[=get_ppmr]{get_ppmr()}},
+\code{\link[=get_ppvr]{get_ppvr()}},
+\code{\link[=priors_posteriors_ggplot]{priors_posteriors_ggplot()}}
 }
 \concept{preparation functions}
 \concept{priors vs posteriors functions}

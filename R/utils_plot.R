@@ -22,8 +22,9 @@
 #' 
 #' @keywords internal
 #' @noRd
-#' @importFrom rlang enquo eval_tidy
 #' @importFrom dplyr bind_rows
+#' @importFrom rlang enquo
+#' @importFrom rlang eval_tidy
 .accumulate_by <- function(df, var, step = 1) {
   var <- eval_tidy(enquo(var), df)
   lvls_full <- .get_levels(var)
@@ -134,7 +135,8 @@
 #'
 #' @keywords internal
 #' @noRd
-#' @importFrom dplyr %>% select
+#' @importFrom dplyr %>%
+#' @importFrom dplyr select
 .build_metric_table <- function(
   data, text_size, pos_x, pos_y, col, col_name, suffix = "", decimals = 2, 
   heigth_mult = 1.5, width_mult = 4, left_pad_mult = 0.25, 
@@ -354,9 +356,18 @@
 #' 
 #' @keywords internal
 #' @noRd
-#' @importFrom gt cell_fill cell_text cells_body cells_column_labels cols_label 
-#' fmt_number gt html tab_style fmt
-#' @importFrom dplyr %>% where
+#' @importFrom dplyr %>%
+#' @importFrom dplyr where
+#' @importFrom gt cell_fill
+#' @importFrom gt cell_text
+#' @importFrom gt cells_body
+#' @importFrom gt cells_column_labels
+#' @importFrom gt cols_label
+#' @importFrom gt fmt_number
+#' @importFrom gt gt
+#' @importFrom gt html
+#' @importFrom gt tab_style
+#' @importFrom gt fmt
 .default_table <- function(data, digits = 2) {
   if (is.null(data) || nrow(data) == 0) {
     return(NULL)
@@ -486,8 +497,9 @@
 #' 
 #' @keywords internal
 #' @noRd
-#' @importFrom gt opt_interactive tab_options
 #' @importFrom dplyr %>%
+#' @importFrom gt opt_interactive
+#' @importFrom gt tab_options
 .dynamic_table <- function(data) {
   if (is.null(data) || nrow(data) == 0) {
     return(.table_no_data())
@@ -534,8 +546,9 @@
 #'
 #' @keywords internal
 #' @noRd
-#' @importFrom plotly layout plotly_empty
 #' @importFrom dplyr %>%
+#' @importFrom plotly layout
+#' @importFrom plotly plotly_empty
 .empty_plotly <- function(title){
   plotly_empty(type = "scatter", mode = "markers") %>%
     layout(
@@ -802,9 +815,19 @@
 #' 
 #' @keywords internal
 #' @noRd
-#' @importFrom dplyr %>% filter
-#' @importFrom ggplot2 aes coord_cartesian geom_line geom_point geom_ribbon 
-#' ggplot labs scale_colour_manual scale_fill_manual scale_y_continuous theme
+#' @importFrom dplyr %>%
+#' @importFrom dplyr filter
+#' @importFrom ggplot2 aes
+#' @importFrom ggplot2 coord_cartesian
+#' @importFrom ggplot2 geom_line
+#' @importFrom ggplot2 geom_point
+#' @importFrom ggplot2 geom_ribbon
+#' @importFrom ggplot2 ggplot
+#' @importFrom ggplot2 labs
+#' @importFrom ggplot2 scale_colour_manual
+#' @importFrom ggplot2 scale_fill_manual
+#' @importFrom ggplot2 scale_y_continuous
+#' @importFrom ggplot2 theme
 .make_zoom_plot <- function(df, scen, idx, min_year, max_year, y_labels) {
   zoom_data <- df$data %>%
     filter(year >= min_year, Scenario == scen, Index == idx)
@@ -858,8 +881,14 @@
 #'
 #' @keywords internal
 #' @noRd
-#' @importFrom ggplot2 %+replace% element_blank element_line element_rect 
-#' element_text margin theme theme_bw
+#' @importFrom ggplot2 %+replace%
+#' @importFrom ggplot2 element_blank
+#' @importFrom ggplot2 element_line
+#' @importFrom ggplot2 element_rect
+#' @importFrom ggplot2 element_text
+#' @importFrom ggplot2 margin
+#' @importFrom ggplot2 theme
+#' @importFrom ggplot2 theme_bw
 .my_theme <- function(
   base_size = 18, base_family = "Lato", rgb01 = "black", rgb02 = "black"
 ) {
@@ -1001,8 +1030,11 @@
 #' 
 #' @keywords internal
 #' @noRd
+#' @importFrom dplyr %>%
+#' @importFrom dplyr case_when
+#' @importFrom dplyr mutate
+#' @importFrom dplyr select
 #' @importFrom purrr pmap
-#' @importFrom dplyr %>% case_when mutate select
 .prepare_npc_table_data <- function(
   data, pos_x, pos_y, col, col_name, suffix = "", decimals = 2
 ) {
@@ -1142,9 +1174,11 @@
 #' @keywords internal
 #' @noRd
 #' @importFrom callr r_bg
-#' @importFrom ps ps_handle ps_is_running
+#' @importFrom ps ps_handle
+#' @importFrom ps ps_is_running
 #' @importFrom memuse Sys.meminfo
-#' @importFrom tools pskill SIGINT
+#' @importFrom tools pskill
+#' @importFrom tools SIGINT
 .safe_execute_unix <- function(
   fn, args = list(), reserve_mb = 1024 * 2, poll_interval = 0.5
 ) {
@@ -1328,8 +1362,11 @@
 #' 
 #' @keywords internal
 #' @noRd
-#' @importFrom gt cols_align gt tab_options
+#' @importFrom dplyr %>% 
 #' @importFrom dplyr everything
+#' @importFrom gt cols_align
+#' @importFrom gt gt
+#' @importFrom gt tab_options
 .table_no_data <- function() {
   return(
     gt(

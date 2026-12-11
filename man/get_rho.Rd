@@ -45,28 +45,28 @@ data <- retrospective_analysis_data(list(hc_S01, hc_S02))
 get_rho(data)
 
 # Display as a table
-summary_table(get_rho(df))
+summary_table(get_rho(data))
 }
 
 }
 \seealso{
 \code{\link{summary_table}}
 
-Other extraction functions: 
-\code{\link{get_estimates}()},
-\code{\link{get_hc_estimates}()},
-\code{\link{get_hc_pars}()},
-\code{\link{get_hc_stats}()},
-\code{\link{get_mase}()},
-\code{\link{get_pars}()},
-\code{\link{get_ppmr}()},
-\code{\link{get_ppvr}()},
-\code{\link{get_refpts}()},
-\code{\link{get_stats}()}
+Other extraction functions:
+\code{\link[=get_estimates]{get_estimates()}},
+\code{\link[=get_hc_estimates]{get_hc_estimates()}},
+\code{\link[=get_hc_pars]{get_hc_pars()}},
+\code{\link[=get_hc_stats]{get_hc_stats()}},
+\code{\link[=get_mase]{get_mase()}},
+\code{\link[=get_pars]{get_pars()}},
+\code{\link[=get_ppmr]{get_ppmr()}},
+\code{\link[=get_ppvr]{get_ppvr()}},
+\code{\link[=get_refpts]{get_refpts()}},
+\code{\link[=get_stats]{get_stats()}}
 
-Other retrospective analysis functions: 
-\code{\link{retrospective_analysis_data}()},
-\code{\link{retrospective_analysis_ggplot}()}
+Other retrospective analysis functions:
+\code{\link[=retrospective_analysis_data]{retrospective_analysis_data()}},
+\code{\link[=retrospective_analysis_ggplot]{retrospective_analysis_ggplot()}}
 }
 \concept{extraction functions}
 \concept{retrospective analysis functions}

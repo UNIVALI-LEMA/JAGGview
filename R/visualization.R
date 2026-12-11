@@ -71,11 +71,23 @@
 #' @family cpue residuals runs tests functions
 #' 
 #' @export
-#' @importFrom ggplot2 .pt aes coord_cartesian facet_wrap geom_hline geom_point 
-#' geom_segment geom_smooth ggplot labs scale_colour_manual scale_fill_manual 
-#' scale_y_continuous theme
+#' @importFrom ggplot2 .pt
+#' @importFrom ggplot2 aes
+#' @importFrom ggplot2 coord_cartesian
+#' @importFrom ggplot2 facet_wrap
+#' @importFrom ggplot2 geom_hline
+#' @importFrom ggplot2 geom_point
+#' @importFrom ggplot2 geom_segment
+#' @importFrom ggplot2 geom_smooth
+#' @importFrom ggplot2 ggplot
+#' @importFrom ggplot2 labs
+#' @importFrom ggplot2 scale_colour_manual
+#' @importFrom ggplot2 scale_fill_manual
+#' @importFrom ggplot2 scale_y_continuous
+#' @importFrom ggplot2 theme
 #' @importFrom grDevices colorRampPalette
-#' @importFrom ggpp geom_table_npc ttheme_gtdefault
+#' @importFrom ggpp geom_table_npc
+#' @importFrom ggpp ttheme_gtdefault
 #' @importFrom stringr str_split_i
 cpue_residuals_ggplot <- function(
   df_lists, n_col = 3, position = "top-left", text_size = 6, title_x = "Year", 
@@ -218,8 +230,16 @@ cpue_residuals_ggplot <- function(
 #' @family fits functions
 #'
 #' @export
-#' @importFrom ggplot2 aes coord_cartesian facet_grid geom_errorbar geom_line 
-#' geom_point geom_ribbon ggplot labs scale_y_continuous
+#' @importFrom ggplot2 aes
+#' @importFrom ggplot2 coord_cartesian
+#' @importFrom ggplot2 facet_grid
+#' @importFrom ggplot2 geom_errorbar
+#' @importFrom ggplot2 geom_line
+#' @importFrom ggplot2 geom_point
+#' @importFrom ggplot2 geom_ribbon
+#' @importFrom ggplot2 ggplot
+#' @importFrom ggplot2 labs
+#' @importFrom ggplot2 scale_y_continuous
 fits_ggplot <- function(
   df_lists, title_x = "Year", title_y = "Abundance index", 
   use_si_suffix = FALSE, y_decimals = NULL, palette = NULL, x_lim = NULL, 
@@ -368,11 +388,30 @@ fits_ggplot <- function(
 #' @family hindcasts functions
 #'
 #' @export 
-#' @importFrom ggplot2 .pt aes coord_cartesian facet_grid geom_line geom_point 
-#' geom_rect geom_ribbon ggplot guide_legend guides labs scale_colour_manual 
-#' scale_fill_manual scale_y_continuous theme 
-#' @importFrom dplyr %>% filter mutate select vars
-#' @importFrom ggpp geom_plot geom_table_npc ttheme_gtdefault
+#' @importFrom dplyr %>%
+#' @importFrom dplyr filter
+#' @importFrom dplyr mutate
+#' @importFrom dplyr select
+#' @importFrom dplyr vars
+#' @importFrom ggplot2 .pt
+#' @importFrom ggplot2 aes
+#' @importFrom ggplot2 coord_cartesian
+#' @importFrom ggplot2 facet_grid
+#' @importFrom ggplot2 geom_line
+#' @importFrom ggplot2 geom_point
+#' @importFrom ggplot2 geom_rect
+#' @importFrom ggplot2 geom_ribbon
+#' @importFrom ggplot2 ggplot
+#' @importFrom ggplot2 guide_legend
+#' @importFrom ggplot2 guides
+#' @importFrom ggplot2 labs
+#' @importFrom ggplot2 scale_colour_manual
+#' @importFrom ggplot2 scale_fill_manual
+#' @importFrom ggplot2 scale_y_continuous
+#' @importFrom ggplot2 theme 
+#' @importFrom ggpp geom_plot
+#' @importFrom ggpp geom_table_npc
+#' @importFrom ggpp ttheme_gtdefault
 #' @importFrom stringr str_split_i
 hindcast_ggplot <- function(
   df_lists, position = "top-left", text_size = 6, title_x = "Year", 
@@ -594,9 +633,9 @@ hindcast_ggplot <- function(
 #' @param n_col An integer value that determines the maximum number of columns
 #'   per line. Defaults to 3.
 #' @param title_x A character string or an expression for the x-axis label. 
-#'   Defaults to \code{expression(B/B[MSY])}.
+#'   Defaults to \code{expression("B"/"B"["MSY"])}.
 #' @param title_y A character string or an expression for the y-axis label.
-#'   Defaults to \code{expression(F/F[MSY])}.
+#'   Defaults to \code{expression("F"/"F"["MSY"])}.
 #' @param x_lim Optional. A numeric vector of length 2 specifying the lower
 #'   and upper limits of the x-axis, \code{c(min, max)}. If \code{NULL}, the
 #'   limits will be calculated based on the data, from 0 to the maximum
@@ -629,13 +668,26 @@ hindcast_ggplot <- function(
 #' @family kobe functions
 #'
 #' @export
-#' @importFrom ggplot2 aes coord_cartesian facet_wrap geom_hline geom_path 
-#' geom_point geom_polygon geom_rect geom_vline ggplot labs scale_fill_manual 
-#' scale_shape_manual scale_x_continuous scale_y_continuous theme
+#' @importFrom ggplot2 aes
+#' @importFrom ggplot2 coord_cartesian
+#' @importFrom ggplot2 facet_wrap
+#' @importFrom ggplot2 geom_hline
+#' @importFrom ggplot2 geom_path
+#' @importFrom ggplot2 geom_point
+#' @importFrom ggplot2 geom_polygon
+#' @importFrom ggplot2 geom_rect
+#' @importFrom ggplot2 geom_vline
+#' @importFrom ggplot2 ggplot
+#' @importFrom ggplot2 labs
+#' @importFrom ggplot2 scale_fill_manual
+#' @importFrom ggplot2 scale_shape_manual
+#' @importFrom ggplot2 scale_x_continuous
+#' @importFrom ggplot2 scale_y_continuous
+#' @importFrom ggplot2 theme
 #' @importFrom grDevices colorRampPalette
 kobe_ggplot <- function(
-  df_lists, n_col = 3, title_x = expression(B/B[MSY]), 
-  title_y = expression(F/F[MSY]), x_lim = NULL, y_lim = NULL
+  df_lists, n_col = 3, title_x = expression("B"/"B"["MSY"]), 
+  title_y = expression("F"/"F"["MSY"]), x_lim = NULL, y_lim = NULL
 ) {
   if (!inherits(df_lists, "JAGGdata")) {
     stop("Input data was expected to have 'JAGGdata' class.")
@@ -784,10 +836,25 @@ kobe_ggplot <- function(
 #' @family priors vs posteriors functions
 #'
 #' @export
-#' @importFrom dplyr %>% all_of full_join pull rename select
-#' @importFrom ggplot2 .pt aes coord_cartesian element_blank facet_wrap 
-#' geom_area ggplot labs scale_x_continuous scale_y_continuous theme
-#' @importFrom ggpp geom_table_npc ttheme_gtdefault
+#' @importFrom dplyr %>%
+#' @importFrom dplyr all_of
+#' @importFrom dplyr full_join
+#' @importFrom dplyr pull
+#' @importFrom dplyr rename
+#' @importFrom dplyr select
+#' @importFrom ggplot2 .pt
+#' @importFrom ggplot2 aes
+#' @importFrom ggplot2 coord_cartesian
+#' @importFrom ggplot2 element_blank
+#' @importFrom ggplot2 facet_wrap
+#' @importFrom ggplot2 geom_area
+#' @importFrom ggplot2 ggplot
+#' @importFrom ggplot2 labs
+#' @importFrom ggplot2 scale_x_continuous
+#' @importFrom ggplot2 scale_y_continuous
+#' @importFrom ggplot2 theme
+#' @importFrom ggpp geom_table_npc
+#' @importFrom ggpp ttheme_gtdefault
 #' @importFrom stringr str_split_i
 #' @importFrom stats quantile
 priors_posteriors_ggplot <- function(
@@ -995,10 +1062,24 @@ priors_posteriors_ggplot <- function(
 #' @family retrospective analysis functions
 #'
 #' @export
-#' @importFrom ggplot2 .pt aes coord_cartesian element_text facet_wrap 
-#' geom_hline geom_line geom_ribbon ggplot guide_legend guides labs 
-#' scale_colour_manual scale_x_continuous scale_y_continuous theme
-#' @importFrom ggpp geom_table_npc ttheme_gtdefault
+#' @importFrom ggplot2 .pt
+#' @importFrom ggplot2 aes
+#' @importFrom ggplot2 coord_cartesian
+#' @importFrom ggplot2 element_text
+#' @importFrom ggplot2 facet_wrap
+#' @importFrom ggplot2 geom_hline
+#' @importFrom ggplot2 geom_line
+#' @importFrom ggplot2 geom_ribbon
+#' @importFrom ggplot2 ggplot
+#' @importFrom ggplot2 guide_legend
+#' @importFrom ggplot2 guides
+#' @importFrom ggplot2 labs
+#' @importFrom ggplot2 scale_colour_manual
+#' @importFrom ggplot2 scale_x_continuous
+#' @importFrom ggplot2 scale_y_continuous
+#' @importFrom ggplot2 theme
+#' @importFrom ggpp geom_table_npc
+#' @importFrom ggpp ttheme_gtdefault
 #' @importFrom stringr str_split_i
 retrospective_analysis_ggplot <- function(
   df_lists, indicator_name, n_col = 3, position = "top-left", text_size = 6, 
@@ -1232,9 +1313,21 @@ retrospective_analysis_ggplot <- function(
 #'
 #' @export
 #' @importFrom dplyr filter
-#' @importFrom ggplot2 .pt aes coord_cartesian facet_grid geom_hline geom_point 
-#' geom_rect geom_segment ggplot labs scale_fill_manual scale_y_continuous theme
-#' @importFrom ggpp geom_table_npc ttheme_gtdefault
+#' @importFrom ggplot2 .pt
+#' @importFrom ggplot2 aes
+#' @importFrom ggplot2 coord_cartesian
+#' @importFrom ggplot2 facet_grid
+#' @importFrom ggplot2 geom_hline
+#' @importFrom ggplot2 geom_point
+#' @importFrom ggplot2 geom_rect
+#' @importFrom ggplot2 geom_segment
+#' @importFrom ggplot2 ggplot
+#' @importFrom ggplot2 labs
+#' @importFrom ggplot2 scale_fill_manual
+#' @importFrom ggplot2 scale_y_continuous
+#' @importFrom ggplot2 theme
+#' @importFrom ggpp geom_table_npc
+#' @importFrom ggpp ttheme_gtdefault
 #' @importFrom stringr str_split_i
 runs_tests_ggplot <- function(
   df_lists, position = "top-left", text_size = 6, title_x = "Year", 
@@ -1376,12 +1469,18 @@ runs_tests_ggplot <- function(
 #' )
 #' }
 #' 
+#' @return An invisible \code{gt} table with the formatted summary. The function
+#'   is mainly called for its side effects: it displays the table (\code{show})
+#'   and/or saves it to a file (\code{save}, \code{dir}, \code{filename}). When
+#'   \code{show = "console"}, the data are printed to the console.
+#' 
 #' @family visualization functions
 #' 
 #' @export
 #' @importFrom gt gtsave
 #' @importFrom openxlsx write.xlsx
-#' @importFrom rstudioapi isAvailable viewer
+#' @importFrom rstudioapi isAvailable
+#' @importFrom rstudioapi viewer
 #' @importFrom utils browseURL
 summary_table <- function(
   data, show = "html", save = NULL, dir = NULL, filename = "summary_table", 
@@ -1526,9 +1625,17 @@ summary_table <- function(
 #' @family trajectories functions
 #'
 #' @export
-#' @importFrom dplyr %>% filter
-#' @importFrom ggplot2 aes coord_cartesian facet_wrap geom_hline geom_line 
-#' geom_ribbon ggplot labs scale_y_continuous theme
+#' @importFrom dplyr filter
+#' @importFrom ggplot2 aes
+#' @importFrom ggplot2 coord_cartesian
+#' @importFrom ggplot2 facet_wrap
+#' @importFrom ggplot2 geom_hline
+#' @importFrom ggplot2 geom_line
+#' @importFrom ggplot2 geom_ribbon
+#' @importFrom ggplot2 ggplot
+#' @importFrom ggplot2 labs
+#' @importFrom ggplot2 scale_y_continuous
+#' @importFrom ggplot2 theme
 trajectories_ggplot <- function(
   df, indicator_name, blim = 0.4, n_col = 3, title_x = "Year", use_si_suffix = FALSE, 
   y_decimals = NULL, palette = NULL, title_y = NULL, x_lim = NULL, 
@@ -1554,8 +1661,7 @@ trajectories_ggplot <- function(
   .axis_limit(x_lim)
 
   # Filter data based on the indicator
-  df <- df %>%
-    filter(indicator == indicator_name)
+  df <- filter(df, indicator == indicator_name)
 
   # Default limits from the data
   if (is.null(y_lim)) {

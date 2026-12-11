@@ -6,7 +6,7 @@
 \usage{
 create_report(
   filename = NULL,
-  dir = getwd(),
+  dir = NULL,
   fits_data = list(),
   hind_data = list(),
   kobe_data = list(),
@@ -32,8 +32,11 @@ to be loaded. If supplied, it has priority over the other data
 arguments. If \code{NULL}, the data are taken from the pre-computed data
 structures and/or the model objects. Defaults to \code{NULL}.}
 
-\item{dir}{A character string with the directory where \code{filename} is
-located. Defaults to the current working directory (\code{getwd()}).}
+\item{dir}{A character string with the path to the directory where
+\code{filename} will be saved. Only used when \code{filename} is not
+\code{NULL}, and then it must be provided and the directory must already
+exist. If \code{filename = NULL}, no file is written and \code{dir} is
+ignored.}
 
 \item{fits_data}{A named list as returned by \code{\link{fits_data}()},
 with the elements \code{Li_Ui}, \code{CI_80} and \code{CI_95}. If empty,

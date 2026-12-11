@@ -59,17 +59,17 @@ res2 <- retrospective_analysis_data(list(hc_S01, hc_S02))
 
 }
 \seealso{
-Other preparation functions: 
-\code{\link{fits_data}()},
-\code{\link{hindcast_data}()},
-\code{\link{kobe_data}()},
-\code{\link{priors_posteriors_data}()},
-\code{\link{runs_tests_data}()},
-\code{\link{trajectories_data}()}
+Other preparation functions:
+\code{\link[=fits_data]{fits_data()}},
+\code{\link[=hindcast_data]{hindcast_data()}},
+\code{\link[=kobe_data]{kobe_data()}},
+\code{\link[=priors_posteriors_data]{priors_posteriors_data()}},
+\code{\link[=runs_tests_data]{runs_tests_data()}},
+\code{\link[=trajectories_data]{trajectories_data()}}
 
-Other retrospective analysis functions: 
-\code{\link{get_rho}()},
-\code{\link{retrospective_analysis_ggplot}()}
+Other retrospective analysis functions:
+\code{\link[=get_rho]{get_rho()}},
+\code{\link[=retrospective_analysis_ggplot]{retrospective_analysis_ggplot()}}
 }
 \concept{preparation functions}
 \concept{retrospective analysis functions}

@@ -45,7 +45,9 @@
 #' @family extraction functions
 #' 
 #' @export
-#' @importFrom dplyr %>% bind_rows rename
+#' @importFrom dplyr %>%
+#' @importFrom dplyr bind_rows
+#' @importFrom dplyr rename
 get_estimates <- function(list_fit_models) {
   if (is.null(list_fit_models) || identical(list_fit_models, list())) {
     return(NULL)
@@ -125,7 +127,10 @@ get_estimates <- function(list_fit_models) {
 #' @family extraction functions
 #' 
 #' @export
-#' @importFrom dplyr %>% bind_rows relocate rename
+#' @importFrom dplyr %>%
+#' @importFrom dplyr bind_rows
+#' @importFrom dplyr relocate
+#' @importFrom dplyr rename
 get_hc_estimates <- function(list_hc_models) {
   if (is.null(list_hc_models) || identical(list_hc_models, list())) {
     return(NULL)
@@ -212,7 +217,9 @@ get_hc_estimates <- function(list_hc_models) {
 #' @family extraction functions
 #' 
 #' @export
-#' @importFrom dplyr %>% bind_rows relocate
+#' @importFrom dplyr %>%
+#' @importFrom dplyr bind_rows
+#' @importFrom dplyr relocate
 get_hc_pars <- function(list_hc_models) {
   if (is.null(list_hc_models) || identical(list_hc_models, list())) {
     return(NULL)
@@ -613,7 +620,11 @@ get_ppvr <- function(df_lists) {
 #' @family extraction functions
 #' 
 #' @export
-#' @importFrom dplyr %>% across bind_rows mutate rename
+#' @importFrom dplyr %>%
+#' @importFrom dplyr across
+#' @importFrom dplyr bind_rows
+#' @importFrom dplyr mutate
+#' @importFrom dplyr rename
 get_refpts <- function(list_fit_models) {
   if (is.null(list_fit_models) || identical(list_fit_models, list())) {
     return(NULL)
@@ -683,7 +694,8 @@ get_refpts <- function(list_fit_models) {
 #' @family retrospective analysis functions
 #' 
 #' @export
-#' @importFrom dplyr %>% select
+#' @importFrom dplyr %>%
+#' @importFrom dplyr select
 #' @importFrom tidyr pivot_wider
 get_rho <- function(df_lists) {
   temp00 <- df_lists$rho_data 

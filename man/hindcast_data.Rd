@@ -59,17 +59,17 @@ res2 <- hindcast_data(list(hc_S01, hc_S02))
 
 }
 \seealso{
-Other preparation functions: 
-\code{\link{fits_data}()},
-\code{\link{kobe_data}()},
-\code{\link{priors_posteriors_data}()},
-\code{\link{retrospective_analysis_data}()},
-\code{\link{runs_tests_data}()},
-\code{\link{trajectories_data}()}
+Other preparation functions:
+\code{\link[=fits_data]{fits_data()}},
+\code{\link[=kobe_data]{kobe_data()}},
+\code{\link[=priors_posteriors_data]{priors_posteriors_data()}},
+\code{\link[=retrospective_analysis_data]{retrospective_analysis_data()}},
+\code{\link[=runs_tests_data]{runs_tests_data()}},
+\code{\link[=trajectories_data]{trajectories_data()}}
 
-Other hindcasts functions: 
-\code{\link{get_mase}()},
-\code{\link{hindcast_ggplot}()}
+Other hindcasts functions:
+\code{\link[=get_mase]{get_mase()}},
+\code{\link[=hindcast_ggplot]{hindcast_ggplot()}}
 }
 \concept{hindcasts functions}
 \concept{preparation functions}

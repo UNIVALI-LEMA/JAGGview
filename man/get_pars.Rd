@@ -12,13 +12,10 @@ get_pars(list_fit_models)
 single fit is automatically wrapped into a list.}
 }
 \value{
-A data frame containing parameter estimates for each model,
-including the parameter name and associated scenario.
-
-A data frame with one row per scenario and indicator. The firts two
+A data frame with one row per scenario and indicator. The first two
 columns are \code{Scenario} and \code{Indicator}, followed by the columns
 of the \code{pars} component. Returns \code{NULL} if
-\code{lits_fit_models} is \code{NULL} or an empty list.
+\code{list_fit_models} is \code{NULL} or an empty list.
 }
 \description{
 Extracts the model parameter of one or more JABBA fits and combines them
@@ -63,16 +60,16 @@ summary_table(get_pars(list(fit.S01, fit.S02)))
 \seealso{
 \code{\link{summary_table}}
 
-Other extraction functions: 
-\code{\link{get_estimates}()},
-\code{\link{get_hc_estimates}()},
-\code{\link{get_hc_pars}()},
-\code{\link{get_hc_stats}()},
-\code{\link{get_mase}()},
-\code{\link{get_ppmr}()},
-\code{\link{get_ppvr}()},
-\code{\link{get_refpts}()},
-\code{\link{get_rho}()},
-\code{\link{get_stats}()}
+Other extraction functions:
+\code{\link[=get_estimates]{get_estimates()}},
+\code{\link[=get_hc_estimates]{get_hc_estimates()}},
+\code{\link[=get_hc_pars]{get_hc_pars()}},
+\code{\link[=get_hc_stats]{get_hc_stats()}},
+\code{\link[=get_mase]{get_mase()}},
+\code{\link[=get_ppmr]{get_ppmr()}},
+\code{\link[=get_ppvr]{get_ppvr()}},
+\code{\link[=get_refpts]{get_refpts()}},
+\code{\link[=get_rho]{get_rho()}},
+\code{\link[=get_stats]{get_stats()}}
 }
 \concept{extraction functions}
