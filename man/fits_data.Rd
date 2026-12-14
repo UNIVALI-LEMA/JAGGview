@@ -41,13 +41,9 @@ If \code{indices_factor} is supplied, the \code{Index} column is reordered
 following that vector.
 }
 \examples{
-\dontrun{
-# Build the JABBA input and fit the model for each scenario
-jb.S01 <- JABBA::build_jabba(...)
-fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-
-jb.S02 <- JABBA::build_jabba(...)
-fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
+\donttest{
+# Get fit JABBA results from JAGGview dataset
+data(fit_S01, fit_S02)
 
 # A single fit
 res1 <- fits_data(fit.S01)
@@ -58,16 +54,16 @@ res2 <- fits_data(list(fit.S01, fit.S02))
 
 }
 \seealso{
-Other preparation functions: 
-\code{\link{hindcast_data}()},
-\code{\link{kobe_data}()},
-\code{\link{priors_posteriors_data}()},
-\code{\link{retrospective_analysis_data}()},
-\code{\link{runs_tests_data}()},
-\code{\link{trajectories_data}()}
+Other preparation functions:
+\code{\link[=hindcast_data]{hindcast_data()}},
+\code{\link[=kobe_data]{kobe_data()}},
+\code{\link[=priors_posteriors_data]{priors_posteriors_data()}},
+\code{\link[=retrospective_analysis_data]{retrospective_analysis_data()}},
+\code{\link[=runs_tests_data]{runs_tests_data()}},
+\code{\link[=trajectories_data]{trajectories_data()}}
 
-Other fits functions: 
-\code{\link{fits_ggplot}()}
+Other fits functions:
+\code{\link[=fits_ggplot]{fits_ggplot()}}
 }
 \concept{fits functions}
 \concept{preparation functions}

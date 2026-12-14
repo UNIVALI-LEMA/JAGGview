@@ -32,22 +32,17 @@ result is ready for \code{\link{hindcast_ggplot}()}.
 }
 \details{
 Hindcast runs are extracted and the retrospective labels are formatted. MASE
-is computed with \code{JABBA::jbmase()}. Indices whose MASE is \code{NA} are
-removed from all returned data frames.
+is computed with internal function \code{.jbmase()}, imported from
+\code{JABBA} package. Indices whose MASE is \code{NA} are removed from all
+returned data frames.
 
 If \code{indices_factor} is supplied, the \code{Index} column is reordered
 following that vector.
 }
 \examples{
-\dontrun{
-# Build the JABBA input, fit the model and run the hindcast per scenario
-jb.S01 <- JABBA::build_jabba(...)
-fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-hc_S01 <- hindcast_jabba(jb.S01, fit.S01, ...)
-
-jb.S02 <- JABBA::build_jabba(...)
-fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
-hc_S02 <- hindcast_jabba(jb.S02, fit.S01, ...)
+\donttest{
+# Get hindcast JABBA results from JAGGview dataset
+data(hc_S01, hc_S02)
 
 # A single hindcast
 res1 <- hindcast_data(hc_S01)
@@ -58,17 +53,17 @@ res2 <- hindcast_data(list(hc_S01, hc_S02))
 
 }
 \seealso{
-Other preparation functions: 
-\code{\link{fits_data}()},
-\code{\link{kobe_data}()},
-\code{\link{priors_posteriors_data}()},
-\code{\link{retrospective_analysis_data}()},
-\code{\link{runs_tests_data}()},
-\code{\link{trajectories_data}()}
+Other preparation functions:
+\code{\link[=fits_data]{fits_data()}},
+\code{\link[=kobe_data]{kobe_data()}},
+\code{\link[=priors_posteriors_data]{priors_posteriors_data()}},
+\code{\link[=retrospective_analysis_data]{retrospective_analysis_data()}},
+\code{\link[=runs_tests_data]{runs_tests_data()}},
+\code{\link[=trajectories_data]{trajectories_data()}}
 
-Other hindcasts functions: 
-\code{\link{get_mase}()},
-\code{\link{hindcast_ggplot}()}
+Other hindcasts functions:
+\code{\link[=get_mase]{get_mase()}},
+\code{\link[=hindcast_ggplot]{hindcast_ggplot()}}
 }
 \concept{hindcasts functions}
 \concept{preparation functions}

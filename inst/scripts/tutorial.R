@@ -16,39 +16,8 @@ library(JABBA)
 
 set.seed(123)
 
-# Get JABBA data
-data(iccat)
-whm <- iccat$whm
-
-# Scenario S01: simple Schaefer, without se
-jb_S01 <- build_jabba(
-  catch = whm$catch, 
-  cpue = whm$cpue, 
-  se = NULL, 
-  assessment = "WHM", 
-  scenario = "S01"
-)
-
-fit.S01 <- fit_jabba(jb_S01, quickmcmc = TRUE)
-
-# Scenario S02: Pella with priors
-jb_S02 <- build_jabba(
-  catch = whm$catch, 
-  cpue = whm$cpue, 
-  se = whm$se, 
-  assessment = "WHM", 
-  scenario = "S02",
-  model.type = "Pella",
-  r.prior = c(0.181, 0.18),
-  BmsyK = 0.39,
-  igamma = c(0.001, 0.001)
-)
-
-fit.S02 <- fit_jabba(jb_S02, quickmcmc = TRUE)
-
-# Hindcast (retrospective) for each model
-hc_S01 <- hindcast_jabba(jb_S01, fit.S01, peels = 1:5)
-hc_S02 <- hindcast_jabba(jb_S02, fit.S02, peels = 1:5)
+# Get JABBA results from JAGGview dataset
+data(fit_S01, fit_S02, hc_S01, hc_S02)
 
 # List JABBA Model results
 list_fit_models <- list(fit.S01, fit.S02)
@@ -87,8 +56,8 @@ kobe <- kobe_data(list_fit_models)
 kobe_ggplot(
   df_lists = kobe,
   n_col = 3,
-  title_x = expression(B/B[MSY]),
-  title_y = expression(F/F[MSY])
+  title_x = expression("B"/"B"["MSY"]),
+  title_y = expression("F"/"F"["MSY"])
 )
 
 # Convert JABBA fit output into the data required by the plotting function 

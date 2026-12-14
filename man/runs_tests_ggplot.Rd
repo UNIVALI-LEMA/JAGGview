@@ -64,11 +64,11 @@ A \code{ggplot} object.
 \description{
 Creates a ggplot2-based visualization of the runs test diagnostics of the
 CPUE residuals, showing the residuals, the 3-sigma limits of the test and
-it's p-value, by scenario and index. The input is the output of
+its p-value, by scenario and index. The input is the output of
 \code{\link{runs_tests_data}()}.
 }
 \details{
-Each panel show one scenario (rows) and one index (columns). The shaded
+Each panel shows one scenario (rows) and one index (columns). The shaded
 rectangle marks the 3-sigma limits of the runs test (\code{lcl} and
 \code{ucl}) over the years of the series. It is green when the runs test
 does not reject randomness (p-value >= 0.05) and red otherwise
@@ -78,37 +78,33 @@ limits are white and residuals outside the limits are red and larger. The
 p-value of each panel is shown in a table.
 }
 \examples{
-\dontrun{
-# Build the JABBA input and fit the model for each scenario
-jb.S01 <- JABBA::build_jabba(...)
-fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-
-jb.S02 <- JABBA::build_jabba(...)
-fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
+\donttest{
+# Get fit JABBA results from JAGGview dataset
+data(fit_S01, fit_S02)
 
 # Prepare the data and plot
-df <- runs_tests_data(list(fit.S01, fit.S02))
-runs_tests_ggplot(df)
+data <- runs_tests_data(list(fit.S01, fit.S02))
+runs_tests_ggplot(data)
 
 # With the p-value table at the bottom right
-runs_tests_ggplot(df, position = "bottom-right")
+runs_tests_ggplot(data, position = "bottom-right")
 }
 
 }
 \seealso{
-Other visualization functions: 
-\code{\link{cpue_residuals_ggplot}()},
-\code{\link{fits_ggplot}()},
-\code{\link{hindcast_ggplot}()},
-\code{\link{kobe_ggplot}()},
-\code{\link{priors_posteriors_ggplot}()},
-\code{\link{retrospective_analysis_ggplot}()},
-\code{\link{summary_table}()},
-\code{\link{trajectories_ggplot}()}
+Other visualization functions:
+\code{\link[=cpue_residuals_ggplot]{cpue_residuals_ggplot()}},
+\code{\link[=fits_ggplot]{fits_ggplot()}},
+\code{\link[=hindcast_ggplot]{hindcast_ggplot()}},
+\code{\link[=kobe_ggplot]{kobe_ggplot()}},
+\code{\link[=priors_posteriors_ggplot]{priors_posteriors_ggplot()}},
+\code{\link[=retrospective_analysis_ggplot]{retrospective_analysis_ggplot()}},
+\code{\link[=summary_table]{summary_table()}},
+\code{\link[=trajectories_ggplot]{trajectories_ggplot()}}
 
-Other cpue residuals runs tests functions: 
-\code{\link{cpue_residuals_ggplot}()},
-\code{\link{runs_tests_data}()}
+Other cpue residuals runs tests functions:
+\code{\link[=cpue_residuals_ggplot]{cpue_residuals_ggplot()}},
+\code{\link[=runs_tests_data]{runs_tests_data()}}
 }
 \concept{cpue residuals runs tests functions}
 \concept{visualization functions}

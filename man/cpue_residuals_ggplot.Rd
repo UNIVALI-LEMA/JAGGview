@@ -82,13 +82,9 @@ smoothed trend (black line and band) is computed by
 table is placed at the position given by \code{position}.
 }
 \examples{
-\dontrun{
-# Build the JABBA input and fit the model for each scenario
-jb.S01 <- JABBA::build_jabba(...)
-fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-
-jb.S02 <- JABBA::build_jabba(...)
-fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
+\donttest{
+# Get fit JABBA results from JAGGview dataset
+data(fit_S01, fit_S02)
 
 # Prepare the data and plot
 data <- runs_tests_data(list(fit.S01, fit.S02))
@@ -100,19 +96,19 @@ cpue_residuals_ggplot(data, n_col = 2, position = "bottom-right")
 
 }
 \seealso{
-Other visualization functions: 
-\code{\link{fits_ggplot}()},
-\code{\link{hindcast_ggplot}()},
-\code{\link{kobe_ggplot}()},
-\code{\link{priors_posteriors_ggplot}()},
-\code{\link{retrospective_analysis_ggplot}()},
-\code{\link{runs_tests_ggplot}()},
-\code{\link{summary_table}()},
-\code{\link{trajectories_ggplot}()}
+Other visualization functions:
+\code{\link[=fits_ggplot]{fits_ggplot()}},
+\code{\link[=hindcast_ggplot]{hindcast_ggplot()}},
+\code{\link[=kobe_ggplot]{kobe_ggplot()}},
+\code{\link[=priors_posteriors_ggplot]{priors_posteriors_ggplot()}},
+\code{\link[=retrospective_analysis_ggplot]{retrospective_analysis_ggplot()}},
+\code{\link[=runs_tests_ggplot]{runs_tests_ggplot()}},
+\code{\link[=summary_table]{summary_table()}},
+\code{\link[=trajectories_ggplot]{trajectories_ggplot()}}
 
-Other cpue residuals runs tests functions: 
-\code{\link{runs_tests_data}()},
-\code{\link{runs_tests_ggplot}()}
+Other cpue residuals runs tests functions:
+\code{\link[=runs_tests_data]{runs_tests_data()}},
+\code{\link[=runs_tests_ggplot]{runs_tests_ggplot()}}
 }
 \concept{cpue residuals runs tests functions}
 \concept{visualization functions}

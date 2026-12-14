@@ -31,13 +31,9 @@ column per indicator. This function is a convenience accessor for extracting
 PPMR results for further analysis or visualization.
 }
 \examples{
-\dontrun{
-# Build the JABBA input and fit the model for each scenario
-jb.S01 <- JABBA::build_jabba(...)
-fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-
-jb.S02 <- JABBA::build_jabba(...)
-fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
+\donttest{
+# Get fit JABBA results from JAGGview dataset
+data(fit_S01, fit_S02)
 
 # Prepare the data and extract the PPMR
 data <- priors_posteriors_data(list(fit.S01, fit.S02))
@@ -51,22 +47,22 @@ summary_table(get_ppmr(data))
 \seealso{
 \code{\link{summary_table}}
 
-Other extraction functions: 
-\code{\link{get_estimates}()},
-\code{\link{get_hc_estimates}()},
-\code{\link{get_hc_pars}()},
-\code{\link{get_hc_stats}()},
-\code{\link{get_mase}()},
-\code{\link{get_pars}()},
-\code{\link{get_ppvr}()},
-\code{\link{get_refpts}()},
-\code{\link{get_rho}()},
-\code{\link{get_stats}()}
+Other extraction functions:
+\code{\link[=get_estimates]{get_estimates()}},
+\code{\link[=get_hc_estimates]{get_hc_estimates()}},
+\code{\link[=get_hc_pars]{get_hc_pars()}},
+\code{\link[=get_hc_stats]{get_hc_stats()}},
+\code{\link[=get_mase]{get_mase()}},
+\code{\link[=get_pars]{get_pars()}},
+\code{\link[=get_ppvr]{get_ppvr()}},
+\code{\link[=get_refpts]{get_refpts()}},
+\code{\link[=get_rho]{get_rho()}},
+\code{\link[=get_stats]{get_stats()}}
 
-Other priors vs posteriors functions: 
-\code{\link{get_ppvr}()},
-\code{\link{priors_posteriors_data}()},
-\code{\link{priors_posteriors_ggplot}()}
+Other priors vs posteriors functions:
+\code{\link[=get_ppvr]{get_ppvr()}},
+\code{\link[=priors_posteriors_data]{priors_posteriors_data()}},
+\code{\link[=priors_posteriors_ggplot]{priors_posteriors_ggplot()}}
 }
 \concept{extraction functions}
 \concept{priors vs posteriors functions}

@@ -39,13 +39,19 @@ the table. Must be one of:
 Defaults to \code{NULL}.}
 
 \item{dir}{Optional. Character string for the output directory name, creates
-it if don't exists. Defaults to \code{NULL}.}
+it if don't exist. Defaults to \code{NULL}.}
 
 \item{filename}{A character string for the output file name, without the
 extension. Defaults to \code{"summary_table"}.}
 
 \item{digits}{An integer indicating the number of decimals places to display.
 Defaults to 4.}
+}
+\value{
+An invisible \code{gt} table with the formatted summary. The function
+is mainly called for its side effects: it displays the table (\code{show})
+and/or saves it to a file (\code{save}, \code{dir}, \code{filename}). When
+\code{show = "console"}, the data are printed to the console.
 }
 \description{
 Creates a formatted table, using the \pkg{gt} package, from the data frames
@@ -69,30 +75,36 @@ unless \code{filename} includes a path. Saving as \code{"png"} or
 \code{"pdf"} requires the \pkg{webshot2} package.
 }
 \examples{
-\dontrun{
+\donttest{
+# Get JABBA results from JAGGview dataset
+data(fit_S01, hc_S01)
+
 # Table in the Viewer
-summary_table(get_mase(hindcast_data(list_hc_models)))
+summary_table(get_mase(hindcast_data(hc_S01)))
 
 # PNG image in the Viewer
-summary_table(get_ppmr(priors_posteriors_data(list_fit_models)), "png")
+if (interactive() && requireNamespace("webshot2", quietly = TRUE)) {
+  summary_table(get_ppmr(priors_posteriors_data(fit.S01)), "png")
+}
+
 
 # Print to the console and save as an Excel file in the results folder
 summary_table(
-  data = get_pars(list_fit_models), show = "console", save = "xlsx", 
-  dir = "results", filename = "pars_table"
+  data = get_pars(fit.S01), show = "console", save = "xlsx", 
+  dir = tempdir(), filename = "pars_table"
 )
 }
 
 }
 \seealso{
-Other visualization functions: 
-\code{\link{cpue_residuals_ggplot}()},
-\code{\link{fits_ggplot}()},
-\code{\link{hindcast_ggplot}()},
-\code{\link{kobe_ggplot}()},
-\code{\link{priors_posteriors_ggplot}()},
-\code{\link{retrospective_analysis_ggplot}()},
-\code{\link{runs_tests_ggplot}()},
-\code{\link{trajectories_ggplot}()}
+Other visualization functions:
+\code{\link[=cpue_residuals_ggplot]{cpue_residuals_ggplot()}},
+\code{\link[=fits_ggplot]{fits_ggplot()}},
+\code{\link[=hindcast_ggplot]{hindcast_ggplot()}},
+\code{\link[=kobe_ggplot]{kobe_ggplot()}},
+\code{\link[=priors_posteriors_ggplot]{priors_posteriors_ggplot()}},
+\code{\link[=retrospective_analysis_ggplot]{retrospective_analysis_ggplot()}},
+\code{\link[=runs_tests_ggplot]{runs_tests_ggplot()}},
+\code{\link[=trajectories_ggplot]{trajectories_ggplot()}}
 }
 \concept{visualization functions}

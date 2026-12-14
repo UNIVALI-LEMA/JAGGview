@@ -353,7 +353,7 @@
         rho_var, text_size, 
         str_split_i(position, "-", 2),
         str_split_i(position, "-", 1), 
-        "rho", "\u03c1", decimals = 3
+        "rho", .rho_label(), decimals = 3
       )
 
       shapes <- append(shapes, table$shapes)
@@ -363,7 +363,7 @@
       data_lines <- data_lines %>%
         filter(!is.na(SB_i), !is.na(SP))
 
-      plot_ly(colors = c("black", ss3col(8))) %>%
+      plot_ly(colors = c("black", .ss3col(8))) %>%
         add_lines(
           data = data_lines,
           x = ~SB_i,

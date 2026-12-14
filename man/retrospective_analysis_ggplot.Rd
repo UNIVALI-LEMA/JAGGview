@@ -100,20 +100,14 @@ of biomass, one for each run.
 
 The table in each panel shows the retrospective bias (rho) of the selected
 indicator. The colors of the retrospective runs come from
-\code{JABBA::ss3col()}, which supports up to 8 runs. The axis limits are
-applied with \code{ggplot2::coord_cartesian()}, so they are the same in all
-panels.
+internal function \code{.ss3col()} imported from \code{JABBA} package, which
+supports up to 8 #' runs. The axis limits are applied with
+\code{ggplot2::coord_cartesian()}, so they are the same in all panels.
 }
 \examples{
-\dontrun{
-# Build the JABBA input, fit the model and run the hindcast per scenario
-jb.S01 <- JABBA::build_jabba(...)
-fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-hc_S01 <- JABBA::hindcast_jabba(jb.S01, fit.S01, ...)
-
-jb.S02 <- JABBA::build_jabba(...)
-fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
-hc_S02 <- JABBA::hindcast_jabba(jb.S02, fit.S02, ...)
+\donttest{
+# Get hindcast JABBA results from JAGGview dataset
+data(hc_S01, hc_S02)
 
 # Prepare the data and plot
 data <- retrospective_analysis_data(list(hc_S01, hc_S02))
@@ -125,19 +119,19 @@ retrospective_analysis_ggplot(data, "MSY", n_col = 2)
 
 }
 \seealso{
-Other visualization functions: 
-\code{\link{cpue_residuals_ggplot}()},
-\code{\link{fits_ggplot}()},
-\code{\link{hindcast_ggplot}()},
-\code{\link{kobe_ggplot}()},
-\code{\link{priors_posteriors_ggplot}()},
-\code{\link{runs_tests_ggplot}()},
-\code{\link{summary_table}()},
-\code{\link{trajectories_ggplot}()}
+Other visualization functions:
+\code{\link[=cpue_residuals_ggplot]{cpue_residuals_ggplot()}},
+\code{\link[=fits_ggplot]{fits_ggplot()}},
+\code{\link[=hindcast_ggplot]{hindcast_ggplot()}},
+\code{\link[=kobe_ggplot]{kobe_ggplot()}},
+\code{\link[=priors_posteriors_ggplot]{priors_posteriors_ggplot()}},
+\code{\link[=runs_tests_ggplot]{runs_tests_ggplot()}},
+\code{\link[=summary_table]{summary_table()}},
+\code{\link[=trajectories_ggplot]{trajectories_ggplot()}}
 
-Other retrospective analysis functions: 
-\code{\link{get_rho}()},
-\code{\link{retrospective_analysis_data}()}
+Other retrospective analysis functions:
+\code{\link[=get_rho]{get_rho()}},
+\code{\link[=retrospective_analysis_data]{retrospective_analysis_data()}}
 }
 \concept{retrospective analysis functions}
 \concept{visualization functions}

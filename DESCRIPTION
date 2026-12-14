@@ -13,13 +13,12 @@ Description: Provides functions to prepare, visualize, and report results from '
     retrospective analyses, residual runs tests, Kobe plots, prior and posterior
     distributions, and trajectories. Static figures are built with 'ggplot2', and an
     interactive dashboard is provided with 'shiny' and 'bs4Dash'.
-License: CC BY-NC-SA 4.0
+License: GPL-3
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.3
 Suggests: 
-    JABBA,
-    testthat (>= 3.0.0)
+    testthat (>= 3.0.0),
+    webshot2
 Config/testthat/edition: 3
 Imports: 
     bs4Dash,
@@ -34,12 +33,13 @@ Imports:
     gt,
     htmltools,
     htmlwidgets,
-    JABBA,
     memuse,
     openxlsx,
     plotly,
     ps,
     purrr,
+    randtests,
+    reshape2,
     rlang,
     rstudioapi,
     scales,
@@ -51,3 +51,4 @@ Imports:
     tools
 URL: https://github.com/UNIVALI-LEMA/JAGGview
 BugReports: https://github.com/UNIVALI-LEMA/JAGGview/issues
+Config/roxygen2/version: 8.0.0

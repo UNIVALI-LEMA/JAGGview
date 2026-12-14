@@ -78,8 +78,9 @@ trajectories. Points show the observed values (large) and the predicted
 values (small) at the first hindcast year of each run. The MASE of each
 panel is shown in a table.
 
-The colors of the retrospective runs come from \code{JABBA::ss3col()},
-which supports up to 8 runs.
+The colors of the retrospective runs come from internal function
+\code{.ss3col()} imported from \code{JABBA} package, which supports up to 8
+runs.
 
 If \code{zoom = TRUE}, a zoomed view of the hindcast window is inserted in
 the upper right corner of each panel, and the window is marked by a dashed
@@ -91,15 +92,9 @@ trajectories, observed and predicted points, and annotations of MASE values.
 Results are faceted by scenario and index.
 }
 \examples{
-\dontrun{
-# Build the JABBA input, fit the model and run the hindcast per scenario
-jb.S01 <- JABBA::build_jabba(...)
-fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-hc_S01 <- JABBA::hindcast_jabba(jb.S01, fit.S01, ...)
-
-jb.S02 <- JABBA::build_jabba(...)
-fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
-hc_S02 <- JABBA::hindcast_jabba(jb.S02, fit.S02, ...)
+\donttest{
+# Get hindcast JABBA results from JAGGview dataset
+data(hc_S01, hc_S02)
 
 # Prepare the data and plot
 data <- hindcast_data(list(hc_S01, hc_S02))
@@ -111,19 +106,19 @@ hindcast_ggplot(data, zoom = TRUE, position = "bottom-right")
 
 }
 \seealso{
-Other visualization functions: 
-\code{\link{cpue_residuals_ggplot}()},
-\code{\link{fits_ggplot}()},
-\code{\link{kobe_ggplot}()},
-\code{\link{priors_posteriors_ggplot}()},
-\code{\link{retrospective_analysis_ggplot}()},
-\code{\link{runs_tests_ggplot}()},
-\code{\link{summary_table}()},
-\code{\link{trajectories_ggplot}()}
+Other visualization functions:
+\code{\link[=cpue_residuals_ggplot]{cpue_residuals_ggplot()}},
+\code{\link[=fits_ggplot]{fits_ggplot()}},
+\code{\link[=kobe_ggplot]{kobe_ggplot()}},
+\code{\link[=priors_posteriors_ggplot]{priors_posteriors_ggplot()}},
+\code{\link[=retrospective_analysis_ggplot]{retrospective_analysis_ggplot()}},
+\code{\link[=runs_tests_ggplot]{runs_tests_ggplot()}},
+\code{\link[=summary_table]{summary_table()}},
+\code{\link[=trajectories_ggplot]{trajectories_ggplot()}}
 
-Other hindcasts functions: 
-\code{\link{get_mase}()},
-\code{\link{hindcast_data}()}
+Other hindcasts functions:
+\code{\link[=get_mase]{get_mase()}},
+\code{\link[=hindcast_data]{hindcast_data()}}
 }
 \concept{hindcasts functions}
 \concept{visualization functions}

@@ -100,13 +100,9 @@ in shape. The axis limits are applied with
 \code{ggplot2::coord_cartesian()}, so they are the same in all panels.
 }
 \examples{
-\dontrun{
-# Build the JABBA input and fit the model for each scenario
-jb.S01 <- JABBA::build_jabba(...)
-fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-
-jb.S02 <- JABBA::build_jabba(...)
-fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
+\donttest{
+# Get fit JABBA results from JAGGview dataset
+data(fit_S01, fit_S02)
 
 # Prepare the data and plot
 data <- priors_posteriors_data(list(fit.S01, fit.S02))
@@ -120,20 +116,20 @@ priors_posteriors_ggplot(
 
 }
 \seealso{
-Other visualization functions: 
-\code{\link{cpue_residuals_ggplot}()},
-\code{\link{fits_ggplot}()},
-\code{\link{hindcast_ggplot}()},
-\code{\link{kobe_ggplot}()},
-\code{\link{retrospective_analysis_ggplot}()},
-\code{\link{runs_tests_ggplot}()},
-\code{\link{summary_table}()},
-\code{\link{trajectories_ggplot}()}
+Other visualization functions:
+\code{\link[=cpue_residuals_ggplot]{cpue_residuals_ggplot()}},
+\code{\link[=fits_ggplot]{fits_ggplot()}},
+\code{\link[=hindcast_ggplot]{hindcast_ggplot()}},
+\code{\link[=kobe_ggplot]{kobe_ggplot()}},
+\code{\link[=retrospective_analysis_ggplot]{retrospective_analysis_ggplot()}},
+\code{\link[=runs_tests_ggplot]{runs_tests_ggplot()}},
+\code{\link[=summary_table]{summary_table()}},
+\code{\link[=trajectories_ggplot]{trajectories_ggplot()}}
 
-Other priors vs posteriors functions: 
-\code{\link{get_ppmr}()},
-\code{\link{get_ppvr}()},
-\code{\link{priors_posteriors_data}()}
+Other priors vs posteriors functions:
+\code{\link[=get_ppmr]{get_ppmr()}},
+\code{\link[=get_ppvr]{get_ppvr()}},
+\code{\link[=priors_posteriors_data]{priors_posteriors_data()}}
 }
 \concept{priors vs posteriors functions}
 \concept{visualization functions}

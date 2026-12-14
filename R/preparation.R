@@ -31,13 +31,9 @@
 #' }
 #'
 #' @examples
-#' \dontrun{
-#' # Build the JABBA input and fit the model for each scenario
-#' jb.S01 <- JABBA::build_jabba(...)
-#' fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-#' 
-#' jb.S02 <- JABBA::build_jabba(...)
-#' fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
+#' \donttest{
+#' # Get fit JABBA results from JAGGview dataset
+#' data(fit_S01, fit_S02)
 #' 
 #' # A single fit
 #' res1 <- fits_data(fit.S01)
@@ -50,15 +46,18 @@
 #' @family fits functions
 #' 
 #' @export
-#' @importFrom tidyr pivot_longer 
-#' @importFrom dplyr %>% full_join mutate select 
+#' @importFrom tidyr pivot_longer
+#' @importFrom dplyr %>%
+#' @importFrom dplyr full_join
+#' @importFrom dplyr mutate
+#' @importFrom dplyr select
 #' @importFrom stats complete.cases
 #' @importFrom forcats fct_relevel
 fits_data <- function(list_fit_models, indices_factor = NULL) {
   # Accepts a single fit by wrapping it into a list
   if (.is_fit_jabba(list_fit_models)) list_fit_models <- list(list_fit_models)
 
-  # Observed indices (mean) and standart errors (variance) per scenario
+  # Observed indices (mean) and standard errors (variance) per scenario
   tmp01 <- .process_scenarios(list_fit_models, vars = "I")
   tmp02 <- .process_scenarios(list_fit_models, vars = "SE2")
 
@@ -87,7 +86,9 @@ fits_data <- function(list_fit_models, indices_factor = NULL) {
   # Extract index names from model inputs
   index_inputseries <- .process_index(list_fit_models)
 
-  if (any(is.na(tmp00$Index))) .fill_na_indices(tmp00, index_inputseries)
+  if (any(is.na(tmp00$Index))) {
+    tmp00 <- .fill_na_indices(tmp00, index_inputseries)
+  }
 
   tmp00 <- tmp00[complete.cases(tmp00),] %>% 
     mutate(
@@ -103,7 +104,9 @@ fits_data <- function(list_fit_models, indices_factor = NULL) {
     .validate_indices(unique(tmp03$Index), indices_factor)
   }
 
-  if (any(is.na(tmp03$Index))) .fill_na_indices(tmp03, index_inputseries)
+  if (any(is.na(tmp03$Index))){
+    tmp03 <- .fill_na_indices(tmp03, index_inputseries)
+  }
 
   tmp03 <- tmp03 %>% 
     mutate(
@@ -152,8 +155,9 @@ fits_data <- function(list_fit_models, indices_factor = NULL) {
 #'
 #' @details
 #' Hindcast runs are extracted and the retrospective labels are formatted. MASE 
-#' is computed with \code{JABBA::jbmase()}. Indices whose MASE is \code{NA} are 
-#' removed from all returned data frames.
+#' is computed with internal function \code{.jbmase()}, imported from 
+#' \code{JABBA} package. Indices whose MASE is \code{NA} are removed from all 
+#' returned data frames.
 #' 
 #' If \code{indices_factor} is supplied, the \code{Index} column is reordered
 #' following that vector.
@@ -175,15 +179,9 @@ fits_data <- function(list_fit_models, indices_factor = NULL) {
 #' }
 #'
 #' @examples
-#' \dontrun{
-#' # Build the JABBA input, fit the model and run the hindcast per scenario
-#' jb.S01 <- JABBA::build_jabba(...)
-#' fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-#' hc_S01 <- hindcast_jabba(jb.S01, fit.S01, ...)
-#' 
-#' jb.S02 <- JABBA::build_jabba(...)
-#' fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
-#' hc_S02 <- hindcast_jabba(jb.S02, fit.S01, ...)
+#' \donttest{
+#' # Get hindcast JABBA results from JAGGview dataset
+#' data(hc_S01, hc_S02)
 #' 
 #' # A single hindcast
 #' res1 <- hindcast_data(hc_S01)
@@ -196,7 +194,13 @@ fits_data <- function(list_fit_models, indices_factor = NULL) {
 #' @family hindcasts functions
 #'
 #' @export
-#' @importFrom dplyr %>% filter group_by mutate pull rename ungroup
+#' @importFrom dplyr %>%
+#' @importFrom dplyr filter
+#' @importFrom dplyr group_by
+#' @importFrom dplyr mutate
+#' @importFrom dplyr pull
+#' @importFrom dplyr rename
+#' @importFrom dplyr ungroup
 #' @importFrom forcats fct_relevel
 hindcast_data <- function(list_hc_models, indices_factor = NULL) {
   # Accepts a single fit by wrapping it into a list
@@ -310,13 +314,9 @@ hindcast_data <- function(list_hc_models, indices_factor = NULL) {
 #' Returns \code{NULL} if the process is aborted due to low memory.
 #'
 #' @examples
-#' \dontrun{
-#' # Build the JABBA input and fit the model for each scenario
-#' jb.S01 <- JABBA::build_jabba(...)
-#' fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-#' 
-#' jb.S02 <- JABBA::build_jabba(...)
-#' fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
+#' \donttest{
+#' # Get fit JABBA results from JAGGview dataset
+#' data(fit_S01, fit_S02)
 #' 
 #' # A single fit
 #' res1 <- kobe_data(fit.S01)
@@ -329,7 +329,12 @@ hindcast_data <- function(list_hc_models, indices_factor = NULL) {
 #' @family kobe functions
 #'
 #' @export
-#' @importFrom dplyr %>% summarise arrange filter rename mutate
+#' @importFrom dplyr %>%
+#' @importFrom dplyr summarise
+#' @importFrom dplyr arrange
+#' @importFrom dplyr filter
+#' @importFrom dplyr rename
+#' @importFrom dplyr mutate
 #' @importFrom stats median
 #' @importFrom gplots ci2d
 #' @importFrom forcats fct_relevel
@@ -458,8 +463,8 @@ kobe_data <- function(
   class(results) <- c("JAGGdata", class(results))
 
   # Fail if every element is entirely NA
-  if (all(is.na(results))) {
-    stop("Data frame only have NA data.")
+  if (all(sapply(results, function(df) all(is.na(df))))) {
+    stop("All the data frames have NA data.")
   }
   return(results)
 }
@@ -478,7 +483,7 @@ kobe_data <- function(
 #' \code{stats::density()} (\code{adjust = 2}).
 #' 
 #' In \code{prior} and \code{posterior}, columns ending in \code{01} hold the 
-#' parameter values amd columns ending in \code{02} hold the density. For sigma 
+#' parameter values and columns ending in \code{02} hold the density. For sigma 
 #' in \code{prior}, \code{sigma02} is the log-density.
 #' 
 #' Since priors are simulated randomly, \code{PPVR} and \code{PPMR} can vary
@@ -499,13 +504,9 @@ kobe_data <- function(
 #' }
 #'
 #' @examples
-#' \dontrun{
-#' # Build the JABBA input and fit the model for each scenario
-#' jb.S01 <- JABBA::build_jabba(...)
-#' fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-#' 
-#' jb.S02 <- JABBA::build_jabba(...)
-#' fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
+#' \donttest{
+#' # Get fit JABBA results from JAGGview dataset
+#' data(fit_S01, fit_S02)
 #' 
 #' # A single fit
 #' res1 <- priors_posteriors_data(fit.S01)
@@ -518,8 +519,14 @@ kobe_data <- function(
 #' @family priors vs posteriors functions
 #'
 #' @export
-#' @importFrom dplyr %>% filter summarise
-#' @importFrom stats dlnorm dgamma density rlnorm sd
+#' @importFrom dplyr %>%
+#' @importFrom dplyr filter
+#' @importFrom dplyr summarise
+#' @importFrom stats dlnorm
+#' @importFrom stats dgamma
+#' @importFrom stats density
+#' @importFrom stats rlnorm
+#' @importFrom stats sd
 priors_posteriors_data <- function(list_fit_models) {
   # Accepts a single fit by wrapping it into a list
   if (.is_fit_jabba(list_fit_models)) list_fit_models <- list(list_fit_models)
@@ -602,7 +609,7 @@ priors_posteriors_data <- function(list_fit_models) {
     )
   }
 
-  # Mean and standart deviation of priors and posteriors
+  # Mean and standard deviation of priors and posteriors
   temp00 <- priors %>%
     summarise(
       mu.K = mean(K01),
@@ -692,15 +699,9 @@ priors_posteriors_data <- function(list_fit_models) {
 #' }
 #'
 #' @examples
-#' \dontrun{
-#' # Build the JABBA input, fit the model and run the hindcast per scenario
-#' jb.S01 <- JABBA::build_jabba(...)
-#' fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-#' hc_S01 <- JABBA::hindcast_jabba(jb.S01, fit.S01, ...)
-#'
-#' jb.S02 <- JABBA::build_jabba(...)
-#' fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
-#' hc_S02 <- JABBA::hindcast_jabba(jb.S02, fit.S02, ...)
+#' \donttest{
+#' # Get hindcast JABBA results from JAGGview dataset
+#' data(hc_S01, hc_S02)
 #'
 #' # A single hindcast
 #' res1 <- retrospective_analysis_data(hc_S01)
@@ -713,7 +714,10 @@ priors_posteriors_data <- function(list_fit_models) {
 #' @family retrospective analysis functions
 #'
 #' @export
-#' @importFrom dplyr %>% filter mutate select
+#' @importFrom dplyr %>%
+#' @importFrom dplyr filter
+#' @importFrom dplyr mutate
+#' @importFrom dplyr select
 #' @importFrom forcats fct_relevel
 retrospective_analysis_data <- function(list_hc_models) {
   # Accepts a single fit by wrapping it into a list
@@ -790,17 +794,17 @@ retrospective_analysis_data <- function(list_hc_models) {
 #' \code{\link{runs_tests_ggplot}()} and \code{\link{cpue_residuals_ggplot}()}.
 #' 
 #' @details
-#' The runs test is computed with \code{JABBA::jbruns_sig3()} for each index 
-#' and scenario.\code{lcl} and \code{ucl} are it's 3-sigma limits, and 
-#' \code{pvalue} is the runs test p-value. In \code{SE3}, \code{class} is
-#' \code{"red"} when \code{pvalue < 0.05} (residuals are not random) and 
-#' \code{"green"} otherwise. In \code{cpue_residuals}, \code{class} is
-#' \code{"red"} when the residual falls outisde the 3-sigma limits and 
-#' \code{"white"} otherwise.
+#' The runs test is computed with a \code{JABBA} imported function, used as a 
+#' internal function, \code{.jbruns_sig3()} for each index and scenario. 
+#' \code{lcl} and \code{ucl} are it's 3-sigma limits, and \code{pvalue} is the 
+#' runs test p-value. In \code{SE3}, \code{class} is \code{"red"} when 
+#' \code{pvalue < 0.05} (residuals are not random) and \code{"green"} 
+#' otherwise. In \code{cpue_residuals}, \code{class} is \code{"red"} when the 
+#' residual falls outside the 3-sigma limits and \code{"white"} otherwise.
 #' 
 #' A single LOESS curve is fitted to the residuals of all indices and scenarios 
 #' together (\code{Res - Year}). The bands (\code{lower} and \code{upper}) are 
-#' 95% confidence bands, computed as the fit plus or minus 1.96 standart 
+#' 95% confidence bands, computed as the fit plus or minus 1.96 standard 
 #' errors.
 #' 
 #' Rows with missing values are removed. If \code{indices_factor} is supplied, 
@@ -825,13 +829,9 @@ retrospective_analysis_data <- function(list_hc_models) {
 #' }
 #'
 #' @examples
-#' \dontrun{
-#' # Build the JABBA input and fit the model for each scenario
-#' jb.S01 <- JABBA::build_jabba(...)
-#' fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-#'
-#' jb.S02 <- JABBA::build_jabba(...)
-#' fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
+#' \donttest{
+#' # Get fit JABBA results from JAGGview dataset
+#' data(fit_S01, fit_S02)
 #'
 #' # A single fit
 #' res1 <- runs_tests_data(fit.S01)
@@ -844,11 +844,16 @@ retrospective_analysis_data <- function(list_hc_models) {
 #' @family cpue residuals runs tests functions
 #'
 #' @export
-#' @importFrom tidyr drop_na pivot_longer
-#' @importFrom dplyr %>% mutate filter left_join select
-#' @importFrom JABBA jbruns_sig3
-#' @importFrom stats loess predict
+#' @importFrom dplyr %>%
+#' @importFrom dplyr mutate
+#' @importFrom dplyr filter
+#' @importFrom dplyr left_join
+#' @importFrom dplyr select
 #' @importFrom forcats fct_relevel
+#' @importFrom stats loess
+#' @importFrom stats predict
+#' @importFrom tidyr drop_na
+#' @importFrom tidyr pivot_longer
 runs_tests_data <- function(list_fit_models, indices_factor = NULL) {
   # Accepts a single fit by wrapping it into a list
   if (.is_fit_jabba(list_fit_models)) list_fit_models <- list(list_fit_models)
@@ -880,7 +885,7 @@ runs_tests_data <- function(list_fit_models, indices_factor = NULL) {
         select(all_of(i)) %>%
         drop_na() %>%
         pull(1)
-      test <- jbruns_sig3(index, type = "resid")
+      test <- .jbruns_sig3(index, type = "resid")
       rows <- out.test$Index == name & out.test$Scenario == j
       out.test$lcl[rows] <- test$sig3lim[1]
       out.test$ucl[rows] <- test$sig3lim[2]
@@ -990,13 +995,9 @@ runs_tests_data <- function(list_fit_models, indices_factor = NULL) {
 #' Returns \code{NULL} if the process is aborted due to low memory.
 #'
 #' @examples
-#' \dontrun{
-#' # Build the JABBA input and fit the model for each scenario
-#' jb.S01 <- JABBA::build_jabba(...)
-#' fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-#'
-#' jb.S02 <- JABBA::build_jabba(...)
-#' fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
+#' \donttest{
+#' # Get fit JABBA results from JAGGview dataset
+#' data(fit_S01, fit_S02)
 #'
 #' # A single fit
 #' res1 <- trajectories_data(fit.S01)
@@ -1009,9 +1010,15 @@ runs_tests_data <- function(list_fit_models, indices_factor = NULL) {
 #' @family trajectories functions
 #' 
 #' @export
-#' @importFrom dplyr %>% bind_rows mutate rename summarise ungroup
+#' @importFrom dplyr %>%
+#' @importFrom dplyr bind_rows
+#' @importFrom dplyr mutate
+#' @importFrom dplyr rename
+#' @importFrom dplyr summarise
+#' @importFrom dplyr ungroup
 #' @importFrom rlang .data
-#' @importFrom stats median quantile
+#' @importFrom stats median
+#' @importFrom stats quantile
 trajectories_data <- function(
   list_fit_models, poll_interval = 0.5, reserve_mb = 2048
 ) {

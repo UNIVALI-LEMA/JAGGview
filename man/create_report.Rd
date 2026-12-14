@@ -6,7 +6,7 @@
 \usage{
 create_report(
   filename = NULL,
-  dir = getwd(),
+  dir = NULL,
   fits_data = list(),
   hind_data = list(),
   kobe_data = list(),
@@ -32,8 +32,11 @@ to be loaded. If supplied, it has priority over the other data
 arguments. If \code{NULL}, the data are taken from the pre-computed data
 structures and/or the model objects. Defaults to \code{NULL}.}
 
-\item{dir}{A character string with the directory where \code{filename} is
-located. Defaults to the current working directory (\code{getwd()}).}
+\item{dir}{A character string with the path to the directory where
+\code{filename} will be saved. Only used when \code{filename} is not
+\code{NULL}, and then it must be provided and the directory must already
+exist. If \code{filename = NULL}, no file is written and \code{dir} is
+ignored.}
 
 \item{fits_data}{A named list as returned by \code{\link{fits_data}()},
 with the elements \code{Li_Ui}, \code{CI_80} and \code{CI_95}. If empty,
@@ -214,37 +217,31 @@ warnings about the \code{frameOrder} attribute. They do not affect the
 result.
 }
 \examples{
-\dontrun{
-# Build the JABBA input, fit the model and run the hindcast per scenario
-jb.S01 <- JABBA::build_jabba(...)
-fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-hc_S01 <- JABBA::hindcast_jabba(jb.S01, fit.S01, ...)
-
-jb.S02 <- JABBA::build_jabba(...)
-fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
-hc_S02 <- JABBA::hindcast_jabba(jb.S02, fit.S02, ...)
+\donttest{
+# Get JABBA results from JAGGview dataset
+data(fit_S01, fit_S02, hc_S01, hc_S02)
 
 list_fit_models <- list(fit.S01, fit.S02)
 list_hc_models <- list(hc_S01, hc_S02)
 
 # (i) Saved model results (highest priority)
-create_report("model_results.RData")
-
-# File in another directory, with progress messages
-create_report(
-  filename = "model_results.RData", dir = "dev", verbose = TRUE
+tmp <- tempdir()
+save(fit.S01, file = file.path(tmp, "fit_S01.rda"))
+save(hc_S01, file = file.path(tmp, "hc_S01.rda"))
+app <- create_report(
+  dir = tmp, filename = c("fit_S01.rda", "hc_S01.rda")
 )
 
 # (ii) Pre-computed data (the models are still used for the summary tables)
 fits <- fits_data(list_fit_models)
 hind <- hindcast_data(list_hc_models)
 kobe <- kobe_data(list_fit_models)
-pp <- priors_posteriors_data(list_fit_models)
-ra <- retrospective_analysis_data(list_hc_models)
-res <- runs_tests_data(list_fit_models)
+pp   <- priors_posteriors_data(list_fit_models)
+ra   <- retrospective_analysis_data(list_hc_models)
+res  <- runs_tests_data(list_fit_models)
 traj <- trajectories_data(list_fit_models)
 
-create_report(
+app <- create_report(
   fits_data = fits, hind_data = hind, kobe_data = kobe,
   pp_data = pp, ra_data = ra, res_data = res, traj_data = traj,
   list_fit_models = list_fit_models, list_hc_models = list_hc_models,
@@ -252,23 +249,25 @@ create_report(
 )
 
 # (iii) Only the models (all the data are computed from them)
-create_report(
+app <- create_report(
   list_fit_models = list_fit_models, list_hc_models = list_hc_models, 
   use_models_for_data = TRUE
 )
 
 # Mixed: Kobe and trajectories data supplied, the others computed from the 
 # models
-create_report(
+app <- create_report(
   kobe_data = kobe, traj_data = traj, list_fit_models = list_fit_models,
   list_hc_models = list_hc_models, use_models_for_data = TRUE, verbose = TRUE
 )
 
 # Show warnings only at the end
-create_report(
+app <- create_report(
   list_fit_models = list_fit_models, use_models_for_data = TRUE, 
   warn_level = 0
 )
+
+stopifnot(inherits(app, "shiny.appobj"))
 }
 
 }

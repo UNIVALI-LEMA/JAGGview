@@ -349,14 +349,14 @@
         rho_var, text_size, 
         str_split_i(position, "-", 2),
         str_split_i(position, "-", 1), 
-        "rho", "\u03c1", decimals = 3
+        "rho", .rho_label(), decimals = 3
       )
 
       shapes <- append(shapes, table$shapes)
 
       annotations <- append(annotations, table$annotations)
 
-      plot_ly(colors = c("black", ss3col(8))) %>%
+      plot_ly(colors = c("black", .ss3col(8))) %>%
         add_ribbons(
           data = data_ref,
           x = ~Year,

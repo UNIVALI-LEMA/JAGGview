@@ -24,15 +24,9 @@ frame has one row per combination of scenario and index. Indices whose
 MASE is undefined are already removed by \code{hindcast_data()}.
 }
 \examples{
-\dontrun{
-# Build the JABBA input, fit the model and run the hindcast per scenario
-jb.S01 <- JABBA::build_jabba(...)
-fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-hc_S01 <- JABBA::hindcast_jabba(jb.S01, fit.S01, ...)
-
-jb.S02 <- JABBA::build_jabba(...)
-fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
-hc_S02 <- JABBA::hindcast_jabba(jb.S02, fit.S02, ...)
+\donttest{
+# Get hindcast JABBA results from JAGGview dataset
+data(hc_S01, hc_S02)
 
 # Prepare the data and extract the MASE
 data <- hindcast_data(list(hc_S01, hc_S02))
@@ -46,21 +40,21 @@ summary_table(get_mase(data))
 \seealso{
 \code{\link{summary_table}}
 
-Other extraction functions: 
-\code{\link{get_estimates}()},
-\code{\link{get_hc_estimates}()},
-\code{\link{get_hc_pars}()},
-\code{\link{get_hc_stats}()},
-\code{\link{get_pars}()},
-\code{\link{get_ppmr}()},
-\code{\link{get_ppvr}()},
-\code{\link{get_refpts}()},
-\code{\link{get_rho}()},
-\code{\link{get_stats}()}
+Other extraction functions:
+\code{\link[=get_estimates]{get_estimates()}},
+\code{\link[=get_hc_estimates]{get_hc_estimates()}},
+\code{\link[=get_hc_pars]{get_hc_pars()}},
+\code{\link[=get_hc_stats]{get_hc_stats()}},
+\code{\link[=get_pars]{get_pars()}},
+\code{\link[=get_ppmr]{get_ppmr()}},
+\code{\link[=get_ppvr]{get_ppvr()}},
+\code{\link[=get_refpts]{get_refpts()}},
+\code{\link[=get_rho]{get_rho()}},
+\code{\link[=get_stats]{get_stats()}}
 
-Other hindcasts functions: 
-\code{\link{hindcast_data}()},
-\code{\link{hindcast_ggplot}()}
+Other hindcasts functions:
+\code{\link[=hindcast_data]{hindcast_data()}},
+\code{\link[=hindcast_ggplot]{hindcast_ggplot()}}
 }
 \concept{extraction functions}
 \concept{hindcasts functions}

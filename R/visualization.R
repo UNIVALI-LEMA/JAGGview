@@ -51,13 +51,9 @@
 #' @return A \code{ggplot} object.
 #' 
 #' @examples
-#' \dontrun{
-#' # Build the JABBA input and fit the model for each scenario
-#' jb.S01 <- JABBA::build_jabba(...)
-#' fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-#'
-#' jb.S02 <- JABBA::build_jabba(...)
-#' fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
+#' \donttest{
+#' # Get fit JABBA results from JAGGview dataset
+#' data(fit_S01, fit_S02)
 #'
 #' # Prepare the data and plot
 #' data <- runs_tests_data(list(fit.S01, fit.S02))
@@ -71,11 +67,23 @@
 #' @family cpue residuals runs tests functions
 #' 
 #' @export
-#' @importFrom ggplot2 .pt aes coord_cartesian facet_wrap geom_hline geom_point 
-#' geom_segment geom_smooth ggplot labs scale_colour_manual scale_fill_manual 
-#' scale_y_continuous theme
+#' @importFrom ggplot2 .pt
+#' @importFrom ggplot2 aes
+#' @importFrom ggplot2 coord_cartesian
+#' @importFrom ggplot2 facet_wrap
+#' @importFrom ggplot2 geom_hline
+#' @importFrom ggplot2 geom_point
+#' @importFrom ggplot2 geom_segment
+#' @importFrom ggplot2 geom_smooth
+#' @importFrom ggplot2 ggplot
+#' @importFrom ggplot2 labs
+#' @importFrom ggplot2 scale_colour_manual
+#' @importFrom ggplot2 scale_fill_manual
+#' @importFrom ggplot2 scale_y_continuous
+#' @importFrom ggplot2 theme
 #' @importFrom grDevices colorRampPalette
-#' @importFrom ggpp geom_table_npc ttheme_gtdefault
+#' @importFrom ggpp geom_table_npc
+#' @importFrom ggpp ttheme_gtdefault
 #' @importFrom stringr str_split_i
 cpue_residuals_ggplot <- function(
   df_lists, n_col = 3, position = "top-left", text_size = 6, title_x = "Year", 
@@ -198,13 +206,9 @@ cpue_residuals_ggplot <- function(
 #' @return A \code{ggplot} object.
 #'
 #' @examples
-#' \dontrun{
-#' # Build the JABBA input and fit the model for each scenario
-#' jb.S01 <- JABBA::build_jabba(...)
-#' fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-#'
-#' jb.S02 <- JABBA::build_jabba(...)
-#' fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
+#' \donttest{
+#' # Get fit JABBA results from JAGGview dataset
+#' data(fit_S01, fit_S02)
 #'
 #' # Prepare the data and plot
 #' data <- fits_data(list(fit.S01, fit.S02))
@@ -218,8 +222,16 @@ cpue_residuals_ggplot <- function(
 #' @family fits functions
 #'
 #' @export
-#' @importFrom ggplot2 aes coord_cartesian facet_grid geom_errorbar geom_line 
-#' geom_point geom_ribbon ggplot labs scale_y_continuous
+#' @importFrom ggplot2 aes
+#' @importFrom ggplot2 coord_cartesian
+#' @importFrom ggplot2 facet_grid
+#' @importFrom ggplot2 geom_errorbar
+#' @importFrom ggplot2 geom_line
+#' @importFrom ggplot2 geom_point
+#' @importFrom ggplot2 geom_ribbon
+#' @importFrom ggplot2 ggplot
+#' @importFrom ggplot2 labs
+#' @importFrom ggplot2 scale_y_continuous
 fits_ggplot <- function(
   df_lists, title_x = "Year", title_y = "Abundance index", 
   use_si_suffix = FALSE, y_decimals = NULL, palette = NULL, x_lim = NULL, 
@@ -295,8 +307,9 @@ fits_ggplot <- function(
 #' values (small) at the first hindcast year of each run. The MASE of each 
 #' panel is shown in a table.
 #' 
-#' The colors of the retrospective runs come from \code{JABBA::ss3col()},
-#' which supports up to 8 runs.
+#' The colors of the retrospective runs come from internal function 
+#' \code{.ss3col()} imported from \code{JABBA} package, which supports up to 8 
+#' runs.
 #' 
 #' If \code{zoom = TRUE}, a zoomed view of the hindcast window is inserted in
 #' the upper right corner of each panel, and the window is marked by a dashed
@@ -345,15 +358,9 @@ fits_ggplot <- function(
 #' Results are faceted by scenario and index.
 #'
 #' @examples
-#' \dontrun{
-#' # Build the JABBA input, fit the model and run the hindcast per scenario
-#' jb.S01 <- JABBA::build_jabba(...)
-#' fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-#' hc_S01 <- JABBA::hindcast_jabba(jb.S01, fit.S01, ...)
-#'
-#' jb.S02 <- JABBA::build_jabba(...)
-#' fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
-#' hc_S02 <- JABBA::hindcast_jabba(jb.S02, fit.S02, ...)
+#' \donttest{
+#' # Get hindcast JABBA results from JAGGview dataset
+#' data(hc_S01, hc_S02)
 #'
 #' # Prepare the data and plot
 #' data <- hindcast_data(list(hc_S01, hc_S02))
@@ -367,12 +374,30 @@ fits_ggplot <- function(
 #' @family hindcasts functions
 #'
 #' @export 
-#' @importFrom ggplot2 .pt aes coord_cartesian facet_grid geom_line geom_point 
-#' geom_rect geom_ribbon ggplot guide_legend guides labs scale_colour_manual 
-#' scale_fill_manual scale_y_continuous theme 
-#' @importFrom dplyr %>% filter mutate select vars
-#' @importFrom JABBA ss3col
-#' @importFrom ggpp geom_plot geom_table_npc ttheme_gtdefault
+#' @importFrom dplyr %>%
+#' @importFrom dplyr filter
+#' @importFrom dplyr mutate
+#' @importFrom dplyr select
+#' @importFrom dplyr vars
+#' @importFrom ggplot2 .pt
+#' @importFrom ggplot2 aes
+#' @importFrom ggplot2 coord_cartesian
+#' @importFrom ggplot2 facet_grid
+#' @importFrom ggplot2 geom_line
+#' @importFrom ggplot2 geom_point
+#' @importFrom ggplot2 geom_rect
+#' @importFrom ggplot2 geom_ribbon
+#' @importFrom ggplot2 ggplot
+#' @importFrom ggplot2 guide_legend
+#' @importFrom ggplot2 guides
+#' @importFrom ggplot2 labs
+#' @importFrom ggplot2 scale_colour_manual
+#' @importFrom ggplot2 scale_fill_manual
+#' @importFrom ggplot2 scale_y_continuous
+#' @importFrom ggplot2 theme 
+#' @importFrom ggpp geom_plot
+#' @importFrom ggpp geom_table_npc
+#' @importFrom ggpp ttheme_gtdefault
 #' @importFrom stringr str_split_i
 hindcast_ggplot <- function(
   df_lists, position = "top-left", text_size = 6, title_x = "Year", 
@@ -483,8 +508,8 @@ hindcast_ggplot <- function(
     labs(x = title_x, y = title_y, colour = "") +
     scale_y_continuous(labels = y_labels) +
     facet_grid(rows = vars(Scenario), cols = vars(Index)) +
-    scale_fill_manual(values = ss3col(8)) +
-    scale_colour_manual(values = c("black", ss3col(8))) +
+    scale_fill_manual(values = .ss3col(8)) +
+    scale_colour_manual(values = c("black", .ss3col(8))) +
     coord_cartesian(xlim = x_lim, ylim = y_lim) +
     .my_theme() +
     theme(legend.position = "bottom") +
@@ -594,9 +619,9 @@ hindcast_ggplot <- function(
 #' @param n_col An integer value that determines the maximum number of columns
 #'   per line. Defaults to 3.
 #' @param title_x A character string or an expression for the x-axis label. 
-#'   Defaults to \code{expression(B/B[MSY])}.
+#'   Defaults to \code{expression("B"/"B"["MSY"])}.
 #' @param title_y A character string or an expression for the y-axis label.
-#'   Defaults to \code{expression(F/F[MSY])}.
+#'   Defaults to \code{expression("F"/"F"["MSY"])}.
 #' @param x_lim Optional. A numeric vector of length 2 specifying the lower
 #'   and upper limits of the x-axis, \code{c(min, max)}. If \code{NULL}, the
 #'   limits will be calculated based on the data, from 0 to the maximum
@@ -609,13 +634,9 @@ hindcast_ggplot <- function(
 #' @return A \code{ggplot} object.
 #'
 #' @examples
-#' \dontrun{
-#' # Build the JABBA input and fit the model for each scenario
-#' jb.S01 <- JABBA::build_jabba(...)
-#' fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-#'
-#' jb.S02 <- JABBA::build_jabba(...)
-#' fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
+#' \donttest{
+#' # Get fit JABBA results from JAGGview dataset
+#' data(fit_S01, fit_S02)
 #'
 #' # Prepare the data and plot
 #' data <- kobe_data(list(fit.S01, fit.S02))
@@ -629,13 +650,26 @@ hindcast_ggplot <- function(
 #' @family kobe functions
 #'
 #' @export
-#' @importFrom ggplot2 aes coord_cartesian facet_wrap geom_hline geom_path 
-#' geom_point geom_polygon geom_rect geom_vline ggplot labs scale_fill_manual 
-#' scale_shape_manual scale_x_continuous scale_y_continuous theme
+#' @importFrom ggplot2 aes
+#' @importFrom ggplot2 coord_cartesian
+#' @importFrom ggplot2 facet_wrap
+#' @importFrom ggplot2 geom_hline
+#' @importFrom ggplot2 geom_path
+#' @importFrom ggplot2 geom_point
+#' @importFrom ggplot2 geom_polygon
+#' @importFrom ggplot2 geom_rect
+#' @importFrom ggplot2 geom_vline
+#' @importFrom ggplot2 ggplot
+#' @importFrom ggplot2 labs
+#' @importFrom ggplot2 scale_fill_manual
+#' @importFrom ggplot2 scale_shape_manual
+#' @importFrom ggplot2 scale_x_continuous
+#' @importFrom ggplot2 scale_y_continuous
+#' @importFrom ggplot2 theme
 #' @importFrom grDevices colorRampPalette
 kobe_ggplot <- function(
-  df_lists, n_col = 3, title_x = expression(B/B[MSY]), 
-  title_y = expression(F/F[MSY]), x_lim = NULL, y_lim = NULL
+  df_lists, n_col = 3, title_x = expression("B"/"B"["MSY"]), 
+  title_y = expression("F"/"F"["MSY"]), x_lim = NULL, y_lim = NULL
 ) {
   if (!inherits(df_lists, "JAGGdata")) {
     stop("Input data was expected to have 'JAGGdata' class.")
@@ -762,13 +796,9 @@ kobe_ggplot <- function(
 #' @return A \code{ggplot} object.
 #'
 #' @examples
-#' \dontrun{
-#' # Build the JABBA input and fit the model for each scenario
-#' jb.S01 <- JABBA::build_jabba(...)
-#' fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-#'
-#' jb.S02 <- JABBA::build_jabba(...)
-#' fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
+#' \donttest{
+#' # Get fit JABBA results from JAGGview dataset
+#' data(fit_S01, fit_S02)
 #'
 #' # Prepare the data and plot
 #' data <- priors_posteriors_data(list(fit.S01, fit.S02))
@@ -784,10 +814,25 @@ kobe_ggplot <- function(
 #' @family priors vs posteriors functions
 #'
 #' @export
-#' @importFrom dplyr %>% all_of full_join pull rename select
-#' @importFrom ggplot2 .pt aes coord_cartesian element_blank facet_wrap 
-#' geom_area ggplot labs scale_x_continuous scale_y_continuous theme
-#' @importFrom ggpp geom_table_npc ttheme_gtdefault
+#' @importFrom dplyr %>%
+#' @importFrom dplyr all_of
+#' @importFrom dplyr full_join
+#' @importFrom dplyr pull
+#' @importFrom dplyr rename
+#' @importFrom dplyr select
+#' @importFrom ggplot2 .pt
+#' @importFrom ggplot2 aes
+#' @importFrom ggplot2 coord_cartesian
+#' @importFrom ggplot2 element_blank
+#' @importFrom ggplot2 facet_wrap
+#' @importFrom ggplot2 geom_area
+#' @importFrom ggplot2 ggplot
+#' @importFrom ggplot2 labs
+#' @importFrom ggplot2 scale_x_continuous
+#' @importFrom ggplot2 scale_y_continuous
+#' @importFrom ggplot2 theme
+#' @importFrom ggpp geom_table_npc
+#' @importFrom ggpp ttheme_gtdefault
 #' @importFrom stringr str_split_i
 #' @importFrom stats quantile
 priors_posteriors_ggplot <- function(
@@ -802,7 +847,7 @@ priors_posteriors_ggplot <- function(
     stop("Parameter 'indicator_name' was expecting 'K', 'r' or 'psi'.")
   }
 
-  # Colors for prior and poseterior
+  # Colors for prior and posterior
   palette <- .resolve_palette(palette, 2)
 
   # Validate the axis index
@@ -919,9 +964,9 @@ priors_posteriors_ggplot <- function(
 #'
 #' The table in each panel shows the retrospective bias (rho) of the selected
 #' indicator. The colors of the retrospective runs come from
-#' \code{JABBA::ss3col()}, which supports up to 8 runs. The axis limits are
-#' applied with \code{ggplot2::coord_cartesian()}, so they are the same in all
-#' panels.
+#' internal function \code{.ss3col()} imported from \code{JABBA} package, which 
+#' supports up to 8 #' runs. The axis limits are applied with 
+#' \code{ggplot2::coord_cartesian()}, so they are the same in all panels.
 #'
 #' @param df_lists A \code{JAGGdata} list as returned by
 #'   \code{\link{retrospective_analysis_data}()}, with the elements
@@ -973,15 +1018,9 @@ priors_posteriors_ggplot <- function(
 #' @return A \code{ggplot} object.
 #'
 #' @examples
-#' \dontrun{
-#' # Build the JABBA input, fit the model and run the hindcast per scenario
-#' jb.S01 <- JABBA::build_jabba(...)
-#' fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-#' hc_S01 <- JABBA::hindcast_jabba(jb.S01, fit.S01, ...)
-#'
-#' jb.S02 <- JABBA::build_jabba(...)
-#' fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
-#' hc_S02 <- JABBA::hindcast_jabba(jb.S02, fit.S02, ...)
+#' \donttest{
+#' # Get hindcast JABBA results from JAGGview dataset
+#' data(hc_S01, hc_S02)
 #'
 #' # Prepare the data and plot
 #' data <- retrospective_analysis_data(list(hc_S01, hc_S02))
@@ -995,11 +1034,24 @@ priors_posteriors_ggplot <- function(
 #' @family retrospective analysis functions
 #'
 #' @export
-#' @importFrom ggplot2 .pt aes coord_cartesian element_text facet_wrap 
-#' geom_hline geom_line geom_ribbon ggplot guide_legend guides labs 
-#' scale_colour_manual scale_x_continuous scale_y_continuous theme
-#' @importFrom JABBA ss3col
-#' @importFrom ggpp geom_table_npc ttheme_gtdefault
+#' @importFrom ggplot2 .pt
+#' @importFrom ggplot2 aes
+#' @importFrom ggplot2 coord_cartesian
+#' @importFrom ggplot2 element_text
+#' @importFrom ggplot2 facet_wrap
+#' @importFrom ggplot2 geom_hline
+#' @importFrom ggplot2 geom_line
+#' @importFrom ggplot2 geom_ribbon
+#' @importFrom ggplot2 ggplot
+#' @importFrom ggplot2 guide_legend
+#' @importFrom ggplot2 guides
+#' @importFrom ggplot2 labs
+#' @importFrom ggplot2 scale_colour_manual
+#' @importFrom ggplot2 scale_x_continuous
+#' @importFrom ggplot2 scale_y_continuous
+#' @importFrom ggplot2 theme
+#' @importFrom ggpp geom_table_npc
+#' @importFrom ggpp ttheme_gtdefault
 #' @importFrom stringr str_split_i
 retrospective_analysis_ggplot <- function(
   df_lists, indicator_name, n_col = 3, position = "top-left", text_size = 6, 
@@ -1071,7 +1123,6 @@ retrospective_analysis_ggplot <- function(
       y_lim <- c(min_y_val, max_y_val)
     }
     if (is.null(x_lim)) x_lim <- range(data_ref$SB_i)
-    max_x_val <- .round_to_nearest(max(data_ref$SB_i, na.rm = TRUE), TRUE, 1.1)
   }
   
   x_labels <- function(x) {
@@ -1092,7 +1143,9 @@ retrospective_analysis_ggplot <- function(
     pos_x = str_split_i(position, "-", 2), 
     pos_y = str_split_i(position, "-", 1), 
     col = rho, 
-    col_name = "\u03c1", 
+    col_name = .rho_label(),
+    # col_name = "\u03c1", 
+    # col_name = "rho", 
     decimals = 3
   )
   
@@ -1139,7 +1192,7 @@ retrospective_analysis_ggplot <- function(
       table.theme = ttheme_gtdefault(base_size = text_size * .pt)
     ) +
     facet_wrap(~Scenario, ncol = n_col, scales = "fixed") +
-    scale_colour_manual(values = c("black", ss3col(8))) +
+    scale_colour_manual(values = c("black", .ss3col(8))) +
     coord_cartesian(xlim = x_lim, ylim = y_lim)
 
   if (indicator_name == "MSY") {
@@ -1164,11 +1217,11 @@ retrospective_analysis_ggplot <- function(
 #'
 #' Creates a ggplot2-based visualization of the runs test diagnostics of the 
 #' CPUE residuals, showing the residuals, the 3-sigma limits of the test and 
-#' it's p-value, by scenario and index. The input is the output of 
+#' its p-value, by scenario and index. The input is the output of 
 #' \code{\link{runs_tests_data}()}. 
 #' 
 #' @details
-#' Each panel show one scenario (rows) and one index (columns). The shaded 
+#' Each panel shows one scenario (rows) and one index (columns). The shaded 
 #' rectangle marks the 3-sigma limits of the runs test (\code{lcl} and
 #' \code{ucl}) over the years of the series. It is green when the runs test
 #' does not reject randomness (p-value >= 0.05) and red otherwise 
@@ -1213,20 +1266,16 @@ retrospective_analysis_ggplot <- function(
 #' @return A \code{ggplot} object.
 #'
 #' @examples
-#' \dontrun{
-#' # Build the JABBA input and fit the model for each scenario
-#' jb.S01 <- JABBA::build_jabba(...)
-#' fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-#'
-#' jb.S02 <- JABBA::build_jabba(...)
-#' fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
+#' \donttest{
+#' # Get fit JABBA results from JAGGview dataset
+#' data(fit_S01, fit_S02)
 #'
 #' # Prepare the data and plot
-#' df <- runs_tests_data(list(fit.S01, fit.S02))
-#' runs_tests_ggplot(df)
+#' data <- runs_tests_data(list(fit.S01, fit.S02))
+#' runs_tests_ggplot(data)
 #'
 #' # With the p-value table at the bottom right
-#' runs_tests_ggplot(df, position = "bottom-right")
+#' runs_tests_ggplot(data, position = "bottom-right")
 #' }
 #' 
 #' @family visualization functions
@@ -1234,9 +1283,21 @@ retrospective_analysis_ggplot <- function(
 #'
 #' @export
 #' @importFrom dplyr filter
-#' @importFrom ggplot2 .pt aes coord_cartesian facet_grid geom_hline geom_point 
-#' geom_rect geom_segment ggplot labs scale_fill_manual scale_y_continuous theme
-#' @importFrom ggpp geom_table_npc ttheme_gtdefault
+#' @importFrom ggplot2 .pt
+#' @importFrom ggplot2 aes
+#' @importFrom ggplot2 coord_cartesian
+#' @importFrom ggplot2 facet_grid
+#' @importFrom ggplot2 geom_hline
+#' @importFrom ggplot2 geom_point
+#' @importFrom ggplot2 geom_rect
+#' @importFrom ggplot2 geom_segment
+#' @importFrom ggplot2 ggplot
+#' @importFrom ggplot2 labs
+#' @importFrom ggplot2 scale_fill_manual
+#' @importFrom ggplot2 scale_y_continuous
+#' @importFrom ggplot2 theme
+#' @importFrom ggpp geom_table_npc
+#' @importFrom ggpp ttheme_gtdefault
 #' @importFrom stringr str_split_i
 runs_tests_ggplot <- function(
   df_lists, position = "top-left", text_size = 6, title_x = "Year", 
@@ -1357,33 +1418,45 @@ runs_tests_ggplot <- function(
 #'   }
 #'   Defaults to \code{NULL}.
 #' @param dir Optional. Character string for the output directory name, creates 
-#'   it if don't exists. Defaults to \code{NULL}.
+#'   it if don't exist. Defaults to \code{NULL}.
 #' @param filename A character string for the output file name, without the 
 #'   extension. Defaults to \code{"summary_table"}.
 #' @param digits An integer indicating the number of decimals places to display. 
 #'   Defaults to 4.
 #' 
 #' @examples
-#' \dontrun{
+#' \donttest{
+#' # Get JABBA results from JAGGview dataset
+#' data(fit_S01, hc_S01)
+#' 
 #' # Table in the Viewer
-#' summary_table(get_mase(hindcast_data(list_hc_models)))
+#' summary_table(get_mase(hindcast_data(hc_S01)))
 #'
 #' # PNG image in the Viewer
-#' summary_table(get_ppmr(priors_posteriors_data(list_fit_models)), "png")
+#' if (interactive() && requireNamespace("webshot2", quietly = TRUE)) {
+#'   summary_table(get_ppmr(priors_posteriors_data(fit.S01)), "png")
+#' }
+#' 
 #'
 #' # Print to the console and save as an Excel file in the results folder
 #' summary_table(
-#'   data = get_pars(list_fit_models), show = "console", save = "xlsx", 
-#'   dir = "results", filename = "pars_table"
+#'   data = get_pars(fit.S01), show = "console", save = "xlsx", 
+#'   dir = tempdir(), filename = "pars_table"
 #' )
 #' }
+#' 
+#' @return An invisible \code{gt} table with the formatted summary. The function
+#'   is mainly called for its side effects: it displays the table (\code{show})
+#'   and/or saves it to a file (\code{save}, \code{dir}, \code{filename}). When
+#'   \code{show = "console"}, the data are printed to the console.
 #' 
 #' @family visualization functions
 #' 
 #' @export
 #' @importFrom gt gtsave
 #' @importFrom openxlsx write.xlsx
-#' @importFrom rstudioapi isAvailable viewer
+#' @importFrom rstudioapi isAvailable
+#' @importFrom rstudioapi viewer
 #' @importFrom utils browseURL
 summary_table <- function(
   data, show = "html", save = NULL, dir = NULL, filename = "summary_table", 
@@ -1506,13 +1579,9 @@ summary_table <- function(
 #' @return A \code{ggplot} object.
 #'
 #' @examples
-#' \dontrun{
-#' # Build the JABBA input and fit the model for each scenario
-#' jb.S01 <- JABBA::build_jabba(...)
-#' fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-#'
-#' jb.S02 <- JABBA::build_jabba(...)
-#' fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
+#' \donttest{
+#' # Get fit JABBA results from JAGGview dataset
+#' data(fit_S01, fit_S02)
 #'
 #' # Prepare the data and plot
 #' df <- trajectories_data(list(fit.S01, fit.S02))
@@ -1528,9 +1597,17 @@ summary_table <- function(
 #' @family trajectories functions
 #'
 #' @export
-#' @importFrom dplyr %>% filter
-#' @importFrom ggplot2 aes coord_cartesian facet_wrap geom_hline geom_line 
-#' geom_ribbon ggplot labs scale_y_continuous theme
+#' @importFrom dplyr filter
+#' @importFrom ggplot2 aes
+#' @importFrom ggplot2 coord_cartesian
+#' @importFrom ggplot2 facet_wrap
+#' @importFrom ggplot2 geom_hline
+#' @importFrom ggplot2 geom_line
+#' @importFrom ggplot2 geom_ribbon
+#' @importFrom ggplot2 ggplot
+#' @importFrom ggplot2 labs
+#' @importFrom ggplot2 scale_y_continuous
+#' @importFrom ggplot2 theme
 trajectories_ggplot <- function(
   df, indicator_name, blim = 0.4, n_col = 3, title_x = "Year", use_si_suffix = FALSE, 
   y_decimals = NULL, palette = NULL, title_y = NULL, x_lim = NULL, 
@@ -1556,8 +1633,7 @@ trajectories_ggplot <- function(
   .axis_limit(x_lim)
 
   # Filter data based on the indicator
-  df <- df %>%
-    filter(indicator == indicator_name)
+  df <- filter(df, indicator == indicator_name)
 
   # Default limits from the data
   if (is.null(y_lim)) {

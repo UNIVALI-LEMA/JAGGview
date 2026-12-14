@@ -59,13 +59,9 @@ free memory falls below \code{reserve_mb}, the process is aborted with a
 message and \code{NULL} is returned.
 }
 \examples{
-\dontrun{
-# Build the JABBA input and fit the model for each scenario
-jb.S01 <- JABBA::build_jabba(...)
-fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-
-jb.S02 <- JABBA::build_jabba(...)
-fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
+\donttest{
+# Get fit JABBA results from JAGGview dataset
+data(fit_S01, fit_S02)
 
 # A single fit
 res1 <- kobe_data(fit.S01)
@@ -76,16 +72,16 @@ res2 <- kobe_data(list(fit.S01, fit.S02), ci_levels = c(0.5, 0.95))
 
 }
 \seealso{
-Other preparation functions: 
-\code{\link{fits_data}()},
-\code{\link{hindcast_data}()},
-\code{\link{priors_posteriors_data}()},
-\code{\link{retrospective_analysis_data}()},
-\code{\link{runs_tests_data}()},
-\code{\link{trajectories_data}()}
+Other preparation functions:
+\code{\link[=fits_data]{fits_data()}},
+\code{\link[=hindcast_data]{hindcast_data()}},
+\code{\link[=priors_posteriors_data]{priors_posteriors_data()}},
+\code{\link[=retrospective_analysis_data]{retrospective_analysis_data()}},
+\code{\link[=runs_tests_data]{runs_tests_data()}},
+\code{\link[=trajectories_data]{trajectories_data()}}
 
-Other kobe functions: 
-\code{\link{kobe_ggplot}()}
+Other kobe functions:
+\code{\link[=kobe_ggplot]{kobe_ggplot()}}
 }
 \concept{kobe functions}
 \concept{preparation functions}

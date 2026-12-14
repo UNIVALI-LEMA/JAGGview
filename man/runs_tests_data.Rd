@@ -33,30 +33,26 @@ JABBA fits, and smooths the residuals with LOESS. The result is ready for
 \code{\link{runs_tests_ggplot}()} and \code{\link{cpue_residuals_ggplot}()}.
 }
 \details{
-The runs test is computed with \code{JABBA::jbruns_sig3()} for each index
-and scenario.\code{lcl} and \code{ucl} are it's 3-sigma limits, and
-\code{pvalue} is the runs test p-value. In \code{SE3}, \code{class} is
-\code{"red"} when \code{pvalue < 0.05} (residuals are not random) and
-\code{"green"} otherwise. In \code{cpue_residuals}, \code{class} is
-\code{"red"} when the residual falls outisde the 3-sigma limits and
-\code{"white"} otherwise.
+The runs test is computed with a \code{JABBA} imported function, used as a
+internal function, \code{.jbruns_sig3()} for each index and scenario.
+\code{lcl} and \code{ucl} are it's 3-sigma limits, and \code{pvalue} is the
+runs test p-value. In \code{SE3}, \code{class} is \code{"red"} when
+\code{pvalue < 0.05} (residuals are not random) and \code{"green"}
+otherwise. In \code{cpue_residuals}, \code{class} is \code{"red"} when the
+residual falls outside the 3-sigma limits and \code{"white"} otherwise.
 
 A single LOESS curve is fitted to the residuals of all indices and scenarios
 together (\code{Res - Year}). The bands (\code{lower} and \code{upper}) are
-95\% confidence bands, computed as the fit plus or minus 1.96 standart
+95\% confidence bands, computed as the fit plus or minus 1.96 standard
 errors.
 
 Rows with missing values are removed. If \code{indices_factor} is supplied,
 the \code{Index} column is reordered following that vector.
 }
 \examples{
-\dontrun{
-# Build the JABBA input and fit the model for each scenario
-jb.S01 <- JABBA::build_jabba(...)
-fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-
-jb.S02 <- JABBA::build_jabba(...)
-fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
+\donttest{
+# Get fit JABBA results from JAGGview dataset
+data(fit_S01, fit_S02)
 
 # A single fit
 res1 <- runs_tests_data(fit.S01)
@@ -67,17 +63,17 @@ res2 <- runs_tests_data(list(fit.S01, fit.S02))
 
 }
 \seealso{
-Other preparation functions: 
-\code{\link{fits_data}()},
-\code{\link{hindcast_data}()},
-\code{\link{kobe_data}()},
-\code{\link{priors_posteriors_data}()},
-\code{\link{retrospective_analysis_data}()},
-\code{\link{trajectories_data}()}
+Other preparation functions:
+\code{\link[=fits_data]{fits_data()}},
+\code{\link[=hindcast_data]{hindcast_data()}},
+\code{\link[=kobe_data]{kobe_data()}},
+\code{\link[=priors_posteriors_data]{priors_posteriors_data()}},
+\code{\link[=retrospective_analysis_data]{retrospective_analysis_data()}},
+\code{\link[=trajectories_data]{trajectories_data()}}
 
-Other cpue residuals runs tests functions: 
-\code{\link{cpue_residuals_ggplot}()},
-\code{\link{runs_tests_ggplot}()}
+Other cpue residuals runs tests functions:
+\code{\link[=cpue_residuals_ggplot]{cpue_residuals_ggplot()}},
+\code{\link[=runs_tests_ggplot]{runs_tests_ggplot()}}
 }
 \concept{cpue residuals runs tests functions}
 \concept{preparation functions}

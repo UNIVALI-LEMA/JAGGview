@@ -40,15 +40,9 @@ and, for each peel, only years earlier than the peel's terminal year
 (\code{Year < id_num}).
 }
 \examples{
-\dontrun{
-# Build the JABBA input, fit the model and run the hindcast per scenario
-jb.S01 <- JABBA::build_jabba(...)
-fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-hc_S01 <- JABBA::hindcast_jabba(jb.S01, fit.S01, ...)
-
-jb.S02 <- JABBA::build_jabba(...)
-fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
-hc_S02 <- JABBA::hindcast_jabba(jb.S02, fit.S02, ...)
+\donttest{
+# Get hindcast JABBA results from JAGGview dataset
+data(hc_S01, hc_S02)
 
 # A single hindcast
 res1 <- retrospective_analysis_data(hc_S01)
@@ -59,17 +53,17 @@ res2 <- retrospective_analysis_data(list(hc_S01, hc_S02))
 
 }
 \seealso{
-Other preparation functions: 
-\code{\link{fits_data}()},
-\code{\link{hindcast_data}()},
-\code{\link{kobe_data}()},
-\code{\link{priors_posteriors_data}()},
-\code{\link{runs_tests_data}()},
-\code{\link{trajectories_data}()}
+Other preparation functions:
+\code{\link[=fits_data]{fits_data()}},
+\code{\link[=hindcast_data]{hindcast_data()}},
+\code{\link[=kobe_data]{kobe_data()}},
+\code{\link[=priors_posteriors_data]{priors_posteriors_data()}},
+\code{\link[=runs_tests_data]{runs_tests_data()}},
+\code{\link[=trajectories_data]{trajectories_data()}}
 
-Other retrospective analysis functions: 
-\code{\link{get_rho}()},
-\code{\link{retrospective_analysis_ggplot}()}
+Other retrospective analysis functions:
+\code{\link[=get_rho]{get_rho()}},
+\code{\link[=retrospective_analysis_ggplot]{retrospective_analysis_ggplot()}}
 }
 \concept{preparation functions}
 \concept{retrospective analysis functions}
