@@ -35,15 +35,9 @@ peels and scenarios. The columns \code{lci} and \code{uci} are renamed to
 \code{LCI} and \code{UCI}.
 }
 \examples{
-\dontrun{
-# Build the JABBA input, fit the model and run the hindcast per scenario
-jb.S01 <- JABBA::build_jabba(...)
-fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-hc_S01 <- JABBA::hindcast_jabba(jb.S01, fit.S01, ...)
-
-jb.S02 <- JABBA::build_jabba(...)
-fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
-hc_S02 <- JABBA::hindcast_jabba(jb.S02, fit.S02, ...)
+\donttest{
+# Get hindcast JABBA results from JAGGview dataset
+data(hc_S01, hc_S02)
 
 # A single hindcast
 get_hc_estimates(hc_S01)

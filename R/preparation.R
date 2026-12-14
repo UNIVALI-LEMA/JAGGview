@@ -31,13 +31,9 @@
 #' }
 #'
 #' @examples
-#' \dontrun{
-#' # Build the JABBA input and fit the model for each scenario
-#' jb.S01 <- JABBA::build_jabba(...)
-#' fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-#' 
-#' jb.S02 <- JABBA::build_jabba(...)
-#' fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
+#' \donttest{
+#' # Get fit JABBA results from JAGGview dataset
+#' data(fit_S01, fit_S02)
 #' 
 #' # A single fit
 #' res1 <- fits_data(fit.S01)
@@ -183,15 +179,9 @@ fits_data <- function(list_fit_models, indices_factor = NULL) {
 #' }
 #'
 #' @examples
-#' \dontrun{
-#' # Build the JABBA input, fit the model and run the hindcast per scenario
-#' jb.S01 <- JABBA::build_jabba(...)
-#' fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-#' hc_S01 <- hindcast_jabba(jb.S01, fit.S01, ...)
-#' 
-#' jb.S02 <- JABBA::build_jabba(...)
-#' fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
-#' hc_S02 <- hindcast_jabba(jb.S02, fit.S01, ...)
+#' \donttest{
+#' # Get hindcast JABBA results from JAGGview dataset
+#' data(hc_S01, hc_S02)
 #' 
 #' # A single hindcast
 #' res1 <- hindcast_data(hc_S01)
@@ -324,13 +314,9 @@ hindcast_data <- function(list_hc_models, indices_factor = NULL) {
 #' Returns \code{NULL} if the process is aborted due to low memory.
 #'
 #' @examples
-#' \dontrun{
-#' # Build the JABBA input and fit the model for each scenario
-#' jb.S01 <- JABBA::build_jabba(...)
-#' fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-#' 
-#' jb.S02 <- JABBA::build_jabba(...)
-#' fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
+#' \donttest{
+#' # Get fit JABBA results from JAGGview dataset
+#' data(fit_S01, fit_S02)
 #' 
 #' # A single fit
 #' res1 <- kobe_data(fit.S01)
@@ -518,13 +504,9 @@ kobe_data <- function(
 #' }
 #'
 #' @examples
-#' \dontrun{
-#' # Build the JABBA input and fit the model for each scenario
-#' jb.S01 <- JABBA::build_jabba(...)
-#' fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-#' 
-#' jb.S02 <- JABBA::build_jabba(...)
-#' fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
+#' \donttest{
+#' # Get fit JABBA results from JAGGview dataset
+#' data(fit_S01, fit_S02)
 #' 
 #' # A single fit
 #' res1 <- priors_posteriors_data(fit.S01)
@@ -717,15 +699,9 @@ priors_posteriors_data <- function(list_fit_models) {
 #' }
 #'
 #' @examples
-#' \dontrun{
-#' # Build the JABBA input, fit the model and run the hindcast per scenario
-#' jb.S01 <- JABBA::build_jabba(...)
-#' fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-#' hc_S01 <- JABBA::hindcast_jabba(jb.S01, fit.S01, ...)
-#'
-#' jb.S02 <- JABBA::build_jabba(...)
-#' fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
-#' hc_S02 <- JABBA::hindcast_jabba(jb.S02, fit.S02, ...)
+#' \donttest{
+#' # Get hindcast JABBA results from JAGGview dataset
+#' data(hc_S01, hc_S02)
 #'
 #' # A single hindcast
 #' res1 <- retrospective_analysis_data(hc_S01)
@@ -853,13 +829,9 @@ retrospective_analysis_data <- function(list_hc_models) {
 #' }
 #'
 #' @examples
-#' \dontrun{
-#' # Build the JABBA input and fit the model for each scenario
-#' jb.S01 <- JABBA::build_jabba(...)
-#' fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-#'
-#' jb.S02 <- JABBA::build_jabba(...)
-#' fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
+#' \donttest{
+#' # Get fit JABBA results from JAGGview dataset
+#' data(fit_S01, fit_S02)
 #'
 #' # A single fit
 #' res1 <- runs_tests_data(fit.S01)
@@ -1023,13 +995,9 @@ runs_tests_data <- function(list_fit_models, indices_factor = NULL) {
 #' Returns \code{NULL} if the process is aborted due to low memory.
 #'
 #' @examples
-#' \dontrun{
-#' # Build the JABBA input and fit the model for each scenario
-#' jb.S01 <- JABBA::build_jabba(...)
-#' fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-#'
-#' jb.S02 <- JABBA::build_jabba(...)
-#' fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
+#' \donttest{
+#' # Get fit JABBA results from JAGGview dataset
+#' data(fit_S01, fit_S02)
 #'
 #' # A single fit
 #' res1 <- trajectories_data(fit.S01)

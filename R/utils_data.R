@@ -60,6 +60,17 @@
   return(result)
 }
 
+#' @keywords internal
+#' @noRd
+.can_draw_rho <- function() {
+  grDevices::pdf(NULL)
+  on.exit(grDevices::dev.off())
+  tryCatch({
+    grid::convertWidth(grid::stringWidth("\u03c1"), "inches", valueOnly = TRUE)
+    TRUE
+  }, error = function(e) FALSE)
+}
+
 #' Classify a single loaded object and append it to the right collector
 #' 
 #' Internal helper shared by the \code{.RData}/\code{.rda} and \code{.rds} 
@@ -1410,6 +1421,12 @@
   message(label, " data was successfully ", origin)
 }
 
+#' @keywords internal
+#' @noRd
+.plot_font <- function() {
+  if ("Lato" %in% names(grDevices::pdfFonts())) "Lato" else "sans"
+}
+
 #' Extract and combine CPUE data
 #'
 #' Internal helper that extracts CPUE-related outputs from a list of model 
@@ -1785,6 +1802,12 @@ rc4 <- function(n,alpha=1){
     replace(df1[[col]], is.na(df2[[col]]), NA)
   })
   return(df1)
+}
+
+#' @keywords internal
+#' @noRd
+.rho_label <- function() {
+  if (.can_draw_rho()) "\u03c1" else "rho"
 }
 
 #' Extract retrospective bias (rho) values

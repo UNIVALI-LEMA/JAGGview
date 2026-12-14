@@ -75,17 +75,23 @@ unless \code{filename} includes a path. Saving as \code{"png"} or
 \code{"pdf"} requires the \pkg{webshot2} package.
 }
 \examples{
-\dontrun{
+\donttest{
+# Get JABBA results from JAGGview dataset
+data(fit_S01, hc_S01)
+
 # Table in the Viewer
-summary_table(get_mase(hindcast_data(list_hc_models)))
+summary_table(get_mase(hindcast_data(hc_S01)))
 
 # PNG image in the Viewer
-summary_table(get_ppmr(priors_posteriors_data(list_fit_models)), "png")
+if (interactive() && requireNamespace("webshot2", quietly = TRUE)) {
+  summary_table(get_ppmr(priors_posteriors_data(fit.S01)), "png")
+}
+
 
 # Print to the console and save as an Excel file in the results folder
 summary_table(
-  data = get_pars(list_fit_models), show = "console", save = "xlsx", 
-  dir = "results", filename = "pars_table"
+  data = get_pars(fit.S01), show = "console", save = "xlsx", 
+  dir = tempdir(), filename = "pars_table"
 )
 }
 

@@ -40,15 +40,9 @@ and, for each peel, only years earlier than the peel's terminal year
 (\code{Year < id_num}).
 }
 \examples{
-\dontrun{
-# Build the JABBA input, fit the model and run the hindcast per scenario
-jb.S01 <- JABBA::build_jabba(...)
-fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-hc_S01 <- JABBA::hindcast_jabba(jb.S01, fit.S01, ...)
-
-jb.S02 <- JABBA::build_jabba(...)
-fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
-hc_S02 <- JABBA::hindcast_jabba(jb.S02, fit.S02, ...)
+\donttest{
+# Get hindcast JABBA results from JAGGview dataset
+data(hc_S01, hc_S02)
 
 # A single hindcast
 res1 <- retrospective_analysis_data(hc_S01)

@@ -51,13 +51,9 @@
 #' @return A \code{ggplot} object.
 #' 
 #' @examples
-#' \dontrun{
-#' # Build the JABBA input and fit the model for each scenario
-#' jb.S01 <- JABBA::build_jabba(...)
-#' fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-#'
-#' jb.S02 <- JABBA::build_jabba(...)
-#' fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
+#' \donttest{
+#' # Get fit JABBA results from JAGGview dataset
+#' data(fit_S01, fit_S02)
 #'
 #' # Prepare the data and plot
 #' data <- runs_tests_data(list(fit.S01, fit.S02))
@@ -210,13 +206,9 @@ cpue_residuals_ggplot <- function(
 #' @return A \code{ggplot} object.
 #'
 #' @examples
-#' \dontrun{
-#' # Build the JABBA input and fit the model for each scenario
-#' jb.S01 <- JABBA::build_jabba(...)
-#' fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-#'
-#' jb.S02 <- JABBA::build_jabba(...)
-#' fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
+#' \donttest{
+#' # Get fit JABBA results from JAGGview dataset
+#' data(fit_S01, fit_S02)
 #'
 #' # Prepare the data and plot
 #' data <- fits_data(list(fit.S01, fit.S02))
@@ -366,15 +358,9 @@ fits_ggplot <- function(
 #' Results are faceted by scenario and index.
 #'
 #' @examples
-#' \dontrun{
-#' # Build the JABBA input, fit the model and run the hindcast per scenario
-#' jb.S01 <- JABBA::build_jabba(...)
-#' fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-#' hc_S01 <- JABBA::hindcast_jabba(jb.S01, fit.S01, ...)
-#'
-#' jb.S02 <- JABBA::build_jabba(...)
-#' fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
-#' hc_S02 <- JABBA::hindcast_jabba(jb.S02, fit.S02, ...)
+#' \donttest{
+#' # Get hindcast JABBA results from JAGGview dataset
+#' data(hc_S01, hc_S02)
 #'
 #' # Prepare the data and plot
 #' data <- hindcast_data(list(hc_S01, hc_S02))
@@ -648,13 +634,9 @@ hindcast_ggplot <- function(
 #' @return A \code{ggplot} object.
 #'
 #' @examples
-#' \dontrun{
-#' # Build the JABBA input and fit the model for each scenario
-#' jb.S01 <- JABBA::build_jabba(...)
-#' fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-#'
-#' jb.S02 <- JABBA::build_jabba(...)
-#' fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
+#' \donttest{
+#' # Get fit JABBA results from JAGGview dataset
+#' data(fit_S01, fit_S02)
 #'
 #' # Prepare the data and plot
 #' data <- kobe_data(list(fit.S01, fit.S02))
@@ -814,13 +796,9 @@ kobe_ggplot <- function(
 #' @return A \code{ggplot} object.
 #'
 #' @examples
-#' \dontrun{
-#' # Build the JABBA input and fit the model for each scenario
-#' jb.S01 <- JABBA::build_jabba(...)
-#' fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-#'
-#' jb.S02 <- JABBA::build_jabba(...)
-#' fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
+#' \donttest{
+#' # Get fit JABBA results from JAGGview dataset
+#' data(fit_S01, fit_S02)
 #'
 #' # Prepare the data and plot
 #' data <- priors_posteriors_data(list(fit.S01, fit.S02))
@@ -1040,15 +1018,9 @@ priors_posteriors_ggplot <- function(
 #' @return A \code{ggplot} object.
 #'
 #' @examples
-#' \dontrun{
-#' # Build the JABBA input, fit the model and run the hindcast per scenario
-#' jb.S01 <- JABBA::build_jabba(...)
-#' fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-#' hc_S01 <- JABBA::hindcast_jabba(jb.S01, fit.S01, ...)
-#'
-#' jb.S02 <- JABBA::build_jabba(...)
-#' fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
-#' hc_S02 <- JABBA::hindcast_jabba(jb.S02, fit.S02, ...)
+#' \donttest{
+#' # Get hindcast JABBA results from JAGGview dataset
+#' data(hc_S01, hc_S02)
 #'
 #' # Prepare the data and plot
 #' data <- retrospective_analysis_data(list(hc_S01, hc_S02))
@@ -1171,7 +1143,9 @@ retrospective_analysis_ggplot <- function(
     pos_x = str_split_i(position, "-", 2), 
     pos_y = str_split_i(position, "-", 1), 
     col = rho, 
-    col_name = "\u03c1", 
+    col_name = .rho_label(),
+    # col_name = "\u03c1", 
+    # col_name = "rho", 
     decimals = 3
   )
   
@@ -1292,20 +1266,16 @@ retrospective_analysis_ggplot <- function(
 #' @return A \code{ggplot} object.
 #'
 #' @examples
-#' \dontrun{
-#' # Build the JABBA input and fit the model for each scenario
-#' jb.S01 <- JABBA::build_jabba(...)
-#' fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-#'
-#' jb.S02 <- JABBA::build_jabba(...)
-#' fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
+#' \donttest{
+#' # Get fit JABBA results from JAGGview dataset
+#' data(fit_S01, fit_S02)
 #'
 #' # Prepare the data and plot
-#' df <- runs_tests_data(list(fit.S01, fit.S02))
-#' runs_tests_ggplot(df)
+#' data <- runs_tests_data(list(fit.S01, fit.S02))
+#' runs_tests_ggplot(data)
 #'
 #' # With the p-value table at the bottom right
-#' runs_tests_ggplot(df, position = "bottom-right")
+#' runs_tests_ggplot(data, position = "bottom-right")
 #' }
 #' 
 #' @family visualization functions
@@ -1455,17 +1425,23 @@ runs_tests_ggplot <- function(
 #'   Defaults to 4.
 #' 
 #' @examples
-#' \dontrun{
+#' \donttest{
+#' # Get JABBA results from JAGGview dataset
+#' data(fit_S01, hc_S01)
+#' 
 #' # Table in the Viewer
-#' summary_table(get_mase(hindcast_data(list_hc_models)))
+#' summary_table(get_mase(hindcast_data(hc_S01)))
 #'
 #' # PNG image in the Viewer
-#' summary_table(get_ppmr(priors_posteriors_data(list_fit_models)), "png")
+#' if (interactive() && requireNamespace("webshot2", quietly = TRUE)) {
+#'   summary_table(get_ppmr(priors_posteriors_data(fit.S01)), "png")
+#' }
+#' 
 #'
 #' # Print to the console and save as an Excel file in the results folder
 #' summary_table(
-#'   data = get_pars(list_fit_models), show = "console", save = "xlsx", 
-#'   dir = "results", filename = "pars_table"
+#'   data = get_pars(fit.S01), show = "console", save = "xlsx", 
+#'   dir = tempdir(), filename = "pars_table"
 #' )
 #' }
 #' 
@@ -1603,13 +1579,9 @@ summary_table <- function(
 #' @return A \code{ggplot} object.
 #'
 #' @examples
-#' \dontrun{
-#' # Build the JABBA input and fit the model for each scenario
-#' jb.S01 <- JABBA::build_jabba(...)
-#' fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-#'
-#' jb.S02 <- JABBA::build_jabba(...)
-#' fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
+#' \donttest{
+#' # Get fit JABBA results from JAGGview dataset
+#' data(fit_S01, fit_S02)
 #'
 #' # Prepare the data and plot
 #' df <- trajectories_data(list(fit.S01, fit.S02))

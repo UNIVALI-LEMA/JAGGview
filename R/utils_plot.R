@@ -890,7 +890,7 @@
 #' @importFrom ggplot2 theme
 #' @importFrom ggplot2 theme_bw
 .my_theme <- function(
-  base_size = 18, base_family = "Lato", rgb01 = "black", rgb02 = "black"
+  base_size = 18, base_family = .plot_font(), rgb01 = "black", rgb02 = "black"
 ) {
   theme_bw(base_size = base_size, base_family = base_family) %+replace%
     theme(

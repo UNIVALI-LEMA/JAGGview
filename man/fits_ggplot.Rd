@@ -66,13 +66,9 @@ The axis limits (\code{x_lim} and \code{y_lim}) are applied with
 \code{ggplot2::coord_cartesian()}, so they are the same in all panels.
 }
 \examples{
-\dontrun{
-# Build the JABBA input and fit the model for each scenario
-jb.S01 <- JABBA::build_jabba(...)
-fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-
-jb.S02 <- JABBA::build_jabba(...)
-fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
+\donttest{
+# Get fit JABBA results from JAGGview dataset
+data(fit_S01, fit_S02)
 
 # Prepare the data and plot
 data <- fits_data(list(fit.S01, fit.S02))

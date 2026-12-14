@@ -13,11 +13,12 @@ Description: Provides functions to prepare, visualize, and report results from '
     retrospective analyses, residual runs tests, Kobe plots, prior and posterior
     distributions, and trajectories. Static figures are built with 'ggplot2', and an
     interactive dashboard is provided with 'shiny' and 'bs4Dash'.
-License: MIT
+License: GPL-3
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Suggests: 
-    testthat (>= 3.0.0)
+    testthat (>= 3.0.0),
+    webshot2
 Config/testthat/edition: 3
 Imports: 
     bs4Dash,

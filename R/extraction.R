@@ -23,13 +23,9 @@
 #'   or an empty list.
 #' 
 #' @examples
-#' \dontrun{
-#' # Build the JABBA input and fit the model for each scenario
-#' jb.S01 <- JABBA::build_jabba(...)
-#' fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-#'
-#' jb.S02 <- JABBA::build_jabba(...)
-#' fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
+#' \donttest{
+#' # Get fit JABBA results from JAGGview dataset
+#' data(fit_S01, fit_S02)
 #'
 #' # A single fit
 #' get_estimates(fit.S01)
@@ -103,15 +99,9 @@ get_estimates <- function(list_fit_models) {
 #'   is \code{NULL} or an empty list.
 #'
 #' @examples
-#' \dontrun{
-#' # Build the JABBA input, fit the model and run the hindcast per scenario
-#' jb.S01 <- JABBA::build_jabba(...)
-#' fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-#' hc_S01 <- JABBA::hindcast_jabba(jb.S01, fit.S01, ...)
-#'
-#' jb.S02 <- JABBA::build_jabba(...)
-#' fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
-#' hc_S02 <- JABBA::hindcast_jabba(jb.S02, fit.S02, ...)
+#' \donttest{
+#' # Get hindcast JABBA results from JAGGview dataset
+#' data(hc_S01, hc_S02)
 #'
 #' # A single hindcast
 #' get_hc_estimates(hc_S01)
@@ -193,15 +183,9 @@ get_hc_estimates <- function(list_hc_models) {
 #'   if \code{list_hc_models} is \code{NULL} or an empty list.
 #' 
 #' @examples
-#' \dontrun{
-#' # Build the JABBA input, fit the model and run the hindcast per scenario
-#' jb.S01 <- JABBA::build_jabba(...)
-#' fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-#' hc_S01 <- JABBA::hindcast_jabba(jb.S01, fit.S01, ...)
-#'
-#' jb.S02 <- JABBA::build_jabba(...)
-#' fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
-#' hc_S02 <- JABBA::hindcast_jabba(jb.S02, fit.S02, ...)
+#' \donttest{
+#' # Get hindcast JABBA results from JAGGview dataset
+#' data(hc_S01, hc_S02)
 #'
 #' # A single hindcast
 #' get_hc_pars(hc_S01)
@@ -282,15 +266,9 @@ get_hc_pars <- function(list_hc_models) {
 #'   \code{list_hc_models} is \code{NULL} or an empty list.
 #'
 #' @examples
-#' \dontrun{
-#' # Build the JABBA input, fit the model and run the hindcast per scenario
-#' jb.S01 <- JABBA::build_jabba(...)
-#' fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-#' hc_S01 <- JABBA::hindcast_jabba(jb.S01, fit.S01, ...)
-#'
-#' jb.S02 <- JABBA::build_jabba(...)
-#' fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
-#' hc_S02 <- JABBA::hindcast_jabba(jb.S02, fit.S02, ...)
+#' \donttest{
+#' # Get hindcast JABBA results from JAGGview dataset
+#' data(hc_S01, hc_S02)
 #'
 #' # A single hindcast
 #' get_hc_stats(hc_S01)
@@ -361,15 +339,9 @@ get_hc_stats <- function(list_hc_models) {
 #' @return A data frame with the MASE of each scenario and index.
 #'
 #' @examples
-#' \dontrun{
-#' # Build the JABBA input, fit the model and run the hindcast per scenario
-#' jb.S01 <- JABBA::build_jabba(...)
-#' fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-#' hc_S01 <- JABBA::hindcast_jabba(jb.S01, fit.S01, ...)
-#'
-#' jb.S02 <- JABBA::build_jabba(...)
-#' fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
-#' hc_S02 <- JABBA::hindcast_jabba(jb.S02, fit.S02, ...)
+#' \donttest{
+#' # Get hindcast JABBA results from JAGGview dataset
+#' data(hc_S01, hc_S02)
 #'
 #' # Prepare the data and extract the MASE
 #' data <- hindcast_data(list(hc_S01, hc_S02))
@@ -420,13 +392,9 @@ get_mase <- function(df_lists) {
 #' facilitating comparison of parameter estimates across scenarios or models.
 #' 
 #' @examples
-#' \dontrun{
-#' # Build the JABBA input and fit the model for each scenario
-#' jb.S01 <- JABBA::build_jabba(...)
-#' fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-#'
-#' jb.S02 <- JABBA::build_jabba(...)
-#' fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
+#' \donttest{
+#' # Get fit JABBA results from JAGGview dataset
+#' data(fit_S01, fit_S02)
 #'
 #' # A single fit
 #' get_pars(fit.S01)
@@ -494,13 +462,9 @@ get_pars <- function(list_fit_models) {
 #' PPMR results for further analysis or visualization.
 #' 
 #' @examples
-#' \dontrun{
-#' # Build the JABBA input and fit the model for each scenario
-#' jb.S01 <- JABBA::build_jabba(...)
-#' fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-#'
-#' jb.S02 <- JABBA::build_jabba(...)
-#' fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
+#' \donttest{
+#' # Get fit JABBA results from JAGGview dataset
+#' data(fit_S01, fit_S02)
 #'
 #' # Prepare the data and extract the PPMR
 #' data <- priors_posteriors_data(list(fit.S01, fit.S02))
@@ -545,13 +509,9 @@ get_ppmr <- function(df_lists) {
 #' PPVR results for further analysis or visualization.
 #' 
 #' @examples
-#' \dontrun{
-#' # Build the JABBA input and fit the model for each scenario
-#' jb.S01 <- JABBA::build_jabba(...)
-#' fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-#'
-#' jb.S02 <- JABBA::build_jabba(...)
-#' fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
+#' \donttest{
+#' # Get fit JABBA results from JAGGview dataset
+#' data(fit_S01, fit_S02)
 #'
 #' # Prepare the data and extract the PPVR
 #' data <- priors_posteriors_data(list(fit.S01, fit.S02))
@@ -598,13 +558,9 @@ get_ppvr <- function(df_lists) {
 #'   \code{list_fit_models} is \code{NULL} or an empty list.
 #' 
 #' @examples
-#' \dontrun{
-#' # Build the JABBA input and fit the model for each scenario
-#' jb.S01 <- JABBA::build_jabba(...)
-#' fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-#'
-#' jb.S02 <- JABBA::build_jabba(...)
-#' fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
+#' \donttest{
+#' # Get fit JABBA results from JAGGview dataset
+#' data(fit_S01, fit_S02)
 #'
 #' # A single fit
 #' get_refpts(fit.S01)
@@ -671,15 +627,9 @@ get_refpts <- function(list_fit_models) {
 #'   \code{NULL} if \code{rho_data} is not found in \code{df_lists}.
 #' 
 #' @examples
-#' \dontrun{
-#' # Build the JABBA input, fit the model and run the hindcast per scenario
-#' jb.S01 <- JABBA::build_jabba(...)
-#' fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-#' hc_S01 <- JABBA::hindcast_jabba(jb.S01, fit.S01, ...)
-#'
-#' jb.S02 <- JABBA::build_jabba(...)
-#' fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
-#' hc_S02 <- JABBA::hindcast_jabba(jb.S02, fit.S02, ...)
+#' \donttest{
+#' # Get hindcast JABBA results from JAGGview dataset
+#' data(hc_S01, hc_S02)
 #'
 #' # Prepare the data and extract rho
 #' data <- retrospective_analysis_data(list(hc_S01, hc_S02))
@@ -736,13 +686,9 @@ get_rho <- function(df_lists) {
 #'   list.
 #'
 #' @examples
-#' \dontrun{
-#' # Build the JABBA input and fit the model for each scenario
-#' jb.S01 <- JABBA::build_jabba(...)
-#' fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-#'
-#' jb.S02 <- JABBA::build_jabba(...)
-#' fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
+#' \donttest{
+#' # Get fit JABBA results from JAGGview dataset
+#' data(fit_S01, fit_S02)
 #'
 #' # A single fit
 #' get_stats(fit.S01)

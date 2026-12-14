@@ -69,13 +69,9 @@ limits larger than that show blank areas. The lower limits cannot be
 negative, and the axis breaks are placed at every 1 unit.
 }
 \examples{
-\dontrun{
-# Build the JABBA input and fit the model for each scenario
-jb.S01 <- JABBA::build_jabba(...)
-fit.S01 <- JABBA::fit_jabba(jb.S01, ...)
-
-jb.S02 <- JABBA::build_jabba(...)
-fit.S02 <- JABBA::fit_jabba(jb.S02, ...)
+\donttest{
+# Get fit JABBA results from JAGGview dataset
+data(fit_S01, fit_S02)
 
 # Prepare the data and plot
 data <- kobe_data(list(fit.S01, fit.S02))
