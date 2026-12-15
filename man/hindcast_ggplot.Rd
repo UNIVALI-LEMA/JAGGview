@@ -75,9 +75,9 @@ window are shown. A numeric vector sets the breaks manually. Only used
 when \code{zoom = TRUE}. Defaults to d\code{NULL}.}
 
 \item{zoom_text_size}{Optional. A numeric value with the font size of the
-x-axis labels in the zoomed view. If \code{NULL}, the default font size is
-kept. Smaller values help prevent overlapping labels in small panels. Only
-used when \code{zoom = TRUE}. Defaults to \code{NULL}.}
+labels in the zoomed view. If \code{NULL}, the default font size is kept.
+Smaller values help prevent overlapping labels in small panels. Only used
+when \code{zoom = TRUE}. Defaults to \code{NULL}.}
 }
 \value{
 A \code{ggplot} object.
