@@ -610,33 +610,69 @@ hindcast_ggplot <- function(
     )
   )
 
-  if (!is.null(zoom_x_breaks) || !is.null(zoom_text_size)) {
-    if (identical(zoom_x_breaks, "ends")) {
-      zoom_x_breaks <- range(df_lists$data_lines$year)
-      zoom_x_breaks[1] <- zoom_x_breaks[1] - 1
+  # Equal breaks for zoom window
+  zoom_ribbon_all <- df_lists$data %>%
+    filter(year >= min_year_hc, retro.peels == 0)
+
+  min_y_zoom <- min(
+    floor(min(zoom_ribbon_all$hat.lci) * 10) / 10,
+    floor(min(df_lists$data_points$obs) * 10) / 10,
+    floor(min(df_lists$data_lines$obs) * 10) / 10
+  )
+
+  max_y_zoom <- max(
+    ceiling(max(zoom_ribbon_all$hat.uci) * 10) / 10,
+    ceiling(max(df_lists$data_points$obs) * 10) / 10,
+    ceiling(max(df_lists$data_lines$obs) * 10) / 10
+  )
+  zoom_y_lim <- c(min_y_zoom, max_y_zoom)
+
+  zoom_y_breaks <- pretty(zoom_y_lim, n = 3)
+  zoom_y_breaks <- zoom_y_breaks[
+    zoom_y_breaks >= min_y_zoom & zoom_y_breaks <= max_y_zoom
+  ]
+
+  if (identical(zoom_x_breaks, "ends")) {
+    zoom_x_breaks <- range(df_lists$data_lines$year)
+    zoom_x_breaks[1] <- zoom_x_breaks[1] - 1
+  }
+
+  combos$plot <- lapply(combos$plot, function(p) {
+    if (is.null(p)) return(NULL)
+
+    p <- suppressMessages(
+      p + coord_cartesian(xlim = p$coordinates$limits$x, ylim = zoom_y_lim)
+    )
+
+    sc_y <- p$scales$get_scales("y")
+    if (!is.null(sc_y)) {
+      sc_y$breaks <- zoom_y_breaks
+      sc_y$labels <- function(x) sprintf("%.1f", x)
+    } else {
+      p <- p + scale_y_continuous(
+        breaks = zoom_y_breaks,
+        labels = function(x) sprintf("%.1f", x)
+      )
     }
 
-    combos$plot <- lapply(combos$plot, function(p) {
-      if (is.null(p)) return(NULL)
-      
-      if (!is.null(zoom_x_breaks)) {
-        sc <- p$scales$get_scales("x")
-        if (!is.null(sc)) {
-          sc$breaks <- zoom_x_breaks
-        }
-        else {
-          p <- p + scale_x_continuous(breaks = zoom_x_breaks)
-        }
+    if (!is.null(zoom_x_breaks)) {
+      sc_x <- p$scales$get_scales("x")
+      if (!is.null(sc_x)) {
+        sc_x$breaks <- zoom_x_breaks
+      } else {
+        p <- p + scale_x_continuous(breaks = zoom_x_breaks)
       }
-      if (!is.null(zoom_text_size)) {
-        p <- p + theme(
-          axis.text.x = element_text(size = zoom_text_size),
-          axis.text.y = element_text(size = zoom_text_size)
-        )
-      }
-      p
-    })
-  }
+    }
+
+    # Font size
+    if (!is.null(zoom_text_size)) {
+      p <- p + theme(
+        axis.text.x = element_text(size = zoom_text_size),
+        axis.text.y = element_text(size = zoom_text_size)
+      )
+    }
+    p
+  })
 
   # Keep only the panels that have data
   combos_valid <- combos %>% 
