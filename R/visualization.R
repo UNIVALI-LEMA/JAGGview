@@ -47,6 +47,9 @@
 #' @param y_lim Optional. A numeric vector of length 2 specifying the lower and 
 #'   upper limits of the y-axis c(min, max). If \code{NULL}, the limits will be 
 #'   calculated based on the data. Defaults to NULL. 
+#' @param indices Optional. A character vector with the names of the indices
+#'   to plot. The neames must match the values in the \code{Index} column of
+#'   the data. If \code{NULL}, all indices are plotted. Defaults to \code{NULL}.
 #' 
 #' @return A \code{ggplot} object.
 #' 
@@ -88,10 +91,21 @@
 cpue_residuals_ggplot <- function(
   df_lists, n_col = 3, position = "top-left", text_size = 6, title_x = "Year", 
   title_y = "Residuals", use_si_suffix = FALSE, y_decimals = NULL, 
-  palette = NULL, x_lim = NULL, y_lim = NULL
+  palette = NULL, x_lim = NULL, y_lim = NULL, indices = NULL
 ) {
   if (!inherits(df_lists, "JAGGdata")) {
     stop("Input data was expected to have 'JAGGdata' class.")
+  }
+
+  # Filtering indices
+  if (!is.null(indices)) {
+    if (!all(indices %in% unique(df_lists$cpue_residuals$Index))) {
+      stop("All values in parameter 'indices' must be in the data provided.")
+    }
+    df_lists <- list(
+      cpue_residuals = df_lists$cpue_residuals %>% filter(Index %in% indices),
+      RMSE_data = df_lists$RMSE_data
+    )
   }
   
   # One color per index
@@ -202,6 +216,9 @@ cpue_residuals_ggplot <- function(
 #'   and upper limits of the y-axis, \code{c(min, max)}. If \code{NULL}, the
 #'   limits are calculated from the 95% credibility intervals, rounded.
 #'   Defaults to \code{NULL}.
+#' @param indices Optional. A character vector with the names of the indices
+#'   to plot. The neames must match the values in the \code{Index} column of
+#'   the data. If \code{NULL}, all indices are plotted. Defaults to \code{NULL}.
 #'
 #' @return A \code{ggplot} object.
 #'
@@ -235,10 +252,28 @@ cpue_residuals_ggplot <- function(
 fits_ggplot <- function(
   df_lists, title_x = "Year", title_y = "Abundance index", 
   use_si_suffix = FALSE, y_decimals = NULL, palette = NULL, x_lim = NULL, 
-  y_lim = NULL
+  y_lim = NULL, indices = NULL
 ) {
   if (!inherits(df_lists, "JAGGdata")) {
     stop("Input data was expected to have 'JAGGdata' class.")
+  }
+
+  # Filtering indices
+  if (!is.null(indices)) {
+    if (
+      !all(
+        indices %in% unique(
+          c(df_lists$Li_Ui$Index, df_lists$CI_80$Index, df_lists$CI_95$Index)
+        )
+      )
+    ) {
+      stop("All values in parameter 'indices' must be in the data provided.")
+    }
+    df_lists <- list(
+      Li_Ui = df_lists$Li_Ui %>% filter(Index %in% indices),
+      CI_80 = df_lists$CI_80 %>% filter(Index %in% indices),
+      CI_95 = df_lists$CI_95 %>% filter(Index %in% indices)
+    )
   }
 
   # A single color is needed
@@ -349,6 +384,9 @@ fits_ggplot <- function(
 #'   and upper limits of the y-axis, \code{c(min, max)}. If \code{NULL}, the
 #'   limits will be calculated based on the credibility intervals of the
 #'   fitted values, rounded. Defaults to \code{NULL}.
+#' @param indices Optional. A character vector with the names of the indices
+#'   to plot. The neames must match the values in the \code{Index} column of
+#'   the data. If \code{NULL}, all indices are plotted. Defaults to \code{NULL}.
 #'
 #' @return A \code{ggplot} object.
 #'
@@ -402,10 +440,34 @@ fits_ggplot <- function(
 hindcast_ggplot <- function(
   df_lists, position = "top-left", text_size = 6, title_x = "Year", 
   title_y = "Index", use_si_suffix = FALSE, zoom = FALSE, y_decimals = NULL, 
-  x_lim = NULL, y_lim = NULL
+  x_lim = NULL, y_lim = NULL, indices = NULL
 ) {
   if (!inherits(df_lists, "JAGGdata")) {
     stop("Input data was expected to have 'JAGGdata' class.")
+  }
+
+  # Filtering indices
+  if (!is.null(indices)) {
+    if (
+      !all(
+        indices %in% unique(
+          c(
+            df_lists$data$Index, 
+            df_lists$data_points$Index, 
+            df_lists$data_lines$Index
+          )
+        )
+      )
+    ) {
+      stop("All values in parameter 'indices' must be in the data provided.")
+    }
+    df_lists <- list(
+      data = df_lists$data %>% filter(Index %in% indices),
+      data_points = df_lists$data_points %>% filter(Index %in% indices),
+      data_lines = df_lists$data_lines %>% filter(Index %in% indices),
+      mase_data = df_lists$mase_data %>% filter(Index %in% indices),
+      min_year_retro = df_lists$min_year_retro
+    )
   }
 
   # Validate the axis limits
@@ -1084,8 +1146,8 @@ retrospective_analysis_ggplot <- function(
   labels_y <- list(
     B = "Biomass (t)",
     F = "Fishing Mortality (F)",
-    BBmsy = expression(B/B[MSY]),
-    FFmsy = expression(F/F[MSY]),
+    BBmsy = expression("B"/"B"["MSY"]),
+    FFmsy = expression("F"/"F"["MSY"]),
     procB = "Process error on log(Biomass)",
     MSY = "Surplus Production (t)"
   )
@@ -1262,6 +1324,9 @@ retrospective_analysis_ggplot <- function(
 #'   and upper limits of the y-axis, \code{c(min, max)}. If \code{NULL}, the
 #'   limits will be calculated based on the data, from the lowest to the
 #'   highest 3-sigma limit, rounded. Defaults to \code{NULL}.
+#' @param indices Optional. A character vector with the names of the indices
+#'   to plot. The neames must match the values in the \code{Index} column of
+#'   the data. If \code{NULL}, all indices are plotted. Defaults to \code{NULL}.
 #'
 #' @return A \code{ggplot} object.
 #'
@@ -1302,10 +1367,27 @@ retrospective_analysis_ggplot <- function(
 runs_tests_ggplot <- function(
   df_lists, position = "top-left", text_size = 6, title_x = "Year", 
   title_y = "Residuals", use_si_suffix = FALSE, y_decimals = NULL, 
-  x_lim = NULL, y_lim = NULL
+  x_lim = NULL, y_lim = NULL, indices = NULL
 ) {
   if (!inherits(df_lists, "JAGGdata")) {
     stop("Input data was expected to have 'JAGGdata' class.")
+  }
+
+  # Filtering indices
+  if (!is.null(indices)) {
+    if (
+      !all(
+        indices %in% unique(
+          c(df_lists$cpue_residuals$Index, df_lists$SE3$Index)
+        )
+      )
+    ) {
+      stop("All values in parameter 'indices' must be in the data provided.")
+    }
+    df_lists <- list(
+      cpue_residuals = df_lists$cpue_residuals %>% filter(Index %in% indices),
+      SE3 = df_lists$SE3 %>% filter(Index %in% indices)
+    )
   }
 
   # Validate the axis limits
@@ -1645,9 +1727,9 @@ trajectories_ggplot <- function(
 
   # Title set to receive label based on indicator
   labels_y <- list(
-    BB0 = expression(B/B[0]),
-    BBmsy = expression(B/B[MSY]),
-    FFmsy = expression(F/F[MSY]),
+    BB0 = expression("B"/"B"[0]),
+    BBmsy = expression("B"/"B"["MSY"]),
+    FFmsy = expression("F"/"F"["MSY"]),
     Bdev = "Process Error on log(Biomass)",
     B = "Biomass (t)",
     H = "Harvest rate",

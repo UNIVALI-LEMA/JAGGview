@@ -797,7 +797,7 @@
     if(is.null(bfrac)) bflab = "Not defined"
     if(!is.null(ylab.bref)) bflab = ylab.bref
     ylab.default = TRUE
-    ylabs =  c(expression(B/B[MSY]),expression(F/F[MSY]),"Biomass (t)","Fishing Mortality","Process Deviation","Catch (t)",expression(B/B[0]), bflab)
+    ylabs =  c(expression("B"/"B"["MSY"]), expression("F"/"F"["MSY"]),"Biomass (t)","Fishing Mortality","Process Deviation","Catch (t)",expression("B"/"B"[0]), bflab)
   } else {
     ylab.default = FALSE
   }
@@ -1086,8 +1086,8 @@
         type = c("B", "F", "BBmsy", "FFmsy", "procB", "SP")
     if (is.null(ylabs)) 
         ylabs = c(paste("Biomass", hc$settings$catch.metric), 
-            "Fishing mortality F", expression(B/B[MSY]), expression(F/F[MSY]), 
-            expression(B/B[0]), "Process Deviations", paste("Surplus Production", 
+            "Fishing mortality F", expression("B"/"B"["MSY"]), expression("F"/"F"["MSY"]), 
+            expression("B"/"B"[0]), "Process Deviations", paste("Surplus Production", 
                 hc$settings$catch.metric))
     retros = unique(peels)
     runs = hc$timeseries$mu$level
