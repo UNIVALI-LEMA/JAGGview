@@ -17,6 +17,8 @@ License: GPL-3
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Suggests: 
+    knitr,
+    rmarkdown,
     testthat (>= 3.0.0),
     webshot2
 Config/testthat/edition: 3
@@ -52,3 +54,4 @@ Imports:
 URL: https://github.com/UNIVALI-LEMA/JAGGview
 BugReports: https://github.com/UNIVALI-LEMA/JAGGview/issues
 Config/roxygen2/version: 8.0.0
+VignetteBuilder: knitr

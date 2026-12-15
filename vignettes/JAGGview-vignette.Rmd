@@ -1,0 +1,225 @@
+---
+title: "How to use JAGGview"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{JAGGview-vignette}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(JAGGview)
+data(fit_S01, fit_S02, hc_S01, hc_S02)
+list_fit_models <- list(fit.S01, fit.S02)
+list_hc_models  <- list(hc_S01, hc_S02)
+```
+
+# Introduction
+
+The functions in `JAGGview` can be divided into three main groups of functions, being parts of a flow process: (1) Preparation: reformats the data for each type of plot and return objects of the `JAGGdata` class; (2) Extraction: retrieves values from a `JABBA` object or from previously processed data and organize them into data frames, without performing any calculation on these values; (3) Visualizations: the visualization group has also three divisions: (i) static plots: receives only objects with JAGGdata class and plots the data as a `ggplot2` static visualization, (ii) summary table: consolidates the extracted data into formatted tables, receiving the extract output as input, (iii) dynamic plots: display all dynamic plots and tables, in a dashboard report format, using `shiny` and `bs4Dash`, the data input must be `JABBA` results in file or R object format, or an already processed `JAGGdata` object.
+
+## Preparation
+```{r preparation}
+fits <- fits_data(list_fit_models)
+hindcast <- hindcast_data(list_hc_models)
+kobe <- kobe_data(list_fit_models)
+priors_posteriors <- priors_posteriors_data(list_fit_models)
+retrospective_analysis <- retrospective_analysis_data(list_hc_models)
+residuals <- runs_tests_data(list_fit_models)
+trajectories <- trajectories_data(list_fit_models)
+```
+
+## Static Visualization
+
+### Fits
+```{r fits, fig.width = 8, fig.height = 4}
+fits_ggplot(
+  df_lists = fits,
+  title_x = "Year",
+  title_y = "Abundance index",
+  indices = c("BRALL", "BRARR")
+)
+```
+
+### Hindcast
+```{r hindcast, fig.width = 10, fig.height = 8}
+hindcast_ggplot(
+  df_lists = hindcast,
+  zoom = TRUE,
+  text_size = 5,
+  indices = c("BRARR", "CTPLL3"),
+  zoom_x_break = "ends",
+  zoom_text_size = 10
+)
+```
+
+### Kobe
+```{r kobe, fig.width = 8, fig.height = 4}
+kobe_ggplot(
+  df_lists = kobe
+  )
+```
+
+### Priors x Posterior
+```{r priors_posterior_K, fig.width = 8, fig.height = 4}
+priors_posteriors_ggplot(
+  df_lists = priors_posteriors, 
+  indicator_name = "K",
+  text_size = 4
+  )
+```
+
+```{r priors_posterior_r, fig.width = 8, fig.height = 4}
+priors_posteriors_ggplot(
+  df_lists = priors_posteriors, 
+  indicator_name = "r",
+  text_size = 4
+  )
+```
+
+```{r priors_posterior_psi, fig.width = 8, fig.height = 4}
+priors_posteriors_ggplot(
+  df_lists = priors_posteriors, 
+  indicator_name = "psi",
+  text_size = 4
+  )
+```
+
+### Retrospective Analysis
+```{r retrospective_analysis_B, fig.width = 8, fig.height = 4}
+retrospective_analysis_ggplot(
+  df_lists = retrospective_analysis, 
+  indicator_name = "B",
+  text_size = 4
+  )
+```
+
+```{r retrospective_analysis_F, fig.width = 8, fig.height = 4}
+retrospective_analysis_ggplot(
+  df_lists = retrospective_analysis, 
+  indicator_name = "F",
+  text_size = 4
+  )
+```
+
+```{r retrospective_analysis_BBmsy, fig.width = 8, fig.height = 4}
+retrospective_analysis_ggplot(
+  df_lists = retrospective_analysis, 
+  indicator_name = "BBmsy",
+  text_size = 4
+  )
+```
+
+```{r retrospective_analysis_FFmsy, fig.width = 8, fig.height = 4}
+retrospective_analysis_ggplot(
+  df_lists = retrospective_analysis, 
+  indicator_name = "FFmsy",
+  text_size = 4
+  )
+```
+
+```{r retrospective_analysis_procB, fig.width = 8, fig.height = 4}
+retrospective_analysis_ggplot(
+  df_lists = retrospective_analysis, 
+  indicator_name = "procB",
+  text_size = 4
+  )
+```
+
+```{r retrospective_analysis_MSY, fig.width = 8, fig.height = 4}
+retrospective_analysis_ggplot(
+  df_lists = retrospective_analysis, 
+  indicator_name = "MSY",
+  text_size = 4,
+  use_si_suffix = TRUE
+  )
+```
+
+### Runs Test
+```{r runs_tests, fig.width = 8, fig.height = 6}
+runs_tests_ggplot(
+  df_lists = residuals,
+  text_size = 4,
+  indices = c("JPNLLprior", "JPNLL1")
+)
+```
+
+### CPUE Residuals
+```{r cpue_residuals, fig.width = 8, fig.height = 4}
+cpue_residuals_ggplot(
+  df_lists = residuals,
+  text_size = 4,
+  indices = c("BRALL", "BRARR")
+)
+```
+
+### Trajectories
+```{r trajectories_BB0, fig.width = 8, fig.height = 4}
+trajectories_ggplot(
+  df = trajectories,
+  indicator_name = "BB0",
+  n_col = 2,
+  use_si_suffix = FALSE
+)
+```
+
+```{r trajectories_BBmsy, fig.width = 8, fig.height = 4}
+trajectories_ggplot(
+  df = trajectories,
+  indicator_name = "BBmsy",
+  n_col = 2,
+  use_si_suffix = FALSE
+)
+```
+
+```{r trajectories_FFmsy, fig.width = 8, fig.height = 4}
+trajectories_ggplot(
+  df = trajectories,
+  indicator_name = "FFmsy",
+  n_col = 2,
+  use_si_suffix = FALSE
+)
+```
+
+```{r trajectories_Bdev, fig.width = 8, fig.height = 4}
+trajectories_ggplot(
+  df = trajectories,
+  indicator_name = "Bdev",
+  n_col = 2,
+  use_si_suffix = FALSE
+)
+```
+
+```{r trajectories_B, fig.width = 8, fig.height = 4}
+trajectories_ggplot(
+  df = trajectories,
+  indicator_name = "B",
+  n_col = 2,
+  use_si_suffix = TRUE
+)
+```
+
+```{r trajectories_H, fig.width = 8, fig.height = 4}
+trajectories_ggplot(
+  df = trajectories,
+  indicator_name = "H",
+  n_col = 2,
+  use_si_suffix = FALSE
+)
+```
+
+```{r trajectories_Catch, fig.width = 8, fig.height = 4}
+trajectories_ggplot(
+  df = trajectories,
+  indicator_name = "Catch",
+  n_col = 2,
+  use_si_suffix = TRUE
+)
+```
