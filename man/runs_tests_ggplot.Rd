@@ -13,7 +13,8 @@ runs_tests_ggplot(
   use_si_suffix = FALSE,
   y_decimals = NULL,
   x_lim = NULL,
-  y_lim = NULL
+  y_lim = NULL,
+  indices = NULL
 )
 }
 \arguments{
@@ -57,6 +58,10 @@ year of the series. Defaults to \code{NULL}.}
 and upper limits of the y-axis, \code{c(min, max)}. If \code{NULL}, the
 limits will be calculated based on the data, from the lowest to the
 highest 3-sigma limit, rounded. Defaults to \code{NULL}.}
+
+\item{indices}{Optional. A character vector with the names of the indices
+to plot. The neames must match the values in the \code{Index} column of
+the data. If \code{NULL}, all indices are plotted. Defaults to \code{NULL}.}
 }
 \value{
 A \code{ggplot} object.

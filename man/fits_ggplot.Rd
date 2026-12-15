@@ -12,7 +12,8 @@ fits_ggplot(
   y_decimals = NULL,
   palette = NULL,
   x_lim = NULL,
-  y_lim = NULL
+  y_lim = NULL,
+  indices = NULL
 )
 }
 \arguments{
@@ -46,6 +47,10 @@ limits are calculated from the years in the data. Defaults to \code{NULL}.}
 and upper limits of the y-axis, \code{c(min, max)}. If \code{NULL}, the
 limits are calculated from the 95\% credibility intervals, rounded.
 Defaults to \code{NULL}.}
+
+\item{indices}{Optional. A character vector with the names of the indices
+to plot. The neames must match the values in the \code{Index} column of
+the data. If \code{NULL}, all indices are plotted. Defaults to \code{NULL}.}
 }
 \value{
 A \code{ggplot} object.

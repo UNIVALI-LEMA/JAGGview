@@ -15,7 +15,8 @@ cpue_residuals_ggplot(
   y_decimals = NULL,
   palette = NULL,
   x_lim = NULL,
-  y_lim = NULL
+  y_lim = NULL,
+  indices = NULL
 )
 }
 \arguments{
@@ -65,6 +66,10 @@ calculated based on the data. Defaults to NULL.}
 \item{y_lim}{Optional. A numeric vector of length 2 specifying the lower and
 upper limits of the y-axis c(min, max). If \code{NULL}, the limits will be
 calculated based on the data. Defaults to NULL.}
+
+\item{indices}{Optional. A character vector with the names of the indices
+to plot. The neames must match the values in the \code{Index} column of
+the data. If \code{NULL}, all indices are plotted. Defaults to \code{NULL}.}
 }
 \value{
 A \code{ggplot} object.

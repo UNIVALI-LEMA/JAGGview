@@ -387,6 +387,15 @@ fits_ggplot <- function(
 #' @param indices Optional. A character vector with the names of the indices
 #'   to plot. The neames must match the values in the \code{Index} column of
 #'   the data. If \code{NULL}, all indices are plotted. Defaults to \code{NULL}.
+#' @param zoom_x_breaks Optional. Defines the x-axis breaks (years) of the
+#'   zoomed view. If \code{NULL}, the breaks are chosen automatically by
+#'   ggplot2. If \code{"ends"}, only the first and last years of the hindcast
+#'   window are shown. A numeric vector sets the breaks manually. Only used 
+#'   when \code{zoom = TRUE}. Defaults to d\code{NULL}.
+#' @param zoom_text_size Optional. A numeric value with the font size of the
+#'   labels in the zoomed view. If \code{NULL}, the default font size is kept. 
+#'   Smaller values help prevent overlapping labels in small panels. Only used 
+#'   when \code{zoom = TRUE}. Defaults to \code{NULL}.
 #'
 #' @return A \code{ggplot} object.
 #'
@@ -440,7 +449,8 @@ fits_ggplot <- function(
 hindcast_ggplot <- function(
   df_lists, position = "top-left", text_size = 6, title_x = "Year", 
   title_y = "Index", use_si_suffix = FALSE, zoom = FALSE, y_decimals = NULL, 
-  x_lim = NULL, y_lim = NULL, indices = NULL
+  x_lim = NULL, y_lim = NULL, indices = NULL, zoom_x_breaks = NULL,
+  zoom_text_size = NULL
 ) {
   if (!inherits(df_lists, "JAGGdata")) {
     stop("Input data was expected to have 'JAGGdata' class.")
@@ -599,6 +609,34 @@ hindcast_ggplot <- function(
       y_labels = y_labels
     )
   )
+
+  if (!is.null(zoom_x_breaks) || !is.null(zoom_text_size)) {
+    if (identical(zoom_x_breaks, "ends")) {
+      zoom_x_breaks <- range(df_lists$data_lines$year)
+      zoom_x_breaks[1] <- zoom_x_breaks[1] - 1
+    }
+
+    combos$plot <- lapply(combos$plot, function(p) {
+      if (is.null(p)) return(NULL)
+      
+      if (!is.null(zoom_x_breaks)) {
+        sc <- p$scales$get_scales("x")
+        if (!is.null(sc)) {
+          sc$breaks <- zoom_x_breaks
+        }
+        else {
+          p <- p + scale_x_continuous(breaks = zoom_x_breaks)
+        }
+      }
+      if (!is.null(zoom_text_size)) {
+        p <- p + theme(
+          axis.text.x = element_text(size = zoom_text_size),
+          axis.text.y = element_text(size = zoom_text_size)
+        )
+      }
+      p
+    })
+  }
 
   # Keep only the panels that have data
   combos_valid <- combos %>% 
