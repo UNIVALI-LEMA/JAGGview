@@ -14,7 +14,10 @@ hindcast_ggplot(
   zoom = FALSE,
   y_decimals = NULL,
   x_lim = NULL,
-  y_lim = NULL
+  y_lim = NULL,
+  indices = NULL,
+  zoom_x_breaks = NULL,
+  zoom_text_size = NULL
 )
 }
 \arguments{
@@ -60,6 +63,21 @@ limits will be calculated based on the years in the data. Defaults to
 and upper limits of the y-axis, \code{c(min, max)}. If \code{NULL}, the
 limits will be calculated based on the credibility intervals of the
 fitted values, rounded. Defaults to \code{NULL}.}
+
+\item{indices}{Optional. A character vector with the names of the indices
+to plot. The neames must match the values in the \code{Index} column of
+the data. If \code{NULL}, all indices are plotted. Defaults to \code{NULL}.}
+
+\item{zoom_x_breaks}{Optional. Defines the x-axis breaks (years) of the
+zoomed view. If \code{NULL}, the breaks are chosen automatically by
+ggplot2. If \code{"ends"}, only the first and last years of the hindcast
+window are shown. A numeric vector sets the breaks manually. Only used
+when \code{zoom = TRUE}. Defaults to d\code{NULL}.}
+
+\item{zoom_text_size}{Optional. A numeric value with the font size of the
+x-axis labels in the zoomed view. If \code{NULL}, the default font size is
+kept. Smaller values help prevent overlapping labels in small panels. Only
+used when \code{zoom = TRUE}. Defaults to \code{NULL}.}
 }
 \value{
 A \code{ggplot} object.
