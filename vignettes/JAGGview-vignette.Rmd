@@ -1,5 +1,5 @@
 ---
-title: "How to use JAGGview"
+title: "JAGGview"
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{JAGGview-vignette}
@@ -23,203 +23,121 @@ list_hc_models  <- list(hc_S01, hc_S02)
 
 # Introduction
 
+Bayesian state-space surplus production models, such as `JABBA`, are widely used to assess marine fish stocks. They produce a large amount of output, including model fits, forecasts, retrospective analyses, convergence checks, prior and posterior distributions, and Kobe plots. In practice, these outputs are often plotted by hand, and figures differ in scales, colours, aggregations, and how they show uncertainty from one analysis to the next. This makes it hard to compare models, audit results, and communicate them to managers. It also raises the risk of misreading credible intervals and posterior distributions when they are presented inconsistently.
+
+`JAGGview` is an R package that addresses this gap. It provides a standardized, reproducible pipeline that takes `JABBA` model results, organizes them into structured data, and turns them into static and interactive visualizations. The package covers the main diagnostics used in stock assessment: hindcasting and retrospective analyses, time series of model estimates, Kobe plots, prior and posterior distributions of parameters, sequential tests, hypothesis test summaries, and performance summaries. Static figures are built on the grammar of graphics and are ready for publication, while interactive versions let users explore the results in more detail. The aim is for every analysis to produce figures that follow the same conventions, so results can be checked, compared, and communicated with confidence.
+
+The package is intended for fisheries scientists, stock assessment analysts, and staff of regional management bodies such as ICCAT and IOTC, where these models support decisions on stocks of high economic value. In Brazil alone, more than 18 stocks have been assessed with this approach in recent years, which makes consistent reporting relevant locally as well. The examples assume familiarity with R and the basic ideas of Bayesian inference, but not necessarily with the internal structure of `JABBA` or with plotting code.
+
+This vignette follows a complete workflow. It starts with importing and organizing the model outputs, then shows how to generate the main diagnostics, and ends with the interactive visualizations. Each section explains how to read the resulting figures, so the examples also serve as guidance for interpreting the results.
+
+# Functions
+
 The functions in `JAGGview` can be divided into three main groups of functions, being parts of a flow process: (1) Preparation: reformats the data for each type of plot and return objects of the `JAGGdata` class; (2) Extraction: retrieves values from a `JABBA` object or from previously processed data and organize them into data frames, without performing any calculation on these values; (3) Visualizations: the visualization group has also three divisions: (i) static plots: receives only objects with JAGGdata class and plots the data as a `ggplot2` static visualization, (ii) summary table: consolidates the extracted data into formatted tables, receiving the extract output as input, (iii) dynamic plots: display all dynamic plots and tables, in a dashboard report format, using `shiny` and `bs4Dash`, the data input must be `JABBA` results in file or R object format, or an already processed `JAGGdata` object.
 
 ## Preparation
+The `*_data()` functions take the fitted models or the hindcast models and return one `JAGGdata` object per diagnostic. Each object can be prepared independently, so you only need to prepare what you plan to plot.
 ```{r preparation}
-fits <- fits_data(list_fit_models)
-hindcast <- hindcast_data(list_hc_models)
-kobe <- kobe_data(list_fit_models)
-priors_posteriors <- priors_posteriors_data(list_fit_models)
+fits                   <- fits_data(list_fit_models)
+hindcast               <- hindcast_data(list_hc_models)
+kobe                   <- kobe_data(list_fit_models)
+priors_posteriors      <- priors_posteriors_data(list_fit_models)
 retrospective_analysis <- retrospective_analysis_data(list_hc_models)
-residuals <- runs_tests_data(list_fit_models)
-trajectories <- trajectories_data(list_fit_models)
+residuals              <- runs_tests_data(list_fit_models)
+trajectories           <- trajectories_data(list_fit_models)
 ```
 
 ## Static Visualization
 
 ### Fits
-```{r fits, fig.width = 8, fig.height = 4}
-fits_ggplot(
-  df_lists = fits,
-  title_x = "Year",
-  title_y = "Abundance index",
-  indices = c("BRALL", "BRARR")
-)
+The fits plot asks whether the model reproduces the observed abundance indices. Each panel shows one index in one scenario: the line is the fitted value, the bands are the 80% and 95% credibility intervals, and the points with error bars are the observations.
+
+When the model fits well, most observations fall inside the bands. Observations that sit consistently outside the 95% band, or a fit that does not follow the trend of the index, point to a conflict between the index and the model, and that is the first thing to check before looking at the estimates.
+```{r fits, fig.width = 8, fig.height = 5}
+fits_ggplot(df_lists = fits,indices = c("BRALL", "BRARR"))
 ```
 
+For the full list of arguments, see `?fits_ggplot`.
+
 ### Hindcast
+The hindcast plot asks whether the model predicts data it has not seen. Each retrospective run removes the most recent years, refits the model, and projects those years forward. The plot compares these projections with the reference run and with the observations.
+
+Each panel shows one index in one scenario. The grey ribbon is the credibility interval of the reference run, the coloured lines are the retrospective runs, and the white lines are the hindcast trajectories. Large points mark the observed values and small points mark the predictions at the first hindcast year of each run. The MASE for each panel appears in a table.
+
 ```{r hindcast, fig.width = 10, fig.height = 8}
 hindcast_ggplot(
-  df_lists = hindcast,
-  zoom = TRUE,
-  text_size = 5,
-  indices = c("BRARR", "CTPLL3"),
-  zoom_x_break = "ends",
+  df_lists       = hindcast, 
+  zoom           = TRUE,                 
+  indices        = c("BRARR", "CTPLL3"), 
+  zoom_x_break   = "ends",
   zoom_text_size = 10
 )
 ```
 
 ### Kobe
 ```{r kobe, fig.width = 8, fig.height = 4}
-kobe_ggplot(
-  df_lists = kobe
-  )
+kobe_ggplot(df_lists = kobe)
 ```
 
 ### Priors x Posterior
 ```{r priors_posterior_K, fig.width = 8, fig.height = 4}
-priors_posteriors_ggplot(
-  df_lists = priors_posteriors, 
-  indicator_name = "K",
-  text_size = 4
-  )
-```
-
-```{r priors_posterior_r, fig.width = 8, fig.height = 4}
-priors_posteriors_ggplot(
-  df_lists = priors_posteriors, 
-  indicator_name = "r",
-  text_size = 4
-  )
-```
-
-```{r priors_posterior_psi, fig.width = 8, fig.height = 4}
-priors_posteriors_ggplot(
-  df_lists = priors_posteriors, 
-  indicator_name = "psi",
-  text_size = 4
-  )
+priors_posteriors_ggplot(df_lists = priors_posteriors, indicator_name = "K", text_size = 4)
 ```
 
 ### Retrospective Analysis
-```{r retrospective_analysis_B, fig.width = 8, fig.height = 4}
+```{r retrospective_analysis, fig.width = 8, fig.height = 4}
 retrospective_analysis_ggplot(
-  df_lists = retrospective_analysis, 
-  indicator_name = "B",
-  text_size = 4
-  )
-```
-
-```{r retrospective_analysis_F, fig.width = 8, fig.height = 4}
-retrospective_analysis_ggplot(
-  df_lists = retrospective_analysis, 
-  indicator_name = "F",
-  text_size = 4
-  )
-```
-
-```{r retrospective_analysis_BBmsy, fig.width = 8, fig.height = 4}
-retrospective_analysis_ggplot(
-  df_lists = retrospective_analysis, 
-  indicator_name = "BBmsy",
-  text_size = 4
-  )
-```
-
-```{r retrospective_analysis_FFmsy, fig.width = 8, fig.height = 4}
-retrospective_analysis_ggplot(
-  df_lists = retrospective_analysis, 
-  indicator_name = "FFmsy",
-  text_size = 4
-  )
-```
-
-```{r retrospective_analysis_procB, fig.width = 8, fig.height = 4}
-retrospective_analysis_ggplot(
-  df_lists = retrospective_analysis, 
-  indicator_name = "procB",
-  text_size = 4
-  )
-```
-
-```{r retrospective_analysis_MSY, fig.width = 8, fig.height = 4}
-retrospective_analysis_ggplot(
-  df_lists = retrospective_analysis, 
-  indicator_name = "MSY",
-  text_size = 4,
-  use_si_suffix = TRUE
-  )
+  df_lists = retrospective_analysis, indicator_name = "B", text_size = 4
+)
 ```
 
 ### Runs Test
 ```{r runs_tests, fig.width = 8, fig.height = 6}
 runs_tests_ggplot(
-  df_lists = residuals,
-  text_size = 4,
-  indices = c("JPNLLprior", "JPNLL1")
+  df_lists      = residuals,
+  position      = "top-left", 
+  text_size     = 4,                        # Defaults to 6
+  title_x       = "Year", 
+  title_y       = "Residuals", 
+  use_si_suffix = FALSE, 
+  y_decimals    = NULL, 
+  x_lim         = NULL, 
+  y_lim         = NULL, 
+  indices       = c("JPNLLprior", "JPNLL1") # Defaults to NULL
 )
 ```
 
 ### CPUE Residuals
 ```{r cpue_residuals, fig.width = 8, fig.height = 4}
 cpue_residuals_ggplot(
-  df_lists = residuals,
-  text_size = 4,
-  indices = c("BRALL", "BRARR")
+  df_lists      = residuals, 
+  n_col         = 3, 
+  position      = "top-left", 
+  text_size     = 4,                  # Defaults to 6
+  title_x       = "Year", 
+  title_y       = "Residuals", 
+  use_si_suffix = FALSE, 
+  y_decimals    = NULL, 
+  palette       = NULL, 
+  x_lim         = NULL, 
+  y_lim         = NULL, 
+  indices       = c("BRALL", "BRARR") # Defaults to NULL
 )
 ```
 
 ### Trajectories
 ```{r trajectories_BB0, fig.width = 8, fig.height = 4}
 trajectories_ggplot(
-  df = trajectories,
-  indicator_name = "BB0",
-  n_col = 2,
-  use_si_suffix = FALSE
-)
-```
-
-```{r trajectories_BBmsy, fig.width = 8, fig.height = 4}
-trajectories_ggplot(
-  df = trajectories,
-  indicator_name = "BBmsy",
-  n_col = 2,
-  use_si_suffix = FALSE
-)
-```
-
-```{r trajectories_FFmsy, fig.width = 8, fig.height = 4}
-trajectories_ggplot(
-  df = trajectories,
-  indicator_name = "FFmsy",
-  n_col = 2,
-  use_si_suffix = FALSE
-)
-```
-
-```{r trajectories_Bdev, fig.width = 8, fig.height = 4}
-trajectories_ggplot(
-  df = trajectories,
-  indicator_name = "Bdev",
-  n_col = 2,
-  use_si_suffix = FALSE
-)
-```
-
-```{r trajectories_B, fig.width = 8, fig.height = 4}
-trajectories_ggplot(
-  df = trajectories,
-  indicator_name = "B",
-  n_col = 2,
-  use_si_suffix = TRUE
-)
-```
-
-```{r trajectories_H, fig.width = 8, fig.height = 4}
-trajectories_ggplot(
-  df = trajectories,
-  indicator_name = "H",
-  n_col = 2,
-  use_si_suffix = FALSE
-)
-```
-
-```{r trajectories_Catch, fig.width = 8, fig.height = 4}
-trajectories_ggplot(
-  df = trajectories,
-  indicator_name = "Catch",
-  n_col = 2,
-  use_si_suffix = TRUE
+  df             = trajectories, 
+  indicator_name = "BB0",        # Possible values: BB0, BBmsy, FFmsy, Bdev, B, H and Catch
+  blim           = 0.4, 
+  n_col          = 3, 
+  title_x        = "Year", 
+  use_si_suffix  = FALSE, 
+  y_decimals     = NULL, 
+  palette        = NULL, 
+  title_y        = NULL, 
+  x_lim          = NULL, 
+  y_lim          = NULL
 )
 ```
