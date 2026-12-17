@@ -1554,7 +1554,7 @@ runs_tests_ggplot <- function(
 #' 
 #' @param data A data frame with the extracted model results, as returned by 
 #'   one of the package \code{get_*()} functions.
-#' @param show Optional. Character string specifying how the table should be
+#' @param show Character string specifying how the table should be
 #'   displayed. Must be one of:
 #'   \itemize{
 #'     \item \code{"html"}: displays the table as an HTML file in the Viewer.
@@ -1622,24 +1622,25 @@ summary_table <- function(
   if (is.null(table)) stop("Argument 'data' cannot be NULL or empty.")
   
   if (!is.null(show)) {
-    ext <- switch(
-      show,
-      html = ".html",
-      png  = ".png",
-      console  = "console",
-      stop("Invalid show type")
-    )
-    if (ext != "console") {
-      file <- tempfile(fileext = ext)
-      gtsave(table, file)
-      if (isAvailable()) {
-        viewer(file)
-      } else {
-        browseURL(file)
-      }
+    if (show == "console") {
+      print(data)
     }
     else {
-      print(data)
+      ext <- switch(
+        show,
+        html = ".html",
+        png  = ".png",
+        stop("Invalid show type")
+      )
+      if (interactive()) {
+        file <- tempfile(fileext = ext)
+        gtsave(table, file)
+        if (isAvailable()) {
+          viewer(file)
+        } else {
+          browseURL(file)
+        }
+      }
     }
   }
 
