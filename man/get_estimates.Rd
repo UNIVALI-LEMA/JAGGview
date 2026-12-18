@@ -34,7 +34,7 @@ and \code{UCI}.
 \examples{
 \donttest{
 # Get fit JABBA results from JAGGview dataset
-data(fit_S01, fit_S02)
+data(fit.S01, fit.S02)
 
 # A single fit
 get_estimates(fit.S01)

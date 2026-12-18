@@ -17,7 +17,7 @@ library(JABBA)
 set.seed(123)
 
 # Get JABBA results from JAGGview dataset
-data(fit_S01, fit_S02, hc_S01, hc_S02)
+data(fit.S01, fit.S02, hc_S01, hc_S02)
 
 # List JABBA Model results
 list_fit_models <- list(fit.S01, fit.S02)

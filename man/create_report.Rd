@@ -219,17 +219,17 @@ result.
 \examples{
 \donttest{
 # Get JABBA results from JAGGview dataset
-data(fit_S01, fit_S02, hc_S01, hc_S02)
+data(fit.S01, fit.S02, hc_S01, hc_S02)
 
 list_fit_models <- list(fit.S01, fit.S02)
 list_hc_models <- list(hc_S01, hc_S02)
 
 # (i) Saved model results (highest priority)
 tmp <- tempdir()
-save(fit.S01, file = file.path(tmp, "fit_S01.rda"))
+save(fit.S01, file = file.path(tmp, "fit.S01.rda"))
 save(hc_S01, file = file.path(tmp, "hc_S01.rda"))
 app <- create_report(
-  dir = tmp, filename = c("fit_S01.rda", "hc_S01.rda")
+  dir = tmp, filename = c("fit.S01.rda", "hc_S01.rda")
 )
 
 # (ii) Pre-computed data (the models are still used for the summary tables)

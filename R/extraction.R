@@ -25,7 +25,7 @@
 #' @examples
 #' \donttest{
 #' # Get fit JABBA results from JAGGview dataset
-#' data(fit_S01, fit_S02)
+#' data(fit.S01, fit.S02)
 #'
 #' # A single fit
 #' get_estimates(fit.S01)
@@ -394,7 +394,7 @@ get_mase <- function(df_lists) {
 #' @examples
 #' \donttest{
 #' # Get fit JABBA results from JAGGview dataset
-#' data(fit_S01, fit_S02)
+#' data(fit.S01, fit.S02)
 #'
 #' # A single fit
 #' get_pars(fit.S01)
@@ -464,7 +464,7 @@ get_pars <- function(list_fit_models) {
 #' @examples
 #' \donttest{
 #' # Get fit JABBA results from JAGGview dataset
-#' data(fit_S01, fit_S02)
+#' data(fit.S01, fit.S02)
 #'
 #' # Prepare the data and extract the PPMR
 #' data <- priors_posteriors_data(list(fit.S01, fit.S02))
@@ -511,7 +511,7 @@ get_ppmr <- function(df_lists) {
 #' @examples
 #' \donttest{
 #' # Get fit JABBA results from JAGGview dataset
-#' data(fit_S01, fit_S02)
+#' data(fit.S01, fit.S02)
 #'
 #' # Prepare the data and extract the PPVR
 #' data <- priors_posteriors_data(list(fit.S01, fit.S02))
@@ -560,7 +560,7 @@ get_ppvr <- function(df_lists) {
 #' @examples
 #' \donttest{
 #' # Get fit JABBA results from JAGGview dataset
-#' data(fit_S01, fit_S02)
+#' data(fit.S01, fit.S02)
 #'
 #' # A single fit
 #' get_refpts(fit.S01)
@@ -688,7 +688,7 @@ get_rho <- function(df_lists) {
 #' @examples
 #' \donttest{
 #' # Get fit JABBA results from JAGGview dataset
-#' data(fit_S01, fit_S02)
+#' data(fit.S01, fit.S02)
 #'
 #' # A single fit
 #' get_stats(fit.S01)

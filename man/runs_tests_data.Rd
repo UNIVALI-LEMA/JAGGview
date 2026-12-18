@@ -52,7 +52,7 @@ the \code{Index} column is reordered following that vector.
 \examples{
 \donttest{
 # Get fit JABBA results from JAGGview dataset
-data(fit_S01, fit_S02)
+data(fit.S01, fit.S02)
 
 # A single fit
 res1 <- runs_tests_data(fit.S01)

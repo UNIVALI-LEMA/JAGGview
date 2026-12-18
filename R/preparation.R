@@ -33,7 +33,7 @@
 #' @examples
 #' \donttest{
 #' # Get fit JABBA results from JAGGview dataset
-#' data(fit_S01, fit_S02)
+#' data(fit.S01, fit.S02)
 #' 
 #' # A single fit
 #' res1 <- fits_data(fit.S01)
@@ -316,7 +316,7 @@ hindcast_data <- function(list_hc_models, indices_factor = NULL) {
 #' @examples
 #' \donttest{
 #' # Get fit JABBA results from JAGGview dataset
-#' data(fit_S01, fit_S02)
+#' data(fit.S01, fit.S02)
 #' 
 #' # A single fit
 #' res1 <- kobe_data(fit.S01)
@@ -506,7 +506,7 @@ kobe_data <- function(
 #' @examples
 #' \donttest{
 #' # Get fit JABBA results from JAGGview dataset
-#' data(fit_S01, fit_S02)
+#' data(fit.S01, fit.S02)
 #' 
 #' # A single fit
 #' res1 <- priors_posteriors_data(fit.S01)
@@ -831,7 +831,7 @@ retrospective_analysis_data <- function(list_hc_models) {
 #' @examples
 #' \donttest{
 #' # Get fit JABBA results from JAGGview dataset
-#' data(fit_S01, fit_S02)
+#' data(fit.S01, fit.S02)
 #'
 #' # A single fit
 #' res1 <- runs_tests_data(fit.S01)
@@ -997,7 +997,7 @@ runs_tests_data <- function(list_fit_models, indices_factor = NULL) {
 #' @examples
 #' \donttest{
 #' # Get fit JABBA results from JAGGview dataset
-#' data(fit_S01, fit_S02)
+#' data(fit.S01, fit.S02)
 #'
 #' # A single fit
 #' res1 <- trajectories_data(fit.S01)

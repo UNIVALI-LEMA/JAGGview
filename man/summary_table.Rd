@@ -17,7 +17,7 @@ summary_table(
 \item{data}{A data frame with the extracted model results, as returned by
 one of the package \code{get_*()} functions.}
 
-\item{show}{Optional. Character string specifying how the table should be
+\item{show}{Character string specifying how the table should be
 displayed. Must be one of:
 \itemize{
 \item \code{"html"}: displays the table as an HTML file in the Viewer.
@@ -77,7 +77,7 @@ unless \code{filename} includes a path. Saving as \code{"png"} or
 \examples{
 \donttest{
 # Get JABBA results from JAGGview dataset
-data(fit_S01, hc_S01)
+data(fit.S01, hc_S01)
 
 # Table in the Viewer
 summary_table(get_mase(hindcast_data(hc_S01)))

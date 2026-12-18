@@ -56,7 +56,7 @@
 #' @examples
 #' \donttest{
 #' # Get fit JABBA results from JAGGview dataset
-#' data(fit_S01, fit_S02)
+#' data(fit.S01, fit.S02)
 #'
 #' # Prepare the data and plot
 #' data <- runs_tests_data(list(fit.S01, fit.S02))
@@ -225,7 +225,7 @@ cpue_residuals_ggplot <- function(
 #' @examples
 #' \donttest{
 #' # Get fit JABBA results from JAGGview dataset
-#' data(fit_S01, fit_S02)
+#' data(fit.S01, fit.S02)
 #'
 #' # Prepare the data and plot
 #' data <- fits_data(list(fit.S01, fit.S02))
@@ -772,7 +772,7 @@ hindcast_ggplot <- function(
 #' @examples
 #' \donttest{
 #' # Get fit JABBA results from JAGGview dataset
-#' data(fit_S01, fit_S02)
+#' data(fit.S01, fit.S02)
 #'
 #' # Prepare the data and plot
 #' data <- kobe_data(list(fit.S01, fit.S02))
@@ -934,7 +934,7 @@ kobe_ggplot <- function(
 #' @examples
 #' \donttest{
 #' # Get fit JABBA results from JAGGview dataset
-#' data(fit_S01, fit_S02)
+#' data(fit.S01, fit.S02)
 #'
 #' # Prepare the data and plot
 #' data <- priors_posteriors_data(list(fit.S01, fit.S02))
@@ -1407,7 +1407,7 @@ retrospective_analysis_ggplot <- function(
 #' @examples
 #' \donttest{
 #' # Get fit JABBA results from JAGGview dataset
-#' data(fit_S01, fit_S02)
+#' data(fit.S01, fit.S02)
 #'
 #' # Prepare the data and plot
 #' data <- runs_tests_data(list(fit.S01, fit.S02))
@@ -1554,7 +1554,7 @@ runs_tests_ggplot <- function(
 #' 
 #' @param data A data frame with the extracted model results, as returned by 
 #'   one of the package \code{get_*()} functions.
-#' @param show Optional. Character string specifying how the table should be
+#' @param show Character string specifying how the table should be
 #'   displayed. Must be one of:
 #'   \itemize{
 #'     \item \code{"html"}: displays the table as an HTML file in the Viewer.
@@ -1583,7 +1583,7 @@ runs_tests_ggplot <- function(
 #' @examples
 #' \donttest{
 #' # Get JABBA results from JAGGview dataset
-#' data(fit_S01, hc_S01)
+#' data(fit.S01, hc_S01)
 #' 
 #' # Table in the Viewer
 #' summary_table(get_mase(hindcast_data(hc_S01)))
@@ -1622,24 +1622,25 @@ summary_table <- function(
   if (is.null(table)) stop("Argument 'data' cannot be NULL or empty.")
   
   if (!is.null(show)) {
-    ext <- switch(
-      show,
-      html = ".html",
-      png  = ".png",
-      console  = "console",
-      stop("Invalid show type")
-    )
-    if (ext != "console") {
-      file <- tempfile(fileext = ext)
-      gtsave(table, file)
-      if (isAvailable()) {
-        viewer(file)
-      } else {
-        browseURL(file)
-      }
+    if (show == "console") {
+      print(data)
     }
     else {
-      print(data)
+      ext <- switch(
+        show,
+        html = ".html",
+        png  = ".png",
+        stop("Invalid show type")
+      )
+      if (interactive()) {
+        file <- tempfile(fileext = ext)
+        gtsave(table, file)
+        if (isAvailable()) {
+          viewer(file)
+        } else {
+          browseURL(file)
+        }
+      }
     }
   }
 
@@ -1737,7 +1738,7 @@ summary_table <- function(
 #' @examples
 #' \donttest{
 #' # Get fit JABBA results from JAGGview dataset
-#' data(fit_S01, fit_S02)
+#' data(fit.S01, fit.S02)
 #'
 #' # Prepare the data and plot
 #' df <- trajectories_data(list(fit.S01, fit.S02))
