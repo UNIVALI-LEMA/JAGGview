@@ -85,7 +85,7 @@ p-value of each panel is shown in a table.
 \examples{
 \donttest{
 # Get fit JABBA results from JAGGview dataset
-data(fit_S01, fit_S02)
+data(fit.S01, fit.S02)
 
 # Prepare the data and plot
 data <- runs_tests_data(list(fit.S01, fit.S02))

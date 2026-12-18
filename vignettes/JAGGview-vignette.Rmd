@@ -16,7 +16,7 @@ knitr::opts_chunk$set(
 
 ```{r setup}
 library(JAGGview)
-data(fit_S01, fit_S02, hc_S01, hc_S02)
+data(fit.S01, fit.S02, hc_S01, hc_S02)
 list_fit_models <- list(fit.S01, fit.S02)
 list_hc_models  <- list(hc_S01, hc_S02)
 ```
@@ -30,6 +30,53 @@ Bayesian state-space surplus production models, such as `JABBA`, are widely used
 The package is intended for fisheries scientists, stock assessment analysts, and staff of regional management bodies such as ICCAT and IOTC, where these models support decisions on stocks of high economic value. In Brazil alone, more than 18 stocks have been assessed with this approach in recent years, which makes consistent reporting relevant locally as well. The examples assume familiarity with R and the basic ideas of Bayesian inference, but not necessarily with the internal structure of `JABBA` or with plotting code.
 
 This vignette follows a complete workflow. It starts with importing and organizing the model outputs, then shows how to generate the main diagnostics, and ends with the interactive visualizations. Each section explains how to read the resulting figures, so the examples also serve as guidance for interpreting the results.
+
+# Example data
+The examples use two JABBA scenarios, S01 and S02, fitted to the Bigeye tuna (Thunnus obesus) stock in the Atlantic Ocean, using ICCAT data. The results are included in the package as fit.S01, fit.S02, hc_S01 and hc_S02.
+
+```
+library(JABBA)
+
+set.seed(123)
+
+# Get JABBA data
+data(iccat)
+whm <- iccat$whm
+
+# Scenario S01: simple Schaefer, without se
+jb_S01 <- build_jabba(
+  catch = whm$catch, 
+  cpue = whm$cpue, 
+  se = NULL, 
+  assessment = "WHM", 
+  scenario = "S01"
+)
+
+fit.S01 <- fit_jabba(jb_S01, quickmcmc = TRUE)
+
+# Scenario S02: Pella with priors
+jb_S02 <- build_jabba(
+  catch = whm$catch, 
+  cpue = whm$cpue, 
+  se = whm$se, 
+  assessment = "WHM", 
+  scenario = "S02",
+  model.type = "Pella",
+  r.prior = c(0.181, 0.18),
+  BmsyK = 0.39,
+  igamma = c(0.001, 0.001)
+)
+
+fit.S02 <- fit_jabba(jb_S02, quickmcmc = TRUE)
+
+# Hindcast (retrospective) for each model
+hc_S01 <- hindcast_jabba(jb_S01, fit.S01, peels = 1:5)
+hc_S02 <- hindcast_jabba(jb_S02, fit.S02, peels = 1:5)
+
+# List JABBA Model results
+list_fit_models <- list(fit.S01, fit.S02)
+list_hc_models  <- list(hc_S01, hc_S02)
+```
 
 # Functions
 
@@ -78,7 +125,7 @@ The fits plot asks whether the model reproduces the observed abundance indices. 
 
 When the model fits well, most observations fall inside the bands. Observations that sit consistently outside the 95% band, or a fit that does not follow the trend of the index, point to a conflict between the index and the model, and that is the first thing to check before looking at the estimates.
 ```{r fits, fig.width = 8, fig.height = 5}
-fits_ggplot(df_lists = fits,indices = c("BRALL", "BRARR"))
+fits_ggplot(df_lists = fits, indices = c("BRALL", "BRARR"))
 ```
 
 For the full list of arguments, see `?fits_ggplot`.
@@ -93,7 +140,7 @@ hindcast_ggplot(
   df_lists       = hindcast, 
   zoom           = TRUE,                 
   indices        = c("BRARR", "CTPLL3"), 
-  zoom_x_break   = "ends",
+  zoom_x_breaks  = "ends",
   zoom_text_size = 10
 )
 ```
@@ -231,7 +278,11 @@ The function accepts data in three forms, in order of priority: one or more RDS 
 
 Because the dashboard is a running web application, it cannot be rendered inside a static document. The chunk below is shown without evaluation.
 
-```{r dashboard, eval = FALSE}
+Examples of code that generates dashboard:
+
+With objects with class JAGGdata:
+
+```{r dashboard-JAGGdata, eval = FALSE}
 create_report(
   fits_data       = fits,
   hind_data       = hindcast,
@@ -243,6 +294,7 @@ create_report(
   list_fit_models = list_fit_models,
   list_hc_models  = list_hc_models
 )
+
 ```
 
 Below there is a image that represents what would be like the application.
@@ -250,3 +302,26 @@ Below there is a image that represents what would be like the application.
 ```{r report, out.width = "100%", echo = FALSE}
 knitr::include_graphics(path = "figures/report_example.png")
 ```
+
+Data calculated by models, without any JAGGdata:
+
+```{r dashboard-models, eval = FALSE}
+
+create_report(
+  list_fit_models = list_fit_models,
+  list_hc_models  = list_hc_models,
+  use_models_for_data = TRUE
+)
+```
+
+Data calculated by raw files:
+
+```{r dashboard-files, eval = FALSE}
+
+create_report(
+  filename = c("fit.S01.rda", "fit.S02.rda", "hc_S01.rda", "hc_S02.rda"),
+  dir = "data"
+)
+```
+
+For the full list of arguments, see `?create_report`.

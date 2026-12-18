@@ -77,7 +77,7 @@ unless \code{filename} includes a path. Saving as \code{"png"} or
 \examples{
 \donttest{
 # Get JABBA results from JAGGview dataset
-data(fit_S01, hc_S01)
+data(fit.S01, hc_S01)
 
 # Table in the Viewer
 summary_table(get_mase(hindcast_data(hc_S01)))

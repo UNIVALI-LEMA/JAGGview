@@ -71,7 +71,7 @@ negative, and the axis breaks are placed at every 1 unit.
 \examples{
 \donttest{
 # Get fit JABBA results from JAGGview dataset
-data(fit_S01, fit_S02)
+data(fit.S01, fit.S02)
 
 # Prepare the data and plot
 data <- kobe_data(list(fit.S01, fit.S02))
