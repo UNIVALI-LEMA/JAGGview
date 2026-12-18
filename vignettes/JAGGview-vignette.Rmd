@@ -31,10 +31,37 @@ The package is intended for fisheries scientists, stock assessment analysts, and
 
 This vignette follows a complete workflow. It starts with importing and organizing the model outputs, then shows how to generate the main diagnostics, and ends with the interactive visualizations. Each section explains how to read the resulting figures, so the examples also serve as guidance for interpreting the results.
 
+# Installation
+
+## Install JAGS
+JABBA uses JAGS through R interfaces such as rjags. Install JAGS for your operating system before installing the R packages.
+
+On Ubuntu/Debian:
+
+```
+sudo apt update
+sudo apt install jags
+```
+
+For other operating systems, follow the [official JAGS project instructions](https://mcmc-jags.sourceforge.io/).
+
+## Install the R dependecies and packages
+
+```r
+install.packages(c("remotes", "rjags", "R2jags"))
+
+remotes::install_github("jabbamodel/JABBA", dependencies = TRUE)
+
+remotes::install_github("UNIVALI-LEMA/JAGGview", dependencies = TRUE)
+```
+
+
 # Example data
 The examples use two JABBA scenarios, S01 and S02, fitted to the Bigeye tuna (Thunnus obesus) stock in the Atlantic Ocean, using ICCAT data. The results are included in the package as fit.S01, fit.S02, hc_S01 and hc_S02.
 
-```
+The code below shows how the data from JABBA was transformed into the data used in JAGGview, it does not need to be executed.
+
+```r
 library(JABBA)
 
 set.seed(123)
@@ -72,10 +99,6 @@ fit.S02 <- fit_jabba(jb_S02, quickmcmc = TRUE)
 # Hindcast (retrospective) for each model
 hc_S01 <- hindcast_jabba(jb_S01, fit.S01, peels = 1:5)
 hc_S02 <- hindcast_jabba(jb_S02, fit.S02, peels = 1:5)
-
-# List JABBA Model results
-list_fit_models <- list(fit.S01, fit.S02)
-list_hc_models  <- list(hc_S01, hc_S02)
 ```
 
 # Functions
@@ -92,6 +115,13 @@ priors_posteriors      <- priors_posteriors_data(list_fit_models)
 retrospective_analysis <- retrospective_analysis_data(list_hc_models)
 residuals              <- runs_tests_data(list_fit_models)
 trajectories           <- trajectories_data(list_fit_models)
+```
+
+Each JAGGdata class object has a different structure, as shown below.
+
+```{r JAGGdata-structure}
+str(fits)
+str(priors_posteriors)
 ```
 
 ## Extraction
@@ -115,31 +145,36 @@ mase          <- get_mase(hindcast)
 ppmr          <- get_ppmr(priors_posteriors)
 ppvr          <- get_ppvr(priors_posteriors)
 rho           <- get_rho(retrospective_analysis)
+
+head(estimates)
 ```
 
-## Static Visualization
+## Visualizations
+
+### Static Visualization
 Each static plot is a separate function that takes a `JAGGdata` object from its matching preparation function and returns a `ggplot` object. Because the result is a regular `ggplot`, you can add layers, change the theme, or save it with `ggsave()`. All of the functions share the same conventions. They check the input class, validate any axis limits you supply, and calculate limits from the data when you do not. The figures are arranged in panels by scenario, and the default colour palette is colour-blind friendly. The sections below follow the order of the diagnostics, from model fit to trajectories.
 
-### Fits
+#### Fits
 The fits plot asks whether the model reproduces the observed abundance indices. Each panel shows one index in one scenario: the line is the fitted value, the bands are the 80% and 95% credibility intervals, and the points with error bars are the observations.
 
 When the model fits well, most observations fall inside the bands. Observations that sit consistently outside the 95% band, or a fit that does not follow the trend of the index, point to a conflict between the index and the model, and that is the first thing to check before looking at the estimates.
-```{r fits, fig.width = 8, fig.height = 5}
+```{r fits, fig.width = 7, fig.height = 5}
 fits_ggplot(df_lists = fits, indices = c("BRALL", "BRARR"))
 ```
 
 For the full list of arguments, see `?fits_ggplot`.
 
-### Hindcast
+#### Hindcast
 The hindcast plot asks whether the model predicts data it has not seen. Each retrospective run removes the most recent years, refits the model, and projects those years forward. The plot compares these projections with the reference run and with the observations.
 
 Each panel shows one index in one scenario. The grey ribbon is the credibility interval of the reference run, the coloured lines are the retrospective runs, and the white lines are the hindcast trajectories. Large points mark the observed values and small points mark the predictions at the first hindcast year of each run. The MASE for each panel appears in a table.
 
-```{r hindcast, fig.width = 10, fig.height = 8}
+```{r hindcast, fig.width = 7, fig.height = 8}
 hindcast_ggplot(
   df_lists       = hindcast, 
+  text_size      = 4, 
   zoom           = TRUE,                 
-  indices        = c("BRARR", "CTPLL3"), 
+  indices        = "BRARR",
   zoom_x_breaks  = "ends",
   zoom_text_size = 10
 )
@@ -147,17 +182,17 @@ hindcast_ggplot(
 
 For the full list of arguments, see `?hindcast_ggplot`.
 
-### Kobe
+#### Kobe
 The Kobe plot asks where the stock stands relative to its reference points: is biomass above B/B<sub>MSY</sub>, and is fishing mortality above F/F<sub>MSY</sub>? Each panel shows one scenario. The reference lines at 1 split the plot into four quadrants. The stock is overfished when it falls left of B/B<sub>MSY</sub> = 1, and it is subject to overfishing when it lies above F/F<sub>MSY</sub> = 1.
 
 Read the quadrants as probabilities, not as a single point. The contours are the posterior distribution of the terminal year at the credibility levels set in `kobe_data()`. The share of the distribution that falls in each quadrant is the probability of that status. The line traces the median trajectory from the first year to the last, and the markers show the first, middle, and last years. Trajectories often move counterclockwise, from underexploited, through a period of overfishing, to overfished. Recognising that pattern helps explain how the stock reached its current state.
-```{r kobe, fig.width = 8, fig.height = 5}
+```{r kobe, fig.width = 7, fig.height = 5}
 kobe_ggplot(df_lists = kobe)
 ```
 
 For the full list of arguments, see `?kobe_ggplot`.
 
-### Priors x Posterior
+#### Priors x Posterior
 
 The priors and posteriors plot asks how much the data changed what the model assumed before seeing them. Each panel compares the prior density of a parameter with its posterior density, for one scenario. The prior comes from external information, and the posterior is what remains after the observations are included in the fit. If the two curves almost overlap, the data added little, and the estimate is still driven by the prior.
 
@@ -165,7 +200,7 @@ The `indicator_name` argument chooses the parameter: `"K"` (carrying capacity), 
 
 Each panel also has a small table with two ratios. The PPMR, the ratio of the posterior mean to the prior mean, shows whether the data moved the central value. The PPVR, the ratio of the posterior variance to the prior variance, shows whether they reduced uncertainty. Values near 1 mean the prior still dominates. A PPVR below 1 means the posterior is narrower than the prior, so the data reduced uncertainty. A PPMR far from 1 means the data pulled the estimate to a different value.
 
-```{r priors_posterior_K, fig.width = 8, fig.height = 4}
+```{r priors_posterior_K, fig.width = 7, fig.height = 4}
 priors_posteriors_ggplot(
   df_lists       = priors_posteriors, 
   indicator_name = "K", 
@@ -173,13 +208,13 @@ priors_posteriors_ggplot(
 )
 ```
 
-### Retrospective Analysis
+#### Retrospective Analysis
 
 The retrospective analysis asks whether the estimates change as the most recent data are removed. The model is refitted several times, each time dropping the latest years of the series. Each truncated fit is called a peel. The peels are compared with the reference run, which uses the full series.
 
 `indicator_name` chooses what to compare: `"B"`, `"F"`, `"BBmsy"`, `"FFmsy"`, or `"procB"` for the time series, and `"MSY"` for the surplus production curve. In each panel, the grey ribbon is the credibility interval of the reference run, the black line is the reference, and the coloured lines are the peels. Peels are drawn only for the years they include. The dashed line marks 1 for `"BBmsy"` and `"FFmsy"`, and 0 for `"procB"`.
 
-```{r retrospective_analysis, fig.width = 8, fig.height = 5}
+```{r retrospective_analysis, fig.width = 7, fig.height = 5}
 retrospective_analysis_ggplot(
   df_lists       = retrospective_analysis, 
   indicator_name = "B", 
@@ -191,7 +226,7 @@ When the peels stay close to the reference and inside its ribbon, the estimate i
 
 The `"MSY"` option is different. Instead of a time series, it shows the surplus production curve against biomass, one curve per run. Curves that lie close together mean the production function is well determined. Curves that separate suggest that the estimated productivity depends on which years are included.
 
-```{r retrospective_analysis_MSY, fig.width = 8, fig.height = 5}
+```{r retrospective_analysis_MSY, fig.width = 7, fig.height = 5}
 retrospective_analysis_ggplot(
   df_lists       = retrospective_analysis, 
   indicator_name = "MSY", 
@@ -202,7 +237,7 @@ retrospective_analysis_ggplot(
 
 The axis limits are applied to every panel, so scenarios can be compared directly. Without `y_lim` and `x_lim`, the limits come from the reference run's credibility interval, rounded. Use explicit limits when you want the same scale across several figures, but check that they do not cut off the reference ribbon, because the reading of the peels depends on seeing the whole interval. For the complete list of arguments, see `?retrospective_analysis_ggplot`.
 
-### Runs Test
+#### Runs Test
 
 The residual analysis checks whether the model leaves systematic patterns in the data. The runs test looks at the CPUE residuals over time and asks whether they scatter randomly around zero or form runs of same-signed values that suggest a misfit. Each panel shows one index in one scenario.
 
@@ -212,7 +247,7 @@ A green rectangle with residuals scattered on both sides of zero is the expected
 
 The `indices` argument limits the figure to some of the indices, which is useful when a scenario has many. `position` only moves the p-value table, so it matters only when the table covers part of the residuals.
 
-```{r runs_tests, fig.width = 8, fig.height = 6}
+```{r runs_tests, fig.width = 7, fig.height = 6}
 runs_tests_ggplot(
   df_lists  = residuals, 
   text_size = 4, 
@@ -222,36 +257,35 @@ runs_tests_ggplot(
 
 For the complete list of arguments, see `?runs_tests_ggplot`.
 
-### CPUE Residuals
+#### CPUE Residuals
 
 The CPUE residual plot asks whether the residuals show a trend over time, across all indices at once. Each point is the residual of one index in one year, joined to the reference value by a segment. The horizontal line marks zero. The black line is a LOESS smoother fitted to the residuals of each scenario, so a curve that drifts away from zero points to a systematic bias in some part of the series, even when the scatter looks random.
 
 The RMSE of each scenario appears in a table. It summarises the overall fit, but it does not show where the errors are concentrated, so read it together with the smoother.
 
-```{r cpue_residuals, fig.width = 8, fig.height = 5, message = FALSE}
+```{r cpue_residuals, fig.width = 7, fig.height = 5, message = FALSE}
 cpue_residuals_ggplot(
   df_lists  = residuals, 
   text_size = 4, 
-  indices   = c("BRALL", "BRARR"),
-  y_lim     = c(-2, 2)
+  indices   = c("BRALL", "BRARR")
 )
 ```
 
 For the complete list of arguments, see `?cpue_residuals_ggplot`.
 
-### Trajectories
+#### Trajectories
 
 The trajectory plot shows how the stock and the management quantities changed over the whole series. Each panel shows one scenario. The line is the median estimate, and the two shaded bands are the 80% and 95% credibility intervals. The indicator is chosen with `indicator_name`: `"BB0"` (biomass relative to unfished biomass), `"BBmsy"`, `"FFmsy"`, `"Bdev"` (process error deviations), `"B"`, `"H"` (harvest rate), or `"Catch"`.
 
 Each indicator has its own reference line. For `"BBmsy"`, the dashed line at 1 marks the target, and the red dashed line marks the limit reference point, set by `blim`. For `"FFmsy"`, the line at 1 marks the point where fishing mortality equals the target. For `"Bdev"`, the line at 0 marks the deterministic dynamics predicted by the model, so the deviations show the year-to-year departures that the model attributes to the process.
 
-```{r trajectories_BBmsy, fig.width = 8, fig.height = 4}
+```{r trajectories_BBmsy, fig.width = 7, fig.height = 4}
 trajectories_ggplot(df = trajectories, indicator_name = "BBmsy")
 ```
 
 The default `blim` is 0.4. It is the function's default value, not a limit derived from your stock, so set it to the limit adopted for your assessment before reporting how often the stock falls below it. When the credibility band crosses the red line, the probability of being below the limit is not negligible, and the width of the band shows how much that depends on the uncertainty in the estimates.
 
-```{r trajectories-custom, fig.width = 8, fig.height = 4}
+```{r trajectories-custom, fig.width = 7, fig.height = 4}
 trajectories_ggplot(
   df             = trajectories,
   indicator_name = "BBmsy",
@@ -262,7 +296,7 @@ trajectories_ggplot(
 
 The y-axis limits, when not set, cover the 2.5% to 97.5% quantiles of the data. This keeps extreme values from compressing the figure, but a band that extends beyond the axis is cut off, so check the edges of the plot before reading the endpoints. For the complete list of arguments, see `?trajectories_ggplot`.
 
-## Summary table
+### Summary Table
 summary_table() turns the data frames from the get_*() functions into formatted gt tables. It is the tabular counterpart of the static plots: it reports the numbers behind a figure, which is useful for reporting or for checking a value before you plot it. The function can also print the raw data to the console, save the table as HTML, PNG, or PDF, or export the raw data to Excel. In this vignette the table is returned as an object and printed inline, so the output appears in the document itself.
 
 ```{r summary-table, fig.width = 4, fig.height = 4}
@@ -270,7 +304,7 @@ estimates_tbl <- summary_table(data = estimates, show = NULL)
 estimates_tbl
 ```
 
-## Dynamic Visualization
+### Dynamic Visualization
 
 create_report() builds an interactive dashboard with shiny and bs4Dash that brings the static diagnostics and the summary tables together in one interface. Each diagnostic has its own tab, and the diagnostics with several indicators (priors and posteriors, retrospective analysis, and trajectories) have sub-tabs for each one. A filter panel on the right lets you change scenarios, indices, titles, colours, axis limits, SI suffixes, and table positions without writing new code. Changes are applied only when you confirm them, and the plots are rendered with plotly, so you can inspect exact values and intervals by hovering over them.
 
@@ -299,17 +333,16 @@ create_report(
 
 Below there is a image that represents what would be like the application.
 
-```{r report, out.width = "100%", echo = FALSE}
+```{r report, out.width = "100%", echo = FALSE, fig.alt = "Screenshot of the JAGGview dashboard, with tabs for each diagnostic at the top, the filter panel on the right, and a plot in the main area."}
 knitr::include_graphics(path = "figures/report_example.png")
 ```
 
 Data calculated by models, without any JAGGdata:
 
 ```{r dashboard-models, eval = FALSE}
-
 create_report(
-  list_fit_models = list_fit_models,
-  list_hc_models  = list_hc_models,
+  list_fit_models     = list_fit_models,
+  list_hc_models      = list_hc_models,
   use_models_for_data = TRUE
 )
 ```
@@ -317,10 +350,9 @@ create_report(
 Data calculated by raw files:
 
 ```{r dashboard-files, eval = FALSE}
-
 create_report(
   filename = c("fit.S01.rda", "fit.S02.rda", "hc_S01.rda", "hc_S02.rda"),
-  dir = "data"
+  dir      = "data"
 )
 ```
 
